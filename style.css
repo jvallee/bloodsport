@@ -2607,3 +2607,5 @@ main { padding-bottom: 96px; }
 .talk-choice-btn { border-left: 3px solid rgba(217, 180, 90, 0.5); }
 .talk-reaction { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--muted, #a99a8a); font-style: italic; }
 .talk-reaction-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; font-style: normal; }
+.talk-response .dialogue-text { margin: 0; }
+.talk-response .dialogue-who { font-size: 12px; letter-spacing: 0.04em; }

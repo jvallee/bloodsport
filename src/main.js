@@ -429,6 +429,9 @@ function render() {
       ?? app.querySelector('.modal button:not(.close):not([disabled])')
       ?? app.querySelector('.modal button:not([disabled])');
     focusTarget?.focus?.();
+    // 8.1: a conversation reads from the top down, so keep its newest lines in view.
+    const transcript = app.querySelector('.talk-transcript');
+    if (transcript) transcript.scrollTop = transcript.scrollHeight;
   }
   renderFight();
 }
