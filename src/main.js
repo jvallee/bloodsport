@@ -859,7 +859,7 @@ function gameAction(name, data = {}) {
       sceneId: talkReply.sceneId,
       treeSnapshot: talkReply.treeSnapshot,
       history: talkReply.history,
-      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName, youLabel: talkReply.youLabel, effects: dialogueRes?.effects ?? {}, feel: dialogueRes?.choice?.effects ?? dialogueRes?.effects ?? {} },
+      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName, youLabel: talkReply.youLabel, effects: dialogueRes?.effects ?? {}, feel: dialogueRes?.feel ?? {}, onCooldown: Boolean(dialogueRes?.onCooldown) },
     };
   }
   after[name]?.();

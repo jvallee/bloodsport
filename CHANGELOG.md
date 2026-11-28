@@ -2,6 +2,12 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
+## Unreleased (8.1.1): fixes from the 8.1 review
+
+- **The reaction after a reply is honest.** When a topic has already changed something this month, the reply now says "has heard this from you recently. Nothing changes this month." Before, it described a feeling that hadn't counted, which also let you test every reply for free.
+- **Suspicion shows on reply buttons again.** It's a risk to the house, not a feeling, so you see it before you choose, as in 8.0. How people feel (their Morale, Stress and Trust, and a staff member's effect on the roster) stays hidden until you speak.
+- **Fixes:** a question can no longer be taken as your final word in a conversation (only replays could do it, and it could spend the once-only reward for asking about someone's past). Fighting in an arena that isn't open, or capitulating mid-round, is now refused politely instead of opening the bug-report box.
+
 ## 8.1.0 (2026-11-28): conversations
 
 Built on 8.0.1. Saves from 8.0.1 load as they are (the save format stays **8**).
