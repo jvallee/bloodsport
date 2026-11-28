@@ -1460,7 +1460,10 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
   const firstUnlockedIdx = choices.findIndex((c) => !c.locked);
   const focusFirstTopic = !response && firstUnlockedIdx < 0;
 
-  const topicPills = (liveTree.topics ?? []).map((t, idx) => `<button class="chip talk-topic${t.scene === tree.id ? ' on' : ''}${t.queued ? ' queued' : ''}" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="${esc(t.scene)}"${focusFirstTopic && idx === 0 ? ' autofocus' : ''}>${esc(t.label)}</button>`).join('');
+  // 8.1.1: a topic that is already one of the replies below (the greeting's "Ask about ...") isn't repeated as a chip.
+  const replyIds = new Set((tree.choices ?? []).map((c) => c.id));
+  const recentByScene = Object.fromEntries((liveTree.topics ?? []).filter((t) => t.recent).map((t) => [t.scene, t.recent]));
+  const topicPills = (liveTree.topics ?? []).filter((t) => response || !replyIds.has(t.scene)).map((t, idx) => `<button class="chip talk-topic${t.scene === tree.id ? ' on' : ''}${t.queued ? ' queued' : ''}" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="${esc(t.scene)}"${focusFirstTopic && idx === 0 ? ' autofocus' : ''}>${esc(t.label)}${t.recent ? ` <small class="talk-recent">· ${esc(t.recent)}</small>` : ''}</button>`).join('');
 
   const beatLines = (tree.beats ?? []).map((b) => {
     const isNarrator = b.speaker === 'narrator';
@@ -1483,7 +1486,7 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
       : (rawSpeaker ? resolveReplySpeakerName(rawSpeaker, response.speakerName || f.name) : (response.speakerName || f.name));
     const replyActions = trainerDismissed
       ? '<button class="btn primary talk-continue" data-action="talk-close" autofocus>Return to the Ludus</button>'
-      : `<button class="btn primary talk-continue" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="" autofocus>Continue speaking</button>
+      : `<button class="btn primary talk-continue" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="" autofocus>Talk about something else</button>
           <button class="btn" data-action="talk-close">Return to the Ludus</button>`;
     const revealed = response.effects ? formatChoiceEffects(response.effects, { reveal: true, wrap: false }) : [];
     replyBlock = `<div class="talk-response${isNarratorReply ? ' narrator' : ''}">
@@ -1505,7 +1508,7 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
           const full = c.path ?? c.id;
           // A reply that leads on to more of the conversation only moves the exchange along (talk-step); the last one is the game action.
           const act = c.followUp ? `data-action="talk-step" data-path="${esc(full)}"` : `data-action="talk-choice" data-choice="${esc(full)}"`;
-          return `<button class="btn talk-choice talk-choice-btn" ${act} data-id="${esc(f.id)}" data-scene="${esc(tree.id)}"${auto}>${esc(c.label)}${formatChoiceEffects(c.effects)}</button>`;
+          return `<button class="btn talk-choice talk-choice-btn" ${act} data-id="${esc(f.id)}" data-scene="${esc(tree.id)}"${auto}>${esc(c.label)}${!path && recentByScene[c.id] ? ` <small class="talk-recent">· ${esc(recentByScene[c.id])}</small>` : ''}${formatChoiceEffects(c.effects)}</button>`;
         }).join('')}
       </div>`;
   }

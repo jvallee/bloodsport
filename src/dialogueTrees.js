@@ -1305,10 +1305,12 @@ export function getHubTopics(run, f) {
       });
     }
   }
+  // 8.1.1: an everyday topic already talked over this month (the past: already told) is marked, so you know it changes nothing.
+  const recent = (key) => (isHubTopicRewardReady(run, d, key) ? {} : { recent: key === 'ask_past' ? 'already told you' : 'talked this month' });
   topics.push(
-    { id: 'ask_arena', topic: 'ask_arena', scene: 'ask_arena', label: `Ask about ${arenaLabelMid(topTier)}`, priority: 20, queued: false },
-    { id: 'ask_room', topic: 'ask_room', scene: 'ask_room', label: 'Ask about their quarters', priority: 18, queued: false },
-    { id: 'ask_past', topic: 'ask_past', scene: 'ask_past', label: 'Ask about their past', priority: 15, queued: false },
+    { id: 'ask_arena', topic: 'ask_arena', scene: 'ask_arena', label: `Ask about ${arenaLabelMid(topTier)}`, priority: 20, queued: false, ...recent('ask_arena') },
+    { id: 'ask_room', topic: 'ask_room', scene: 'ask_room', label: 'Ask about their quarters', priority: 18, queued: false, ...recent('ask_room') },
+    { id: 'ask_past', topic: 'ask_past', scene: 'ask_past', label: 'Ask about their past', priority: 15, queued: false, ...recent('ask_past') },
   );
   return topics;
 }

@@ -65,3 +65,20 @@ test('8.1.1: Suspicion still shows on a reply button before you choose; feelings
   assert.match(formatChoiceEffects({ suspicion: 3, trust: 2 }), /Suspicion/i);
   assert.doesNotMatch(formatChoiceEffects({ suspicion: 3, trust: 2 }), /Trust/);
 });
+
+test('8.1.1: the talk window doesn\'t repeat the greeting\'s replies as chips, and marks topics already talked over', async () => {
+  const { talkModal } = await import('../src/ui/views.js');
+  const run = createRun(95, { companions: ['orc'] });
+  const orc = run.roster.find((f) => f.coreId === 'orc');
+  const hub = talkModal(run, { fighterId: orc.id, sceneId: 'hub' });
+  assert.doesNotMatch(hub, /class="chip talk-topic[^"]*" data-action="talk-topic" data-id="[^"]+" data-scene="ask_arena"/);
+  assert.match(hub, /data-action="talk-step" data-path="ask_arena"/);
+  assert.doesNotMatch(hub, /talked this month/);
+  applyGameAction({ run }, 'talk-choice', { id: orc.id, scene: 'ask_arena', choice: 'less_talk' });
+  const after = talkModal(run, { fighterId: orc.id, sceneId: 'hub' });
+  assert.match(after, /talked this month/);
+  const onTopic = talkModal(run, { fighterId: orc.id, sceneId: 'ask_room' });
+  assert.match(onTopic, /data-scene="ask_arena"[^>]*>[^<]*<small class="talk-recent">· talked this month/);
+  const replied = talkModal(run, { fighterId: orc.id, sceneId: 'ask_room', response: { text: 'Ha.', effects: {}, feel: {} } });
+  assert.match(replied, /Talk about something else/);
+});
