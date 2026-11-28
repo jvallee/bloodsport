@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
   createRun, draftCompanion, createFighter, resolveDialogueTree, applyDialogueChoice, resolveChoicePath, ensureDialogueState,
 } from '../src/run.js';
-import { hubTopicReplies } from '../src/dialogueTrees.js';
+import { hubTopicReplies, getStaffActor } from '../src/dialogueTrees.js';
+import { createSession } from '../scripts/play-text.js';
 import { createRng } from '../src/rng.js';
 import { applyGameAction } from '../src/game.js';
 import { talkModal, reactionLine, formatChoiceEffects } from '../src/ui/views.js';
@@ -145,4 +146,38 @@ test('8.1: auxiliaries of every kind get the same exchange in their own voice', 
     for (const c of probe.followUp.choices) assert.ok(c.effects.loreFlag, 'every room path notes the hint');
   }
   assert.equal(probes.size, KINDS.length);
+});
+
+test('8.1: house staff answer a follow-up question too, and a careless reply costs their Trust', () => {
+  const scenes = {
+    'staff:trainer': ['staff_trainer_fighters', 'staff_trainer_regimen'],
+    'staff:doctor': ['staff_doctor_wounds'],
+    'staff:steward': ['staff_steward_cast', 'staff_steward_aria', 'staff_steward_ledger'],
+  };
+  for (const [id, list] of Object.entries(scenes)) {
+    for (const scene of list) {
+      const run = createRun(87);
+      const actor = getStaffActor(id);
+      const tree = resolveDialogueTree(run, actor, scene);
+      const probe = tree.choices.find((c) => c.followUp);
+      assert.ok(probe, `${scene} has a follow-up`);
+      const [kind, careless] = probe.followUp.choices;
+      assert.ok((resolveChoicePath(tree, kind.path).effects.trust ?? 0) > 0, `${scene}: the considerate reply earns Trust`);
+      assert.ok(resolveChoicePath(tree, careless.path).effects.trust < 0, `${scene}: the careless reply costs Trust`);
+      const res = applyGameAction({ run }, 'talk-choice', { id, scene, choice: careless.path });
+      assert.equal(res.choiceId, probe.id);
+      assert.ok(run.staffDialogue[actor.staffKey].trust < 0);
+    }
+  }
+});
+
+test('8.1: the text client walks a follow-up: the question shows their answer, the reply says how it landed', () => {
+  const s = createSession({ seed: 9 });
+  s.exec('draft orc');
+  const asked = s.exec('talk orc ask_arena ask_draw');
+  assert.match(asked, /You: Who in the draw worries you\?/);
+  assert.match(asked, /\[ask_draw>beat_them\]/);
+  const replied = s.exec('talk orc ask_arena ask_draw>beat_them');
+  assert.match(replied, /Varok: That's the talk/);
+  assert.match(replied, /\(Varok seems to appreciate that\.\)/);
 });

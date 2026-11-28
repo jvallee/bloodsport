@@ -17,7 +17,7 @@ import {
   hadesPrice, reviveHadesPrice, hadesKeepWeeks, hadesRaisable, reviveHadesBlocker, restoreRevenantPrice, restoreRevenantBlocker, vulcanKeepWeeks,
   debtPenaltyFor, favorWritGold, favorLoanPrincipal, borrowFavorBlocker, payFavorDebtBlocker,
   activeHouseDebts, houseLoanPrincipal, borrowHouseBlocker, payHouseDebtBlocker,
-  wantGoal, resolveDialogueTree, CORE_COMPANIONS, PERSONAL_TRAITS, LORE_KEEPSAKES,
+  wantGoal, resolveDialogueTree, reactionLine, CORE_COMPANIONS, PERSONAL_TRAITS, LORE_KEEPSAKES,
 } from '../run.js';
 import { stepText, INTRO } from '../tutorial.js';
 import {
@@ -1422,16 +1422,7 @@ export function formatChoiceEffects(rawEff = {}, { reveal = false, wrap = true }
   return tags.length ? ` <small class="choice-eff">(${esc(tags.join(', '))})</small>` : '';
 }
 
-// How they took what you said, in words first (8.1). Trust carries most of it; Morale a little.
-export function reactionLine(name, eff = {}) {
-  const score = (typeof eff.trust === 'number' ? eff.trust : 0) + (typeof eff.morale === 'number' ? eff.morale / 2 : 0);
-  if (score >= 4) return `${name} is clearly glad you said that.`;
-  if (score >= 1.5) return `${name} seems to appreciate that.`;
-  if (score > 0) return `${name} takes it well enough.`;
-  if (score === 0) return `${name} gives nothing away.`;
-  if (score > -3) return `${name} doesn't much like that.`;
-  return `${name} won't forget that in a hurry.`;
-}
+export { reactionLine };
 
 export function talkModal(run, talkUi = null, sceneOverride = null) {
   if (!run || !talkUi) return '';

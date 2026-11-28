@@ -1715,7 +1715,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
           label: `We need better training and steel before we take the Boss of ${aMid}.`,
           effects: { trust: 4, morale: 3 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} nods once and looks back toward the posts.`,
+          responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`,
         },
         {
           id: 'stuck_synergy',
@@ -1731,14 +1731,14 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
           label: `One more push and ${aMid} is ours.`,
           effects: { trust: 5, morale: 6, stress: -5 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} tightens their wrist wraps and heads back toward the pells.`,
+          responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`,
         },
         {
           id: 'stuck_followup_retune',
           label: 'If they know our pattern, we change it.',
           effects: { morale: 4, xp: 1 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} weighs the idea for a second, then nods.`,
+          responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`,
         },
       ]
     : [
@@ -1753,7 +1753,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
           label: 'Steady. I won\'t break you out of impatience.',
           effects: { trust: 6, morale: 6, stress: -10 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} lets out a slow breath and nods.`,
+          responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`,
         },
       ];
 
@@ -1888,14 +1888,14 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
             label: 'Well fought. Take the night to rest.',
             effects: { morale: 6, trust: 5, stress: -5 },
             responseSpeaker: 'narrator',
-            responseText: `${fName} nods and heads toward the wash-basin.`,
+            responseText: `"I'll take it." ${fName} heads for the wash-basin, already unbuckling.`,
           },
           {
             id: 'focus_next_boss',
             label: 'Keep your edge sharp. The Boss is the real prize.',
             effects: { morale: 2, xp: 1, trust: 3 },
             responseSpeaker: 'narrator',
-            responseText: `${fName} wipes the grip clean and nods once.`,
+            responseText: `${fName} wipes the grip clean. "The Boss, then. I'll be ready."`,
           },
         ]
       : [
@@ -1910,7 +1910,7 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
             label: 'Review the rounds with Galen-VII and close the gap.',
             effects: { morale: 2, xp: 1, trust: 3 },
             responseSpeaker: 'narrator',
-            responseText: `${fName} nods shortly and walks off toward the colonnade.`,
+            responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`,
           },
         ],
     run,
@@ -1944,14 +1944,14 @@ function buildCrownedChampionScene(run, f, coreId, tier, ctx, isQueued) {
         label: `Wear the laurel well, ${fName}.`,
         effects: { morale: 9, trust: 7, stress: -5 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} glances up at the plaque once, then goes back to the bench.`,
+        responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`,
       },
       {
         id: 'remind_expectations',
         label: 'A title draws tougher challengers. Stay sharp.',
         effects: { morale: 4, trust: 5, xp: 1 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} touches the wall beneath the fresh letters and nods.`,
+        responseText: `${fName} touches the wall beneath the fresh letters. "Let them come. I'd rather they came to me."`,
       },
     ],
     run,
@@ -1994,10 +1994,10 @@ function buildPeerCrownedScene(run, f, coreId, alreadyChamp, ctx, isQueued) {
     ? [
         {
           id: 'twin_pillars',
-          label: 'Continue.',
+          label: 'Two champions under one roof. Well done, both of you.',
           effects: { morale: 6, trust: 5, stress: -4 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} rests a hand on the doorframe a moment, then goes back out to the yard.`,
+          responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`,
         },
       ]
     : [
@@ -2196,7 +2196,7 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
         label: subType === 'after_win' ? 'The palace knows this house now. That cuts both ways.' : 'You walked out of the Emperor\'s arena alive. Rest tonight.',
         effects: { morale: 7, trust: 6, stress: -8 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} stands a moment longer, then turns toward the barracks.`,
+        responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`,
       },
     ],
     run,
@@ -2326,7 +2326,7 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
           label: 'Keep the lamps low and the gate shut.',
           effects: { ...suspRelief(-3), morale: 3, trust: 3, stress: -4 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} nods once and checks the bolt on the postern.`,
+          responseText: `"Low lamps. Shut gate." ${fName} checks the bolt on the postern, then checks it again.`,
         },
         {
           id: 'hold_the_course',
@@ -2537,7 +2537,7 @@ function buildRebelScene(run, f, coreId, subType, isQueued) {
         label: accepted ? 'Not a word outside these walls.' : 'It\'s done. We don\'t speak of it.',
         effects: { morale: 4, trust: 4 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} keeps their eyes on the flagstones and slips back into the shade.`,
+        responseText: `${fName} keeps both eyes on the flagstones and slips back into the shade.`,
       },
     ],
     run,
@@ -2599,7 +2599,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
           label: 'Put it to good use.',
           effects: { morale: 4, trust: 4 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} runs a palm over the fresh cut stone and heads back to the drills.`,
+          responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`,
         },
       ],
       run,
@@ -2656,7 +2656,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
     fighter: f,
     title: isDisliked ? 'Unwanted Furnishing' : showKeepsakeUnlock ? `Keepsake Awakened: ${ks.name}` : 'New Room Furnishing',
     isQueued,
-    leadText: `Inside their quarters, ${fName} looks around at the newly arranged room.`,
+    leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`,
     fighterText: text,
     choices: isDisliked
       ? [
@@ -2674,7 +2674,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
             label: showKeepsakeUnlock ? 'May it serve you well.' : 'Rest well before the next card.',
             effects: { morale: showKeepsakeUnlock ? 10 : 5, trust: showKeepsakeUnlock ? 10 : 4, stress: showKeepsakeUnlock ? -10 : -4 },
             responseSpeaker: 'narrator',
-            responseText: `${fName} nods and looks back around the room.`,
+            responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`,
           },
         ],
     run,
@@ -2716,7 +2716,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
             label: 'It is already done. Back to work.',
             effects: {},
             responseSpeaker: 'narrator',
-            responseText: `${fName} squares their shoulders and steps back into line.`,
+            responseText: `"So it is." ${fName} straightens up and steps back into line.`,
           },
         ],
         run,
@@ -2736,14 +2736,14 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
           label: `I'll see to it. (${item.goal})`,
           effects: { trust: 5, morale: 4, acceptWant: item.id },
           responseSpeaker: 'narrator',
-          responseText: `${fName} nods once and steps back toward the yard.`,
+          responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`,
         },
         {
           id: 'refuse_want',
           label: 'Not now. The house can\'t spare it.',
           effects: { morale: -10, trust: -8, refuseWant: item.id },
           responseSpeaker: 'narrator',
-          responseText: 'They nod once, and go back to the yard.',
+          responseText: '"Not now. I have heard that before." They go back to the yard.',
         },
       ],
       run,
@@ -2757,7 +2757,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
       fighter: f,
       title: `Fulfilled: ${item.title ?? item.label}`,
       isQueued,
-      leadText: `${fName} seeks you out after seeing their request met.`,
+      leadText: `${fName} seeks you out. The request has been met.`,
       fighterText: item.thanks,
       choices: [
         {
@@ -2765,7 +2765,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
           label: 'You earned it.',
           effects: { morale: 10, trust: 8, stress: -5, xp: 2, renown: 2 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} nods and heads back to the yard.`,
+          responseText: `"I did, didn't I." For once, ${fName} almost smiles.`,
         },
       ],
       run,
@@ -2779,7 +2779,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
     fighter: f,
     title: `Unfulfilled Request: ${item.title ?? item.label}`,
     isQueued,
-    leadText: `${fName} stands stiffly in the yard after their request went unmet.`,
+    leadText: `${fName} stands stiffly in the yard. The request went unmet.`,
     fighterText: item.sulk,
     choices: [
       {
@@ -2936,8 +2936,8 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
     title: isKill ? 'Blood on the Thumb' : 'The Merciful Hand',
     isQueued,
     leadText: isKill
-      ? `After the execution on the sand, ${fName} cleans their weapon in silence by the water trough.`
-      : `After sparing their beaten opponent in the arena, ${fName} walks back through the gate to quiet nods from the barracks.`,
+      ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.`
+      : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`,
     fighterText: isKill
       ? (killLines[coreId] ?? 'I finished them as you ordered, Lanista.')
       : (spareLines[coreId] ?? (spareCount >= 2
@@ -2969,7 +2969,7 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
             label: 'We fight to win, not to butcher slaves for the Palatine box.',
             effects: { morale: 8, trust: 8, stress: -8, ...(coreId === 'elf' && plotActive ? { plotTrust: 1 } : {}) },
             responseSpeaker: 'narrator',
-            responseText: `${fName} nods quietly and returns to the yard.`,
+            responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`,
           },
         ],
     run,
@@ -3002,7 +3002,7 @@ function buildHadesOrVulcanScene(run, f, coreId, isHades, isQueued, sceneIdOverr
           label: 'Welcome back.',
           effects: { morale: 10, trust: 10, stress: -10 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} pulls the wool blanket closer and nods.`,
+          responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`,
         },
       ],
       run,
@@ -3149,6 +3149,19 @@ function buildStaffScene(run, staff, topicId) {
             effects: ready('staff_trainer_fighters') ? { trust: 3, staffRosterMorale: 2 } : {},
             responseText: 'Leave the sweat to me, Lanista. Just don\'t send them out exhausted when the horn blows.',
           },
+          {
+            // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about.
+            id: 'ask_trainer_behind',
+            label: 'Who\'s furthest behind?',
+            effects: {},
+            followUp: {
+              text: 'Honestly? Whoever thinks they\'ve finished learning. It changes week to week, and it\'s never the one you\'d guess.',
+              choices: [
+                { id: 'trainer_extra_hours', label: 'Give them extra hours. I\'ll pay for the oil.', effects: ready('staff_trainer_fighters') ? { trust: 4, staffRosterMorale: 2 } : {}, responseText: 'That I can use. They\'ll curse you by the second day and thank you by the tenth.' },
+                { id: 'trainer_cut_loose', label: 'If they won\'t learn, they won\'t last.', effects: { trust: -2 }, responseText: 'I buried a lot of men who thought like that, Lanista. Some of them were officers.' },
+              ],
+            },
+          },
         ],
         run,
       });
@@ -3195,6 +3208,19 @@ function buildStaffScene(run, staff, topicId) {
           label: 'Run a live sparring drill.',
           effects: ready('staff_trainer_regimen') ? { trust: 3, staffTraineeMorale: 3, staffTraineeStress: -3 } : {},
           responseText: 'Shields up, chins down. You heard the Lanista. Move your feet.',
+        },
+        {
+          // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most).
+          id: 'ask_trainer_need',
+          label: 'What do they need most this month?',
+          effects: {},
+          followUp: {
+            text: 'Legs. They all swing well enough. Nobody wants to run the stairs. Give me the stairs and I\'ll give you a fighter still standing in round five.',
+            choices: [
+              { id: 'trainer_stairs', label: 'Then run the stairs. All of them.', effects: ready('staff_trainer_regimen') ? { trust: 4, staffTraineeMorale: 1, staffTraineeStress: -3 } : {}, responseText: 'Ha. They\'ll hate you. Good.' },
+              { id: 'trainer_swings', label: 'The crowd pays for swings, not stairs.', effects: { trust: -2 }, responseText: 'The crowd pays for whoever is still swinging in round five. Your coin, Lanista.' },
+            ],
+          },
         },
       ],
       run,
@@ -3286,6 +3312,19 @@ function buildStaffScene(run, staff, topicId) {
           effects: ready('staff_doctor_wounds') ? { trust: 4, staffMedbayStress: -5, staffMedbayMorale: 3 } : {},
           responseText: 'Clean linen and a quiet night. That does half my work for me.',
         },
+        {
+          // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most).
+          id: 'ask_doctor_worry',
+          label: 'Who worries you most?',
+          effects: {},
+          followUp: {
+            text: hurtCount === 0 ? 'Nobody today. Ask me again after the next card.' : 'The ones who tell me they are fine. They are never fine.',
+            choices: [
+              { id: 'doctor_rest_them', label: 'Then they rest until you clear them.', effects: ready('staff_doctor_wounds') ? { trust: 5, staffMedbayStress: -5, staffMedbayMorale: 2 } : {}, responseText: 'Thank you. You would be surprised how rarely a lanista says that.' },
+              { id: 'doctor_patch_fast', label: 'Patch them quickly. I need them on the card.', effects: { trust: -2 }, responseText: 'I heard you. I will patch them. I will not pretend it was my advice.' },
+            ],
+          },
+        },
       ],
       run,
     });
@@ -3307,6 +3346,19 @@ function buildStaffScene(run, staff, topicId) {
           label: 'Keep the files up to date.',
           effects: ready('staff_steward_cast') ? { trust: 5, loreFlag: 'steward_unit91_brief' } : { loreFlag: 'steward_unit91_brief' },
           responseText: 'I always do, Lanista. Whether anyone listens is between you and the upholsterer.',
+        },
+        {
+          // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file).
+          id: 'ask_steward_my_file',
+          label: 'And what\'s in my file?',
+          effects: ready('staff_steward_cast') ? { trust: 1 } : {},
+          followUp: {
+            text: 'Mostly arithmetic, Lanista. And one note that reads "listens, occasionally". I am revising it.',
+            choices: [
+              { id: 'steward_revise_up', label: 'Revise it upwards, then.', effects: ready('staff_steward_cast') ? { trust: 4, loreFlag: 'steward_unit91_brief' } : { loreFlag: 'steward_unit91_brief' }, responseText: 'Pending further evidence. But I have sharpened the stylus.' },
+              { id: 'steward_burn_mine', label: 'Burn my file.', effects: { trust: -2, loreFlag: 'steward_unit91_brief' }, responseText: 'Of course, Lanista. I will keep a copy of the ashes.' },
+            ],
+          },
         },
       ],
       run,
@@ -3331,6 +3383,19 @@ function buildStaffScene(run, staff, topicId) {
           responseSpeaker: 'narrator',
           responseText: 'He inclines his head once. "Very good, Lanista. Now, if we might return to the grain bill."',
         },
+        {
+          // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune).
+          id: 'ask_steward_tune',
+          label: 'What is the tune?',
+          effects: {},
+          followUp: {
+            text: 'A work-song from the foundry where I was cast. The smiths sang it to keep their hammers in time. It is not sentimental, Lanista. It is calibration.',
+            choices: [
+              { id: 'steward_sing_on', label: 'Then calibrate as loudly as you like.', effects: ready('staff_steward_aria') ? { trust: 5, staffRosterMorale: 2, loreFlag: 'steward_aria_encouraged' } : { loreFlag: 'steward_aria_encouraged' }, responseSpeaker: 'narrator', responseText: 'For a moment his eye-lamps flicker, almost shyly. "Very good, Lanista. The grain bill, then."' },
+              { id: 'steward_hum_lower', label: 'Calibrate quietly. The fighters need their sleep.', effects: { trust: -1 }, responseText: 'Understood. I will keep it to a lower register.' },
+            ],
+          },
+        },
       ],
       run,
     });
@@ -3352,6 +3417,19 @@ function buildStaffScene(run, staff, topicId) {
         label: 'Keep the ledgers balanced.',
         effects: ready('staff_steward_ledger') ? { trust: 3 } : {},
         responseText: 'The Censor counts it monthly. I count it nightly. One of us enjoys it.',
+      },
+      {
+        // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up).
+        id: 'ask_steward_worry',
+        label: 'What keeps you up at night?',
+        effects: {},
+        followUp: {
+          text: 'The Winter Tribute. It comes every year, and every year someone is surprised by it. I would rather it was not you.',
+          choices: [
+            { id: 'steward_tribute_ready', label: 'Then we\'ll be ready for it.', effects: ready('staff_steward_ledger') ? { trust: 4 } : {}, responseText: 'I will hold you to the arithmetic, Lanista.' },
+            { id: 'steward_tribute_later', label: 'That\'s next winter\'s problem.', effects: { trust: -2 }, responseText: 'So everyone says. Every winter.' },
+          ],
+        },
       },
     ],
     run,
@@ -3504,6 +3582,17 @@ function hubToneEffects(voice, tone, topicId) {
   return tone === 'curious' ? {} : { morale: 1, trust: 1 };
 }
 
+/** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */
+export function reactionLine(name, eff = {}) {
+  const score = (typeof eff.trust === 'number' ? eff.trust : 0) + (typeof eff.morale === 'number' ? eff.morale / 2 : 0);
+  if (score >= 4) return `${name} is clearly glad you said that.`;
+  if (score >= 1.5) return `${name} seems to appreciate that.`;
+  if (score > 0) return `${name} takes it well enough.`;
+  if (score === 0) return `${name} gives nothing away.`;
+  if (score > -3) return `${name} doesn't much like that.`;
+  return `${name} won't forget that in a hurry.`;
+}
+
 /** The everyday-topic replies (plain data, so trees stay cloneable). Exported for tests. */
 export function hubTopicReplies(f, coreId, topicId) {
   const spec = HUB_TOPIC_REPLIES[topicId];
@@ -3563,7 +3652,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       fighter: f,
       title: `On ${aMid}`,
       isQueued: false,
-      leadText: `You ask ${fName} for their reading of ${aMid}.`,
+      leadText: `You ask ${fName} for a reading of ${aMid}.`,
       fighterText: lines[coreId] ?? auxArena[f?.kind] ?? `${aName}. Don't send us out tired, Lanista, and we'll bring the purse home.`,
       choices: hubTopicReplies(f, coreId, 'ask_arena'),
       run,
@@ -3601,7 +3690,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       fighter: f,
       title: 'Their Quarters',
       isQueued: false,
-      leadText: `You ask ${fName} how they find their quarters.`,
+      leadText: `You ask ${fName} about the quarters.`,
       fighterText: text,
       choices: hubTopicReplies(f, coreId, 'ask_room'),
       run,

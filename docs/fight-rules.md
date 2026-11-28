@@ -1329,4 +1329,5 @@ Each is a fix to a rule that did not work as written; no balance number moved.
 - A liked tone pays the topic's old reward (arena +2 Morale +2 Trust; quarters and past +2 Morale +3 Trust). A neutral warm or blunt reply pays +1 Morale +1 Trust. A neutral question pays nothing by itself. A disliked reply costs 2 Trust; a disliked question costs 1. Nothing here costs Morale.
 - The cooldowns are unchanged: each topic pays (or costs) at most once every 4 weeks, and the past only once. The quarters hint is noted on every path.
 - Reply buttons hide Morale, Stress, Trust, XP, Renown and the plot's trust and suspicion until the reply is given. Gold, items and other costs still show.
+- Staff routine topics (Kaeso: the yard and the drills; Lyra: the wounded; Galen-VII: the files, the tune and the ledger) each gain a follow-up question. The considerate reply pays about the topic's old reward (+4 or +5 Trust, plus the same roster, trainee or medbay effects). The careless reply costs 2 Trust. Asking Galen-VII about your own file earns +1 Trust by itself. The staff cooldowns are unchanged (4 weeks per topic).
 - The bots never talk, so the balance gates are unaffected.

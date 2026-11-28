@@ -7,6 +7,9 @@ What changed from version to version, newest first. Each frozen version can stil
 - **Talking to people is now a conversation.** On the everyday topics (the arena, their quarters, their past) you can wrap it up warmly, wrap it up bluntly, or ask a follow-up question. They answer, and then you reply again. You can start these from their greeting too.
 - **You no longer see how someone will take a reply before you give it.** Reply buttons still show costs such as Gold, but not Morale, Stress or Trust. Each fighter has their own taste: some like plain speaking, some like being asked, some like warmth. Once you've spoken they react in their own words, and a line under their reply says how it landed and what it changed. A reply they dislike costs a little Trust, never Morale. As before, each topic only changes anything once a month (their past only once).
 - **The conversation reads like one.** Their lines sit on the left, yours on the right, and the narration in between, so you can scroll back through the exchange.
+- **House staff talk back too.** Kaeso, Lyra and Galen-VII each have a follow-up question on their routine topics. A considerate reply earns their Trust; a careless one costs it.
+- **Wording pass.** Replies that used to end with someone nodding and walking back to the yard now say something. Lines that called a named fighter "they" have been reworded to need no pronoun. The few silent exits that mean something, like the turn away after you hand names to the palace, are unchanged.
+- **Text client:** a reply that asks a question shows their answer and the next replies. You then answer with `question>reply` (for example `talk orc ask_arena ask_draw>beat_them`). The result says how it landed.
 
 ## 8.0.1 (2026-11-27): fixes, a guide to your first Boss, and dialogue polish
 

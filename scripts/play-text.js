@@ -27,7 +27,7 @@ import {
   bossLossFavor, raisable, reanimate, reanimateBlocker, reanimatePrice, spareFavor, spareFavorWhy, owedLeft, purseGold, keepsBuyIn, stewardTask, stewardRewardText, risingProgress, archrival, checkQuests, answerSummons, refuseSummons, rite,
   wantGoal, buildRoom, upgradeRoom, getCompanionPool, recruitedCompanionIds, freeDraftPicks, companionPrice, companionBlocker, draftCompanion, recruitCompanion,
   retuneClass, retuneTrait, retuneHumor, reviveHades, restoreRevenant, restoreRevenantPrice,
-  borrowFavor, payFavorDebt, borrowHouse, payHouseDebt, activeHouseDebts, resolveDialogueTree, applyDialogueChoice, espionageOdds, overtrainedByWeek, freeFightDay,
+  borrowFavor, payFavorDebt, borrowHouse, payHouseDebt, activeHouseDebts, resolveDialogueTree, resolveChoicePath, reactionLine, applyDialogueChoice, espionageOdds, overtrainedByWeek, freeFightDay,
 } from '../src/run.js';
 const getSummonsPower = (run) => (typeof runApi.summonsPower === 'function' ? runApi.summonsPower(run) : arenaPower(run, SUMMONS.tier, 0));
 import { buildBlocker, buildingKnown, upgradeBlocker, plotCount, rosterCap, trainCap, trainCost, oracleLevel, maxLevel, levelInfo, effectAt } from '../src/ludus.js';
@@ -64,6 +64,7 @@ export const HELP = `Commands (ids like f3 and b2 are shown in brackets):
   draft <coreId> [cls]          draft a Core Companion (unit91|basa|orc|android|elf) in Week 0
   recruit-companion <coreId> [cls]  recruit a Core Companion for Gold after Week 0
   talk <id|staff:trainer|staff:doctor|staff:steward> [scene] [choice] [--confirm]  speak with a fighter or house staff
+                                (a reply that asks a question shows their answer; then reply with question>reply, e.g. ask_draw>beat_them)
   retune <id> <class|trait|humor> <value> [weapon]  Shrine/Temple of Fortuna re-tuning
   hades <id>                    Temple of Hades: revive a fallen fighter whole
   restore-revenant <id>         Temple of Hades: restore a hollowed Core Companion Revenant
@@ -884,17 +885,26 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
       if (!actor) throw new Error(`No fighter or staff "${id}" found.`);
       if (scene && choice) {
         const tree = resolveDialogueTree(run, actor, scene);
-        const picked = (tree.choices ?? []).find((c) => c.id === choice || c.choice === choice);
+        const picked = resolveChoicePath(tree, choice);
         if (picked?.locked) {
           throw new Error(`Choice "${choice}" is locked${picked.lockReason ? `: ${picked.lockReason}` : '.'}`);
         }
         if (choice === 'side_with_varok_crush_plot' && !confirmed) {
           return `WARNING: Siding with Varok and crushing the rising permanently ends the rebel plot.\nRe-run \`talk ${id} ${scene} ${choice} --confirm\` to confirm.`;
         }
+        // 8.1: a reply that leads on prints their answer and the next replies; nothing is applied yet.
+        if (picked?.followUp) {
+          const fu = picked.followUp;
+          const fuLines = [`You: ${picked.label}`, fu.speaker === 'narrator' ? fu.text : `${actor.name}: ${fu.text}`, 'Choices:'];
+          for (const c of fu.choices) fuLines.push(`  [${c.path}] ${c.label}${c.locked ? ` [LOCKED: ${c.lockReason || 'requirements not met'}]` : ''}`);
+          fuLines.push(`Reply with: talk ${id} ${scene} <choice>`);
+          return fuLines.join('\n');
+        }
         const res = applyDialogueChoice(run, actor.id, scene, choice);
         const reply = res?.responseText ?? 'Spoken.';
         const speakerLine = res?.replySpeaker === 'narrator' ? reply : `${actor.name}: ${reply}`;
-        return `${speakerLine}\n\n${look()}`;
+        const landed = reactionLine(actor.name, picked?.effects ?? {});
+        return `${speakerLine}\n(${landed})\n\n${look()}`;
       }
       const tree = resolveDialogueTree(run, actor, scene || null);
       const lines = [`-- ${actor.name}: ${tree.title} [${tree.id}] --`];
