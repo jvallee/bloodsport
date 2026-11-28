@@ -1,6 +1,26 @@
 # Blood and Circus (formerly Bloodsport): handoff for the next agent
 
-Last updated 2026-11-23, at **version 7.4.0** (7.1–7.4: the designer's `docs/roadmap-v7.md`; live at the root; 6.0.5 frozen into `/v6/`; tag `v7.0`). 7.0.0 split `src/run.js` into `src/run/`, fixed a long audit of bugs, and rebalanced Seasons and Heat: all 20 gates pass (`docs/roadmap-v2.md`, "v7.0.0"). 7.4.0 adds Phases 2–4 of `docs/roadmap-v7.md` (Bleeding and wound affinities, unrest and The Chains Break, moles and covert ops). The designer chose: the Death-Gate guardrail wins for Blood Thinner; a converted Humour is permanent; covert ops stay at the three. Next: the designer's rewrite of the PLACEHOLDER words (`docs/text-to-rewrite.md`, sections 15–16), and a bot that chooses Temperament decor on purpose.
+## Start here: the current state (8.1.1, 2026-11-28)
+
+- **Version:** 8.1.x is live at https://jvallee.github.io/bloodsport/ (`src/version.js`, kept equal to `package.json`). The save format is **8** (`SAVE_VERSION` in `src/run/helpers.js`; migrations in `src/run/migrations.js`).
+- **Releasing:** merge the release branch into `main` and push. GitHub Pages deploys `main` as it is, and `.github/workflows/tag-release.yml` tags `v<VERSION>` (Claude sessions can push branches but not tags). The user deletes old branches.
+- **Balance:** `npm run check` has **24 gates** (300 careers, about 25 minutes in a cloud session; run it in the background and don't stop it). 8.0.0, 8.0.1, 8.1.0 and 8.1.1 give the same report line for line (`docs/roadmap-v2.md`).
+- **Recent versions:**
+  - 8.0: Palatina, Core Companions, branching dialogue trees, interactive staff, Hades and debt.
+  - 8.0.1: fixes and the guided tutorial to the first Boss.
+  - 8.1.0: conversations. Everyday and staff topics are a short exchange (`question>reply` choice paths, `resolveChoicePath` in `src/dialogueTrees.js`). Feelings are hidden on reply buttons until you speak. Each voice has a hidden taste in tone (`HUB_TONE_TASTE`).
+  - 8.1.1: fixes from the 8.1 review.
+- **Open decisions for the designer:**
+  - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
+  - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
+- **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations. After code edits, run `npm run text-index` then `-- --check`.
+- **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
+- **Style the user wants:**
+  - Plain British English in the CHANGELOG and in player text.
+  - No em dashes or exclamation marks in fighters' voices (tests check this).
+  - Never guess a fighter's pronouns: write lines that need none.
+
+Everything below is older history, kept for reference. The sections on how the user likes to work (2), architecture (4), the balance toolkit (5), procedures (6) and gotchas (7) still apply, with the corrections above.
 
 ## 1. What this is
 
@@ -17,7 +37,7 @@ Last updated 2026-11-23, at **version 7.4.0** (7.1–7.4: the designer's `docs/r
 - **Be autonomous.** Implement worthwhile feedback without asking, then report clearly what changed and why. The user often hands over a batch of requests and goes to sleep. Finish everything, playtest, and leave a clear morning report.
 - **Goal:** make the game "very user friendly, fun, addictive and immersive". The user welcomes proactive fun ideas (end reports with a few), and likes it when you go ahead and build the small ones you suggest (2026-11-01).
 - **Commit often** with clear messages. Run `npm test` before every commit. **Never weaken, skip or delete a test.** When a deliberate rule change breaks a test, update the expected value and say so.
-- **Balance:** every balance or rules change must pass `npm run check` (20 gates since 7.0.0, measured on seasons; it takes about 12 minutes on 4 cores, so run it in the background). When a gate fails, sweep the values and pick from a table; don't guess.
+- **Balance:** every balance or rules change must pass `npm run check` (24 gates since 7.x; about 25 minutes in a cloud session, so run it in the background). When a gate fails, sweep the values and pick from a table; don't guess.
 - **Docs:** record every number change in `docs/fight-rules.md`, and every player-visible change in `CHANGELOG.md` under "Unreleased" (the user likes a summary of changes between versions).
 - **Versions:**
   - A new major version is frozen into `/vN/` with a tag.
@@ -210,7 +230,7 @@ The v5 content release is live. On top of it, two batches of v5 updates were mad
   - Rule refusals throw `Refused` (`src/errors.js`). Anything else opens the bug-report box.
   - New actions must be added to `GAME_ACTIONS` in `src/game.js`.
 - **Seeded RNG:** separate streams per system (market, opponents, fight, growth, events, houses, patron). `Math.random` is only allowed in `randomSeed()`. Never roll dice while rendering (e.g. `opponentFor` is read-only; brackets are drawn at the start of the tournament week).
-- **Saves:** `SAVE_VERSION` is 3 in `src/run.js`. Migrate old saves rather than break them; new optional fields use `?? default`.
+- **Saves:** `SAVE_VERSION` is 8 in `src/run/helpers.js` (re-exported by `src/run.js`). Migrate old saves rather than break them; new optional fields use `?? default`.
 - **Tests:** one file per module, plus feature files such as `tests/signature-mercy.test.js` and `tests/v5-update.test.js`. `tests/setup.js` switches weekly events off; `tests/helpers.js` has `blank()` fighters.
 - **Whole-career test loops** live in `tests/run.test.js`, `tests/ui.test.js` and `tests/debug.test.js`. They must resolve any new blocking state (they now resolve `run.mercy`). Add the same handling there if you add another blocking choice.
 
