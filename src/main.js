@@ -1,7 +1,7 @@
 // App state, saving, coach tips and event wiring. Game rules live in run.js / fight.js; markup in src/ui/.
 
 import { mortalDanger, canThrowTowel, suggestTactic, hypeOf } from './fight.js';
-import { createRun, matchOptions, serialize, deserialize, opponentFor, fightBlocker, bracketView, betQuote, spareFavorWhy, owedLeft, keepsBuyIn, overtrainedByWeek, demandMet, espionageOdds, freeFightDay, freeDraftPicks, resolveDialogueTree, houseOf, debtPenaltyFor, demandFromEmperor } from './run.js';
+import { createRun, matchOptions, serialize, deserialize, opponentFor, fightBlocker, bracketView, betQuote, spareFavorWhy, owedLeft, keepsBuyIn, overtrainedByWeek, demandMet, espionageOdds, freeFightDay, freeDraftPicks, resolveDialogueTree, resolveChoicePath, houseOf, debtPenaltyFor, demandFromEmperor } from './run.js';
 import { VILLA_PLOTS, CRYPT_HADES_SLOT, plotById, isPlotUnlocked, resolveEstateSlots, maxLevel, plotsFree } from './ludus.js';
 import { applyGameAction, isGameAction } from './game.js';
 import { buildReport } from './debug.js';
@@ -429,6 +429,9 @@ function render() {
       ?? app.querySelector('.modal button:not(.close):not([disabled])')
       ?? app.querySelector('.modal button:not([disabled])');
     focusTarget?.focus?.();
+    // 8.1: a conversation reads from the top down, so keep its newest lines in view.
+    const transcript = app.querySelector('.talk-transcript');
+    if (transcript) transcript.scrollTop = transcript.scrollHeight;
   }
   renderFight();
 }
@@ -742,6 +745,20 @@ const actions = {
     const next = { fighterId: d.id || talkUi?.fighterId, sceneId: d.scene || null, response: null };
     talkUi = isTalkUiValid(run, next) ? next : null;
   },
+  // 8.1: a reply that leads on to more conversation: the screen moves on; nothing is applied until the exchange ends.
+  'talk-step': (d) => {
+    if (!talkUi) return;
+    const actor = isStaffId(d.id) ? getStaffActor(d.id) : run.roster.find((x) => x.id === d.id || x.coreId === d.id);
+    const tree = actor ? resolveDialogueTree(run, actor, d.scene || talkUi.sceneId) : null;
+    const c = tree ? resolveChoicePath(tree, d.path) : null;
+    if (!c?.followUp || c.locked) return;
+    talkUi = {
+      ...talkUi,
+      sceneId: tree.id,
+      path: d.path,
+      history: [...(talkUi.history ?? []), { label: c.label, text: c.followUp.text, narrator: c.followUp.speaker === 'narrator' }],
+    };
+  },
   'talk-close': () => { talkUi = null; },
   'export-save': () => {
     const blob = new Blob([exportSave({ run, codex, legacy, version: VERSION })], { type: 'application/json' });
@@ -808,7 +825,7 @@ function gameAction(name, data = {}) {
       ? getStaffActor(data.id)
       : run.roster.find((x) => x.id === data.id || x.coreId === data.id);
     const tree = actor ? resolveDialogueTree(run, actor, data.scene) : null;
-    const c = tree?.choices?.find((x) => x.id === data.choice);
+    const c = tree ? resolveChoicePath(tree, data.choice) : null;
     if (c && !c.locked) {
       talkReply = {
         fighterId: actor.id,
@@ -818,6 +835,8 @@ function gameAction(name, data = {}) {
         sceneId: tree.id,
         treeSnapshot: { id: tree.id, title: tree.title, isQueued: Boolean(tree.isQueued), beats: tree.beats },
         text: c.responseText,
+        youLabel: c.label,
+        history: talkUi?.history ?? [],
       };
     }
   }
@@ -839,7 +858,8 @@ function gameAction(name, data = {}) {
       fighterId: talkReply.fighterId,
       sceneId: talkReply.sceneId,
       treeSnapshot: talkReply.treeSnapshot,
-      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName },
+      history: talkReply.history,
+      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName, youLabel: talkReply.youLabel, effects: dialogueRes?.effects ?? {}, feel: dialogueRes?.choice?.effects ?? dialogueRes?.effects ?? {} },
     };
   }
   after[name]?.();
@@ -989,7 +1009,7 @@ const SKIP_SAVE_ACTIONS = new Set([
   'new-run', 'replay-seed', 'start-career', 'daily-challenge', 'bug-reload', 'career-load',
   'bug-copy', 'bug-download', 'export-save', 'import-save', 'mobile-pane',
   'estate-select-slot', 'estate-mode', 'estate-open-room', 'estate-mobile-floor',
-  'estate-room-slot', 'estate-move-start', 'estate-move-cancel',
+  'estate-room-slot', 'estate-move-start', 'estate-move-cancel', 'talk-step',
   'talk-open', 'talk-topic', 'talk-close',
 ]);
 

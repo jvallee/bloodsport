@@ -384,3 +384,14 @@ and the bots built on it (long, legacy, the Heat runs, brawler).
 It needs a version of its own, with a decision on the gate.
 Confirmed in the cloud session (`npm run check`, 300 careers, on the released 8.0.1): **24/24**, and the gate report is
 identical to 8.0.0's line for line. Bot careers are identical to 8.0.0's too.
+
+
+### v8.1.0 (conversations)
+
+Dialogue only: everyday and staff topics become short exchanges, feelings are hidden until a reply is given, and the
+wording is reworked. The career bots never talk, so no dice roll moves. The bot fingerprint (12 Season careers, the
+loyalist, the speed split and tactics sims) hashes identically on 8.0.1 and 8.1.0.
+
+`npm run check` (300 careers), in the cloud session: **24/24**. Apart from the progress lines, the report is identical
+to 8.0.1's line for line: first career 27%, Full Legacy 44%, Long Road 25%, Boss win per attempt 89 · 62 · 33 · 40 · 15.
+The new dialogue numbers (tone tastes, rewards and costs) are in `docs/fight-rules.md`, "8.1.0".

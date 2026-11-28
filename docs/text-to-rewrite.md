@@ -1134,37 +1134,37 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:1442](../src/dialogueTrees.js#L1442) | // ---------- Per-Milestone Scene Generators — PLACEHOLDER ---------- |
-| [src/dialogueTrees.js:1444](../src/dialogueTrees.js#L1444) | // PLACEHOLDER: First fight scenes for the designer. |
-| [src/dialogueTrees.js:1454](../src/dialogueTrees.js#L1454) | lead: `In the yard basin, ${f.name} scrubs arena sand from her knuckles with cold water. She does not look up when your shadow falls across the stone.`, |
-| [src/dialogueTrees.js:1640](../src/dialogueTrees.js#L1640) | // PLACEHOLDER: Progressive 3-stage stuck-on-tier scenes for the designer. |
-| [src/dialogueTrees.js:1653](../src/dialogueTrees.js#L1653) | 1: `Months now in ${aMid}, Lanista. In the war, attacking the same wall a third time was called a fault. I don't mind. I only want to know whether you've noticed.`, |
-| [src/dialogueTrees.js:1761](../src/dialogueTrees.js#L1761) | // PLACEHOLDER: Per-tier tournament win and loss scenes for the designer. |
-| [src/dialogueTrees.js:1772](../src/dialogueTrees.js#L1772) | 1: 'Cheap iron and unwashed crowds throwing turnip rinds. At least the purse buys clean oil and suture thread.', |
-| [src/dialogueTrees.js:1906](../src/dialogueTrees.js#L1906) | // PLACEHOLDER: Crowned Champion scenes for the designer. |
-| [src/dialogueTrees.js:1913](../src/dialogueTrees.js#L1913) | unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`, |
-| [src/dialogueTrees.js:1947](../src/dialogueTrees.js#L1947) | // PLACEHOLDER: Peer Crowned scenes for the designer. |
-| [src/dialogueTrees.js:1958](../src/dialogueTrees.js#L1958) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`, |
-| [src/dialogueTrees.js:2017](../src/dialogueTrees.js#L2017) | // PLACEHOLDER: Imperial Summons scenes for the designer. |
-| [src/dialogueTrees.js:2027](../src/dialogueTrees.js#L2027) | unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.', |
-| [src/dialogueTrees.js:2192](../src/dialogueTrees.js#L2192) | // PLACEHOLDER: Three-tier palace suspicion warning scenes for the designer. |
-| [src/dialogueTrees.js:2202](../src/dialogueTrees.js#L2202) | unit91: 'The water-seller opposite our gate has changed shift three times in two days, and none of the replacements know how to carry a yoke. Someone is counting who comes and goes.', |
-| [src/dialogueTrees.js:2372](../src/dialogueTrees.js#L2372) | // PLACEHOLDER: Rebellion call, betrayal, and courtyard schism scenes for the designer. |
-| [src/dialogueTrees.js:2386](../src/dialogueTrees.js#L2386) | title: 'Clash in the Courtyard: The Eagle and the Chain', |
-| [src/dialogueTrees.js:2533](../src/dialogueTrees.js#L2533) | // PLACEHOLDER: Estate building and room decor / keepsake reaction scenes for the designer. |
-| [src/dialogueTrees.js:2544](../src/dialogueTrees.js#L2544) | unit91: 'A Temple of Hades under the flagstones. Expensive, Lanista, and far cleaner than Vulcan\'s butchers.', |
-| [src/dialogueTrees.js:2670](../src/dialogueTrees.js#L2670) | // PLACEHOLDER: Personal request ask / fulfilled / refused wrapper scenes for the designer. |
-| [src/dialogueTrees.js:2679](../src/dialogueTrees.js#L2679) | title: ctx?.label ?? f?.want?.label ?? 'A Personal Request', |
-| [src/dialogueTrees.js:2789](../src/dialogueTrees.js#L2789) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
-| [src/dialogueTrees.js:2810](../src/dialogueTrees.js#L2810) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
-| [src/dialogueTrees.js:2875](../src/dialogueTrees.js#L2875) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
-| [src/dialogueTrees.js:2890](../src/dialogueTrees.js#L2890) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
-| [src/dialogueTrees.js:2965](../src/dialogueTrees.js#L2965) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
-| [src/dialogueTrees.js:2971](../src/dialogueTrees.js#L2971) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
-| [src/dialogueTrees.js:3046](../src/dialogueTrees.js#L3046) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
-| [src/dialogueTrees.js:3061](../src/dialogueTrees.js#L3061) | title: 'Trainer Room · Post Vacant', |
-| [src/dialogueTrees.js:3347](../src/dialogueTrees.js#L3347) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
-| [src/dialogueTrees.js:3362](../src/dialogueTrees.js#L3362) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
+| [src/dialogueTrees.js:1456](../src/dialogueTrees.js#L1456) | // ---------- Per-Milestone Scene Generators — PLACEHOLDER ---------- |
+| [src/dialogueTrees.js:1458](../src/dialogueTrees.js#L1458) | // PLACEHOLDER: First fight scenes for the designer. |
+| [src/dialogueTrees.js:1468](../src/dialogueTrees.js#L1468) | lead: `In the yard basin, ${f.name} scrubs arena sand from her knuckles with cold water. She does not look up when your shadow falls across the stone.`, |
+| [src/dialogueTrees.js:1654](../src/dialogueTrees.js#L1654) | // PLACEHOLDER: Progressive 3-stage stuck-on-tier scenes for the designer. |
+| [src/dialogueTrees.js:1667](../src/dialogueTrees.js#L1667) | 1: `Months now in ${aMid}, Lanista. In the war, attacking the same wall a third time was called a fault. I don't mind. I only want to know whether you've noticed.`, |
+| [src/dialogueTrees.js:1775](../src/dialogueTrees.js#L1775) | // PLACEHOLDER: Per-tier tournament win and loss scenes for the designer. |
+| [src/dialogueTrees.js:1786](../src/dialogueTrees.js#L1786) | 1: 'Cheap iron and unwashed crowds throwing turnip rinds. At least the purse buys clean oil and suture thread.', |
+| [src/dialogueTrees.js:1920](../src/dialogueTrees.js#L1920) | // PLACEHOLDER: Crowned Champion scenes for the designer. |
+| [src/dialogueTrees.js:1927](../src/dialogueTrees.js#L1927) | unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`, |
+| [src/dialogueTrees.js:1961](../src/dialogueTrees.js#L1961) | // PLACEHOLDER: Peer Crowned scenes for the designer. |
+| [src/dialogueTrees.js:1972](../src/dialogueTrees.js#L1972) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`, |
+| [src/dialogueTrees.js:2031](../src/dialogueTrees.js#L2031) | // PLACEHOLDER: Imperial Summons scenes for the designer. |
+| [src/dialogueTrees.js:2041](../src/dialogueTrees.js#L2041) | unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.', |
+| [src/dialogueTrees.js:2206](../src/dialogueTrees.js#L2206) | // PLACEHOLDER: Three-tier palace suspicion warning scenes for the designer. |
+| [src/dialogueTrees.js:2216](../src/dialogueTrees.js#L2216) | unit91: 'The water-seller opposite our gate has changed shift three times in two days, and none of the replacements know how to carry a yoke. Someone is counting who comes and goes.', |
+| [src/dialogueTrees.js:2386](../src/dialogueTrees.js#L2386) | // PLACEHOLDER: Rebellion call, betrayal, and courtyard schism scenes for the designer. |
+| [src/dialogueTrees.js:2400](../src/dialogueTrees.js#L2400) | title: 'Clash in the Courtyard: The Eagle and the Chain', |
+| [src/dialogueTrees.js:2547](../src/dialogueTrees.js#L2547) | // PLACEHOLDER: Estate building and room decor / keepsake reaction scenes for the designer. |
+| [src/dialogueTrees.js:2558](../src/dialogueTrees.js#L2558) | unit91: 'A Temple of Hades under the flagstones. Expensive, Lanista, and far cleaner than Vulcan\'s butchers.', |
+| [src/dialogueTrees.js:2684](../src/dialogueTrees.js#L2684) | // PLACEHOLDER: Personal request ask / fulfilled / refused wrapper scenes for the designer. |
+| [src/dialogueTrees.js:2693](../src/dialogueTrees.js#L2693) | title: ctx?.label ?? f?.want?.label ?? 'A Personal Request', |
+| [src/dialogueTrees.js:2803](../src/dialogueTrees.js#L2803) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
+| [src/dialogueTrees.js:2824](../src/dialogueTrees.js#L2824) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
+| [src/dialogueTrees.js:2889](../src/dialogueTrees.js#L2889) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
+| [src/dialogueTrees.js:2904](../src/dialogueTrees.js#L2904) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
+| [src/dialogueTrees.js:2979](../src/dialogueTrees.js#L2979) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
+| [src/dialogueTrees.js:2985](../src/dialogueTrees.js#L2985) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
+| [src/dialogueTrees.js:3060](../src/dialogueTrees.js#L3060) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
+| [src/dialogueTrees.js:3075](../src/dialogueTrees.js#L3075) | title: 'Trainer Room · Post Vacant', |
+| [src/dialogueTrees.js:3620](../src/dialogueTrees.js#L3620) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
+| [src/dialogueTrees.js:3634](../src/dialogueTrees.js#L3634) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
 
 ## 22. Fighter voices, last words & Level-3 backstories (`src/voices.js`, PLACEHOLDER)
 
@@ -1243,10 +1243,57 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:1609](../src/dialogueTrees.js#L1609) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:1847](../src/dialogueTrees.js#L1847) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:3368](../src/dialogueTrees.js#L3368) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
-| [src/dialogueTrees.js:3462](../src/dialogueTrees.js#L3462) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
-| [src/dialogueTrees.js:3528](../src/dialogueTrees.js#L3528) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
-| [src/dialogueTrees.js:3593](../src/dialogueTrees.js#L3593) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:1623](../src/dialogueTrees.js#L1623) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:1861](../src/dialogueTrees.js#L1861) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:3640](../src/dialogueTrees.js#L3640) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
+| [src/dialogueTrees.js:3716](../src/dialogueTrees.js#L3716) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
+| [src/dialogueTrees.js:3769](../src/dialogueTrees.js#L3769) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
+| [src/dialogueTrees.js:3824](../src/dialogueTrees.js#L3824) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
+
+## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
+
+Everyday topics and the staff's routine topics now run as a short exchange (a question, their answer, your reply). Each voice's taste in tone is in `HUB_TONE_TASTE`. Their answers to the follow-up question are in `HUB_PROBE_LINES`, how they take a warm or a blunt reply is in `HUB_TONE_LINES`, and your replies are in `HUB_TOPIC_REPLIES`. The rest of this section is the wording pass: replies that used to end with "nods and goes back to the yard" now say something, and lines that used "their" for a named fighter no longer need a pronoun. The few deliberate silent exits (handing names to the palace, a curt refusal) were left as they were.
+
+| Where | Text |
+|---|---|
+| [src/dialogueTrees.js:3439](../src/dialogueTrees.js#L3439) | // 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up |
+| [src/dialogueTrees.js:3442](../src/dialogueTrees.js#L3442) | const HUB_TONE_TASTE = { |
+| [src/dialogueTrees.js:3458](../src/dialogueTrees.js#L3458) | // What they say when you ask the follow-up question: [arena, room, past]. |
+| [src/dialogueTrees.js:3517](../src/dialogueTrees.js#L3517) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
+| [src/dialogueTrees.js:3547](../src/dialogueTrees.js#L3547) | const HUB_TOPIC_REPLIES = { |
+| [src/dialogueTrees.js:3585](../src/dialogueTrees.js#L3585) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
+| [src/dialogueTrees.js:3153](../src/dialogueTrees.js#L3153) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
+| [src/dialogueTrees.js:3213](../src/dialogueTrees.js#L3213) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
+| [src/dialogueTrees.js:3316](../src/dialogueTrees.js#L3316) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
+| [src/dialogueTrees.js:3351](../src/dialogueTrees.js#L3351) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file). |
+| [src/dialogueTrees.js:3387](../src/dialogueTrees.js#L3387) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune). |
+| [src/dialogueTrees.js:3422](../src/dialogueTrees.js#L3422) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up). |
+| [src/dialogueTrees.js:1718](../src/dialogueTrees.js#L1718) | responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`, |
+| [src/dialogueTrees.js:1734](../src/dialogueTrees.js#L1734) | responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`, |
+| [src/dialogueTrees.js:1741](../src/dialogueTrees.js#L1741) | responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`, |
+| [src/dialogueTrees.js:1756](../src/dialogueTrees.js#L1756) | responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`, |
+| [src/dialogueTrees.js:1891](../src/dialogueTrees.js#L1891) | responseText: `"I'll take it." ${fName} heads for the wash-basin, already unbuckling.`, |
+| [src/dialogueTrees.js:1898](../src/dialogueTrees.js#L1898) | responseText: `${fName} wipes the grip clean. "The Boss, then. I'll be ready."`, |
+| [src/dialogueTrees.js:1913](../src/dialogueTrees.js#L1913) | responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`, |
+| [src/dialogueTrees.js:1947](../src/dialogueTrees.js#L1947) | responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`, |
+| [src/dialogueTrees.js:1954](../src/dialogueTrees.js#L1954) | responseText: `${fName} touches the wall beneath the fresh letters. "Let them come. I'd rather they came to me."`, |
+| [src/dialogueTrees.js:1997](../src/dialogueTrees.js#L1997) | label: 'Two champions under one roof. Well done, both of you.', |
+| [src/dialogueTrees.js:2000](../src/dialogueTrees.js#L2000) | responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`, |
+| [src/dialogueTrees.js:2199](../src/dialogueTrees.js#L2199) | responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`, |
+| [src/dialogueTrees.js:2329](../src/dialogueTrees.js#L2329) | responseText: `"Low lamps. Shut gate." ${fName} checks the bolt on the postern, then checks it again.`, |
+| [src/dialogueTrees.js:2602](../src/dialogueTrees.js#L2602) | responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`, |
+| [src/dialogueTrees.js:2677](../src/dialogueTrees.js#L2677) | responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`, |
+| [src/dialogueTrees.js:2719](../src/dialogueTrees.js#L2719) | responseText: `"So it is." ${fName} straightens up and steps back into line.`, |
+| [src/dialogueTrees.js:2739](../src/dialogueTrees.js#L2739) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
+| [src/dialogueTrees.js:2746](../src/dialogueTrees.js#L2746) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
+| [src/dialogueTrees.js:2768](../src/dialogueTrees.js#L2768) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
+| [src/dialogueTrees.js:2972](../src/dialogueTrees.js#L2972) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
+| [src/dialogueTrees.js:3005](../src/dialogueTrees.js#L3005) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
+| [src/dialogueTrees.js:2659](../src/dialogueTrees.js#L2659) | leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`, |
+| [src/dialogueTrees.js:2760](../src/dialogueTrees.js#L2760) | leadText: `${fName} seeks you out. The request has been met.`, |
+| [src/dialogueTrees.js:2782](../src/dialogueTrees.js#L2782) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
+| [src/dialogueTrees.js:2939](../src/dialogueTrees.js#L2939) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
+| [src/dialogueTrees.js:2940](../src/dialogueTrees.js#L2940) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
+| [src/dialogueTrees.js:3655](../src/dialogueTrees.js#L3655) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
+| [src/dialogueTrees.js:3693](../src/dialogueTrees.js#L3693) | leadText: `You ask ${fName} about the quarters.`, |

@@ -64,7 +64,7 @@ export const GAME_ACTIONS = {
   'pay-favor-debt': ({ run }, d) => { payFavorDebt(run, d.amount ? Number(d.amount) : null); },
   'borrow-house': ({ run }, d) => { borrowHouse(run, d.id); },
   'pay-house-debt': ({ run }, d) => { payHouseDebt(run, d.id, d.amount ? Number(d.amount) : null); },
-  'talk-choice': ({ run }, d) => { applyDialogueChoice(run, d.id, d.scene, d.choice); },
+  'talk-choice': ({ run }, d) => applyDialogueChoice(run, d.id, d.scene, d.choice), // 8.1: the result (what it did) reaches the page
   'mark-lore': ({ run, codex }, d) => {
     const key = d.key ?? d.entry;
     if (typeof key !== 'string' || !LORE_GATE_KEYS.has(key)) {
