@@ -11,13 +11,13 @@ import { formatDate, dateOf } from '../calendar.js';
 import { prestigeLevelFor, stressRelief } from '../ludus.js';
 import {
   CORE_COMPANIONS, PERSONAL_TRAITS, LORE_KEEPSAKES, CORE_WANTS, CORE_BOND_TREES, ESTATE_STAFF,
-  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree,
+  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree, resolveChoicePath,
   applyDialogueChoice as rawApplyDialogueChoice, evaluateKeepsake, normalizeSceneId,
 } from '../dialogueTrees.js';
 
 export {
   CORE_COMPANIONS, PERSONAL_TRAITS, LORE_KEEPSAKES, CORE_WANTS, CORE_BOND_TREES, ESTATE_STAFF,
-  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree, evaluateKeepsake,
+  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree, resolveChoicePath, evaluateKeepsake,
 };
 
 export function applyDialogueChoice(run, f, sceneId, choiceId, extraHooks = {}) {

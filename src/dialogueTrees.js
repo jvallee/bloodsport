@@ -1334,15 +1334,27 @@ function buildNormalizedTree({ id, coreId, fighter, title, isQueued = false, lea
   const actorSpeakerKey = fighter?.speaker ?? fighter?.coreId ?? fighter?.id ?? coreId ?? 'fighter';
   const mainSpeaker = fighterSpeaker ?? defaultSpeaker;
   const mainSpeakerName = mainSpeaker === 'narrator' ? '' : (fighterSpeakerName ?? fName);
-  const validChoices = choices.map((c, idx) => {
+  const normalizeChoice = (c, idx, prefix = '') => {
     const cId = c.id ?? `c${idx + 1}`;
-    const nextNodeId = `n3_${cId}`;
+    const pathId = prefix ? `${prefix}>${cId}` : cId;
+    const nextNodeId = `n3_${pathId.replace(/>/g, '_')}`;
     const isLocked = Boolean(c.when && !c.when(run, fighter));
-    const resp = typeof c.responseText === 'function' ? c.responseText(run, fighter) : (c.responseText ?? `${fName} nods and returns to the yard.`);
+    // 8.1: a reply can lead on to a follow-up line from them and a second choice of reply (a real exchange).
+    const fu = c.followUp ? (typeof c.followUp === 'function' ? c.followUp(run, fighter) : c.followUp) : null;
+    const fuText = fu ? (typeof fu.text === 'function' ? fu.text(run, fighter) : fu.text) : null;
+    const resp = typeof c.responseText === 'function' ? c.responseText(run, fighter) : (c.responseText ?? fuText ?? `${fName} nods and returns to the yard.`);
     const respSpeaker = inferReplySpeaker(resp, c.responseSpeaker ?? null, defaultSpeaker, fName);
     const replySpeaker = respSpeaker === 'narrator' ? 'narrator' : actorSpeakerKey;
+    const followUp = fu && Array.isArray(fu.choices) && fu.choices.length
+      ? {
+          text: fuText,
+          speaker: inferReplySpeaker(fuText, fu.speaker ?? null, defaultSpeaker, fName) === 'narrator' ? 'narrator' : actorSpeakerKey,
+          choices: fu.choices.map((sub, j) => normalizeChoice(sub, j, pathId)),
+        }
+      : null;
     return {
       id: cId,
+      path: pathId,
       choice: cId,
       label: c.label,
       next: nextNodeId,
@@ -1350,9 +1362,11 @@ function buildNormalizedTree({ id, coreId, fighter, title, isQueued = false, lea
       ...(isLocked ? { locked: true, lockReason: c.lockReason ?? 'Requires Codex entry' } : {}),
       responseText: resp,
       replySpeaker,
+      ...(followUp ? { followUp } : {}),
       then: [{ speaker: respSpeaker, speakerName: respSpeaker === 'narrator' ? '' : (c.responseSpeakerName ?? fName), fighterId: fId, text: resp }],
     };
-  });
+  };
+  const validChoices = choices.map((c, idx) => normalizeChoice(c, idx));
   if (!validChoices.length) {
     validChoices.push({
       id: 'ack',
@@ -3344,6 +3358,176 @@ function buildStaffScene(run, staff, topicId) {
   });
 }
 
+// 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up
+// question and answer what they tell you. Each voice takes those tones differently; the player only learns which
+// by talking (the reply buttons hide feelings until you've spoken).
+const HUB_TONE_TASTE = {
+  unit91: { likes: 'blunt', dislikes: 'warm' },
+  basa: { likes: 'curious', dislikes: 'blunt' },
+  orc: { likes: 'blunt', dislikes: 'curious' },
+  android: { likes: 'warm', dislikes: 'blunt' },
+  elf: { likes: 'curious', dislikes: 'warm' },
+  aux_human: { likes: 'warm', dislikes: 'blunt' },
+  aux_basa: { likes: 'curious', dislikes: 'blunt' },
+  aux_orc: { likes: 'blunt', dislikes: 'curious' },
+  aux_android: { likes: 'warm', dislikes: 'blunt' },
+  aux_elf: { likes: 'curious', dislikes: 'warm' },
+  aux_vampire: { likes: 'blunt', dislikes: 'warm' },
+};
+const HUB_TOPIC_INDEX = { ask_arena: 0, ask_room: 1, ask_past: 2 };
+const HUB_TOPIC_BASE = { ask_arena: { morale: 2, trust: 2 }, ask_room: { morale: 2, trust: 3 }, ask_past: { morale: 2, trust: 3 } };
+
+// What they say when you ask the follow-up question: [arena, room, past].
+const HUB_PROBE_LINES = {
+  unit91: [
+    'The ones who smile at the trumpet. A smile means they have done this before and liked it. I do not smile. It confuses them.',
+    'Something else. Humans snore in a rhythm, then break it, and I lie awake waiting for the next breath. The room is only the part you can fix.',
+    'The hum. The station was never silent; the machines kept a low note in the walls. Here the quiet has gaps in it.',
+  ],
+  basa: [
+    'Anyone who fights by numbers, because I can read them, and that makes me lazy. Lazy is how a clever fish ends up on a plate.',
+    'The room, mostly. And the sums. My head works out the odds of every bout in the dark whether I ask it to or not.',
+    'Being underestimated by my own uncles. It was restful. Here everyone expects me to be clever, and it wears me out.',
+  ],
+  orc: [
+    'Worries? Ha. The quick little ones, maybe. They make me chase, and the crowd laughs when I chase.',
+    'Nothing keeps me up, Lanista. I sleep like a stone. I just wake up angry.',
+    'My mother\'s cooking. Don\'t laugh. She put enough pepper in it to make a legionary weep.',
+  ],
+  android: [
+    'The frightened ones. Fear makes a fighter cruel, and cruelty lasts longer than skill. I would rather face a master than a coward.',
+    'The spike, after a fight. It does not care what room I am in. A kinder room only makes it easier to wait out.',
+    'The others in the Choir. We kept each other\'s memories. Alone, I worry I am losing the edges of mine.',
+  ],
+  elf: [
+    'Whichever blade their house has kept back. Every lanista hides one in the draw. You would know, Lanista.',
+    'The guards change at the third hour and laugh outside my door. A room does not fix that. A bolt on my side of it would.',
+    'The view from the spire at dusk, when the aqueducts caught the light. I was a child. I thought it belonged to us.',
+  ],
+  aux_human: [
+    'The old hands with the bad knees. They don\'t waste a step, and they stopped being afraid years ago.',
+    'The cold, mostly. And the lads talking about the ones who didn\'t come back.',
+    'My sister\'s bread, and the noise of the ward on market day.',
+  ],
+  aux_basa: [
+    'The patient ones. They wait for the tide to turn instead of making it.',
+    'The dryness. Plaster drinks the damp out of the air, and I wake up like stale bread.',
+    'Cold water. Proper cold, from deep down. You never get it in the city.',
+  ],
+  aux_orc: [
+    'Nobody. Well. The big ones with long spears, a little.',
+    'The bed. It was built for a human child. My feet hang off the end.',
+    'The salt fires at midwinter, and the whole clan singing badly.',
+  ],
+  aux_android: [
+    'Those who no longer hear the crowd. Nothing distracts them.',
+    'Very little, Lanista. A sound I cannot place, some nights. I would like to know what it is.',
+    'Work that did not involve blood. I am learning to find some here.',
+  ],
+  aux_elf: [
+    'Very few, Lanista. The ones who fight dirty are tiresome, though.',
+    'The smell from the kitchens. I am told one gets used to it. I have not.',
+    'Time that felt like my own. Every day here is borrowed.',
+  ],
+  aux_vampire: [
+    'The ones who drag it out. Every round under that sun costs me more than it costs them.',
+    'The shutters. Dawn creeps through the slats like a debt collector.',
+    'Nights that lasted. Here the sun comes back every single day.',
+  ],
+};
+
+// How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line.
+const HUB_TONE_LINES = {
+  unit91: {
+    warm: ['Rest is a schedule, Lanista, not a kindness. But noted.', 'Kind words do not rake gravel. I heard them, though.', 'Humans always say thank you for pain. I never know what to do with it.'],
+    blunt: ['Yes. That is the clearest thing anyone has said to me this week.', 'Good. Honest. I prefer to know where I stand.', 'Thank you. That I understand.'],
+  },
+  basa: {
+    warm: ['Kind of you. I\'ll still do the sums.', 'I\'ll believe it when I see it. But thank you, Lanista.', 'You\'re welcome. Don\'t tell my uncles I talked this much.'],
+    blunt: ['Of course, Lanista. A silly fish, flapping about the odds.', 'Ah. Yes. I forgot whose plaster it is.', 'Right. The sand. I\'ll go and stare at it, then.'],
+  },
+  orc: {
+    warm: ['Hah. Fine. Just don\'t go soft on me.', 'If you say so. I\'ll believe it when there\'s a banner on the wall.', 'Aye. Good. And don\'t tell anyone what I said about my mother.'],
+    blunt: ['That\'s the talk. Point me at them.', 'Ha. Fair. I\'ve slept in worse holes than this.', 'Ha. Right you are. Clan Varg doesn\'t look back. We look for the next fight.'],
+  },
+  android: {
+    warm: ['Thank you, Lanista. I will keep that, the way I keep good mornings.', 'That is kind. I believe you mean it, which is rarer than you think.', 'Thank you. I will remember that you listened.'],
+    blunt: ['As you say. The spike agrees with you, which is not a compliment.', 'I see. Then I will wait it out on my own.', 'Of course. Forgive me for taking up your time.'],
+  },
+  elf: {
+    warm: ['Spare me the bedside manner, Lanista. I commanded soldiers before you owned a ledger.', 'How generous. You would make a fine steward.', 'Don\'t pity me. It sits badly on both of us.'],
+    blunt: ['Crude, but correct. We may make an officer of you yet.', 'Spoken like a true Palatine. At least you are honest about it.', 'Yes. Well. That is how the Principate teaches it.'],
+  },
+  aux_human: { warm: ['Thanks, Lanista. That means more than you\'d think.'], blunt: ['Right. Yes, Lanista.'] },
+  aux_basa: { warm: ['Kind of you, Lanista.'], blunt: ['As you say. I\'ll stop bothering you.'] },
+  aux_orc: { warm: ['Aye. Good enough.'], blunt: ['Ha. Now you\'re talking.'] },
+  aux_android: { warm: ['Thank you, Lanista. I will keep that.'], blunt: ['Understood. I will not raise it again.'] },
+  aux_elf: { warm: ['There is no need to coddle me, Lanista.'], blunt: ['Plainly put. Very well.'] },
+  aux_vampire: { warm: ['Save the warmth for those who like it, Lanista.'], blunt: ['Good. Short and true. My favourite kind of conversation.'] },
+};
+
+const HUB_TOPIC_REPLIES = {
+  ask_arena: {
+    warm: { id: 'back_to_yard', label: 'I trust your read. Rest well before fight day.' },
+    probe: { id: 'ask_draw', label: 'Who in the draw worries you?' },
+    probeWarm: { id: 'promise_drill', label: 'Then I\'ll see you\'re ready for them.' },
+    probeBlunt: { id: 'beat_them', label: 'Then you know who to beat.' },
+    blunt: { id: 'less_talk', label: 'Save it for the sand.' },
+  },
+  ask_room: {
+    warm: { id: 'note_room_clue', label: 'I\'ll keep that in mind.' },
+    probe: { id: 'ask_sleep', label: 'Is it the room that keeps you up, or something else?' },
+    probeWarm: { id: 'room_see_to_it', label: 'I\'ll see what I can do.' },
+    probeBlunt: { id: 'room_make_do', label: 'Everyone makes do. So will you.' },
+    blunt: { id: 'room_its_a_cell', label: 'It\'s a cell. You\'ll manage.' },
+  },
+  ask_past: {
+    warm: { id: 'honour_past', label: 'Thank you for telling me.' },
+    probe: { id: 'past_miss', label: 'What do you miss most?' },
+    probeWarm: { id: 'past_keep_it', label: 'Then hold on to it. Nobody here will take it from you.' },
+    probeBlunt: { id: 'past_sand_now', label: 'The sand is your home now.' },
+    blunt: { id: 'keep_eyes_sand', label: 'Keep your mind on the sand.' },
+  },
+};
+
+function hubVoiceKey(f, coreId) {
+  if (coreId && HUB_TONE_TASTE[coreId]) return coreId;
+  const k = `aux_${f?.kind}`;
+  return HUB_TONE_TASTE[k] ? k : 'aux_human';
+}
+
+// Liked tone: the topic's full reward. Disliked: a small loss of Trust (never Morale). Anything else: a little of both.
+function hubToneEffects(voice, tone, topicId) {
+  const taste = HUB_TONE_TASTE[voice];
+  if (tone === taste.likes) return { ...HUB_TOPIC_BASE[topicId] };
+  if (tone === taste.dislikes) return { trust: -2 };
+  return tone === 'curious' ? {} : { morale: 1, trust: 1 };
+}
+
+/** The everyday-topic replies (plain data, so trees stay cloneable). Exported for tests. */
+export function hubTopicReplies(f, coreId, topicId) {
+  const spec = HUB_TOPIC_REPLIES[topicId];
+  if (!spec) return [];
+  const voice = hubVoiceKey(f, coreId);
+  const idx = HUB_TOPIC_INDEX[topicId];
+  const toneLine = (tone) => { const arr = HUB_TONE_LINES[voice][tone]; return arr[Math.min(idx, arr.length - 1)]; };
+  const extra = topicId === 'ask_room' ? { loreFlag: `${coreId || 'aux'}_room_hint_heard` } : {};
+  const leaf = (s, tone) => ({ id: s.id, label: s.label, tone, effects: { ...hubToneEffects(voice, tone, topicId), ...extra }, responseText: toneLine(tone) });
+  const probeFx = hubToneEffects(voice, 'curious', topicId);
+  return [
+    leaf(spec.warm, 'warm'),
+    {
+      id: spec.probe.id,
+      label: spec.probe.label,
+      tone: 'curious',
+      // A disliked question only costs a little; the reply you give next counts too.
+      effects: probeFx.trust < 0 ? { trust: -1 } : probeFx,
+      followUp: { text: HUB_PROBE_LINES[voice][idx], choices: [leaf(spec.probeWarm, 'warm'), leaf(spec.probeBlunt, 'blunt')] },
+    },
+    leaf(spec.blunt, 'blunt'),
+  ];
+}
+
 // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer.
 function buildHubOrTopicScene(run, f, coreId, topicId) {
   const staff = getStaffActor(f);
@@ -3357,7 +3541,6 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
   const d = isPlainObject(f?.dialogue) ? f.dialogue : createDialogueState(coreId);
 
   if (topicId === 'ask_arena') {
-    const rewardReady = isHubTopicRewardReady(run, d, 'ask_arena');
     const lines = {
       unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`,
       basa: `In ${aMid} you can read a fighter's temper from how they set their back foot, before the trumpet has finished. Put an Oracle on the roof and I'll read it sooner. I wish I found it harder.`,
@@ -3382,21 +3565,12 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       isQueued: false,
       leadText: `You ask ${fName} for their reading of ${aMid}.`,
       fighterText: lines[coreId] ?? auxArena[f?.kind] ?? `${aName}. Don't send us out tired, Lanista, and we'll bring the purse home.`,
-      choices: [
-        {
-          id: 'back_to_yard',
-          label: 'Stay ready for fight day.',
-          effects: rewardReady ? { morale: 2, trust: 2 } : {},
-          responseSpeaker: 'narrator',
-          responseText: `${fName} goes back to the ring without looking round.`,
-        },
-      ],
+      choices: hubTopicReplies(f, coreId, 'ask_arena'),
       run,
     });
   }
 
   if (topicId === 'ask_room') {
-    const rewardReady = isHubTopicRewardReady(run, d, 'ask_room');
     const highTrust = (d.trust ?? 0) >= 8;
     const roomAwakened = {
       unit91: 'No smoke, no bones, and the Rock Garden raked straight. My quarters are quiet enough to sleep on my back.',
@@ -3429,21 +3603,12 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       isQueued: false,
       leadText: `You ask ${fName} how they find their quarters.`,
       fighterText: text,
-      choices: [
-        {
-          id: 'note_room_clue',
-          label: 'I\'ll keep that in mind.',
-          effects: rewardReady ? { morale: 2, trust: 3, loreFlag: `${coreId || 'aux'}_room_hint_heard` } : { loreFlag: `${coreId || 'aux'}_room_hint_heard` },
-          responseSpeaker: 'narrator',
-          responseText: `${fName} nods once and returns to their bench.`,
-        },
-      ],
+      choices: hubTopicReplies(f, coreId, 'ask_room'),
       run,
     });
   }
 
   if (topicId === 'ask_past') {
-    const rewardReady = isHubTopicRewardReady(run, d, 'ask_past');
     const trusted = (d.trust ?? 0) >= 10;
     const pastGuarded = {
       unit91: 'I was the ninety-first human child the Coalition took in. They were kind. Then your fleet came. That is the past, Lanista. I do not see what you would do with more of it.',
@@ -3488,20 +3653,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       isQueued: false,
       leadText: `In a quiet hour between drills, ${fName} answers your question.`,
       fighterText: text,
-      choices: [
-        {
-          id: 'honour_past',
-          label: 'Thank you for telling me.',
-          effects: rewardReady ? { morale: 2, trust: 3 } : {},
-          responseText: 'Back to work, then, Lanista.',
-        },
-        {
-          id: 'keep_eyes_sand',
-          label: 'Keep your mind on the sand.',
-          effects: rewardReady ? { stress: -2 } : {},
-          responseText: 'I always do.',
-        },
-      ],
+      choices: hubTopicReplies(f, coreId, 'ask_past'),
       run,
     });
   }
@@ -3569,25 +3721,15 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       responseText: buildSummonsScene(run, f, coreId, 'before', {}, false).nodes.n2.text,
     });
   }
+  // 8.1: from the greeting, asking about something opens the same short exchange as picking the topic.
+  const topicExchange = (topicId) => ({
+    text: buildHubOrTopicScene(run, f, coreId, topicId).nodes.n2.text,
+    choices: hubTopicReplies(f, coreId, topicId),
+  });
   hubChoices.push(
-    {
-      id: 'ask_arena',
-      label: `Ask about ${aMid}.`,
-      effects: isHubTopicRewardReady(run, d, 'ask_arena') ? { morale: 2, trust: 2 } : {},
-      responseText: buildHubOrTopicScene(run, f, coreId, 'ask_arena').nodes.n2.text,
-    },
-    {
-      id: 'ask_room',
-      label: 'Ask about their quarters.',
-      effects: isHubTopicRewardReady(run, d, 'ask_room') ? { morale: 2, trust: 3, loreFlag: `${coreId || 'aux'}_room_hint_heard` } : { loreFlag: `${coreId || 'aux'}_room_hint_heard` },
-      responseText: buildHubOrTopicScene(run, f, coreId, 'ask_room').nodes.n2.text,
-    },
-    {
-      id: 'ask_past',
-      label: 'Ask about their past.',
-      effects: isHubTopicRewardReady(run, d, 'ask_past') ? { morale: 2, trust: 3 } : {},
-      responseText: buildHubOrTopicScene(run, f, coreId, 'ask_past').nodes.n2.text,
-    },
+    { id: 'ask_arena', label: `Ask about ${aMid}.`, effects: {}, followUp: topicExchange('ask_arena') },
+    { id: 'ask_room', label: 'Ask about their quarters.', effects: {}, followUp: topicExchange('ask_room') },
+    { id: 'ask_past', label: 'Ask about their past.', effects: {}, followUp: topicExchange('ask_past') },
   );
 
   // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback).
@@ -3726,6 +3868,45 @@ const FIGHTER_NUMERIC_EFFECT_KEYS = [
   'morale', 'stress', 'trust', 'xp', 'renown', 'favor', 'gold', 'plotTrust', 'suspicion',
 ];
 
+// 8.1: a reply, or a reply and its follow-up ("c1>c2"). The exchange's effects are added together and land at its end.
+function mergeDialogueEffects(a = {}, b = {}) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (typeof v === 'number' && typeof out[k] === 'number') out[k] += v;
+    else if (k === 'byCoreId' && isPlainObject(v) && isPlainObject(out[k])) {
+      const merged = { ...out[k] };
+      for (const [cid, delta] of Object.entries(v)) merged[cid] = mergeDialogueEffects(merged[cid] ?? {}, delta ?? {});
+      out[k] = merged;
+    } else out[k] = v;
+  }
+  return out;
+}
+export function resolveChoicePath(tree, choiceId) {
+  if (typeof choiceId !== 'string' || !choiceId) return null;
+  const parts = choiceId.split('>');
+  let list = tree?.choices ?? [];
+  let chosen = null;
+  let effects = {};
+  let locked = null;
+  for (const part of parts) {
+    const c = list.find((x) => x.id === part || x.choice === part);
+    if (!c) return null;
+    if (c.locked && !locked) locked = c.lockReason || 'That dialogue choice is locked.';
+    effects = mergeDialogueEffects(effects, c.effects ?? {});
+    chosen = c;
+    list = c.followUp?.choices ?? [];
+  }
+  const top = (tree?.choices ?? []).find((x) => x.id === parts[0] || x.choice === parts[0]);
+  return {
+    ...chosen,
+    id: top.id,
+    choice: top.choice,
+    path: choiceId,
+    effects,
+    ...(locked ? { locked: true, lockReason: locked } : {}),
+  };
+}
+
 export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
   const Err = hooks.RefusedClass ?? Error;
   const refuse = (msg) => {
@@ -3772,7 +3953,7 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
     if (!isStaffAvailable) refuse('That conversation topic is not available right now.');
 
     const tree = resolveDialogueTree(run, staff, cleanStaffScene);
-    const chosen = tree.choices.find((c) => c.id === choiceId || c.choice === choiceId) ?? null;
+    const chosen = resolveChoicePath(tree, choiceId);
     if (!chosen) refuse('Unknown dialogue choice.');
     if (chosen.locked) refuse(chosen.lockReason || 'That dialogue choice is locked.');
 
@@ -3896,7 +4077,7 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
   }
 
   const tree = resolveDialogueTree(run, fighter, cleanId);
-  const chosen = tree.choices.find((c) => c.id === choiceId || c.choice === choiceId) ?? null;
+  const chosen = resolveChoicePath(tree, choiceId);
   if (!chosen) refuse('Unknown dialogue choice.');
   if (chosen.locked) refuse(chosen.lockReason || 'That dialogue choice is locked.');
 

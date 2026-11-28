@@ -1371,7 +1371,13 @@ function resolveReplySpeakerName(replySpeaker, fallbackName) {
   return String(replySpeaker);
 }
 
-function formatChoiceEffects(eff = {}) {
+// 8.1 (the designer: you shouldn't know how much someone will like a reply until you've said it): before you choose, a
+// reply shows only what it costs or commits you to (Gold, Favour, an order, a warning). How they take it, and what it does to
+// Trust, Morale, Stress, XP, Renown, the cause and the palace's suspicion, shows after you speak (reveal: true).
+const FEELING_KEYS = ['morale', 'stress', 'trust', 'xp', 'renown', 'plotTrust', 'suspicion', 'staffTraineeMorale', 'staffTraineeStress',
+  'staffMedbayMorale', 'staffMedbayStress', 'staffRosterMorale', 'byCoreId'];
+export function formatChoiceEffects(rawEff = {}, { reveal = false, wrap = true } = {}) {
+  const eff = reveal ? rawEff : Object.fromEntries(Object.entries(rawEff).filter(([k]) => !FEELING_KEYS.includes(k)));
   const tags = [];
   if (typeof eff.morale === 'number' && eff.morale !== 0) tags.push(`${signedDelta(eff.morale)} Morale`);
   if (typeof eff.stress === 'number' && eff.stress !== 0) tags.push(`${signedDelta(eff.stress)} Stress`);
@@ -1412,7 +1418,19 @@ function formatChoiceEffects(eff = {}) {
   if (eff.setSpyFound || eff.turnTrainer || eff.loreFlag === 'trainer_turned_ally') tags.push('Clears informer threat');
   if (eff.loreFlag === 'orc_barracks_truce') tags.push('Reconciles Barracks Truce');
   if (eff.endPlot) tags.push('⚠ Ends the rebel rising');
+  if (!wrap) return tags;
   return tags.length ? ` <small class="choice-eff">(${esc(tags.join(', '))})</small>` : '';
+}
+
+// How they took what you said, in words first (8.1). Trust carries most of it; Morale a little.
+export function reactionLine(name, eff = {}) {
+  const score = (typeof eff.trust === 'number' ? eff.trust : 0) + (typeof eff.morale === 'number' ? eff.morale / 2 : 0);
+  if (score >= 4) return `${name} is clearly glad you said that.`;
+  if (score >= 1.5) return `${name} seems to appreciate that.`;
+  if (score > 0) return `${name} takes it well enough.`;
+  if (score === 0) return `${name} gives nothing away.`;
+  if (score > -3) return `${name} doesn't much like that.`;
+  return `${name} won't forget that in a hurry.`;
 }
 
 export function talkModal(run, talkUi = null, sceneOverride = null) {
@@ -1440,7 +1458,13 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
   const keepsake = !staffActor && f.keepsake ? LORE_KEEPSAKES?.[f.keepsake] : null;
   const trust = staffActor ? (run.staffDialogue?.[staffActor.staffKey]?.trust ?? 0) : (f.dialogue?.trust ?? 0);
 
-  const choices = tree.choices ?? [];
+  // 8.1: where we are in the exchange. `path` names the replies already given ("c1", then "c1>c2" ...).
+  const path = typeof talkUi === 'object' && talkUi.path ? String(talkUi.path) : '';
+  let choices = tree.choices ?? [];
+  if (path && !response) {
+    for (const part of path.split('>')) choices = choices.find((c) => c.id === part)?.followUp?.choices ?? [];
+  }
+  const history = typeof talkUi === 'object' && Array.isArray(talkUi.history) ? talkUi.history : [];
   const firstUnlockedIdx = choices.findIndex((c) => !c.locked);
   const focusFirstTopic = !response && firstUnlockedIdx < 0;
 
@@ -1453,7 +1477,9 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
       ${whoName ? `<div class="dialogue-who">${esc(whoName)}</div>` : ''}
       <p class="dialogue-text">${esc(b.text)}</p>
     </div>`;
-  }).join('');
+  }).join('') + history.map((h) => `<div class="talk-beat you"><div class="dialogue-who">You</div><p class="dialogue-text">${esc(h.label)}</p></div>
+    <div class="talk-beat ${h.narrator ? 'narrator' : 'them'}">${h.narrator ? '' : `<div class="dialogue-who">${esc(f.name)}</div>`}<p class="dialogue-text">${esc(h.text)}</p></div>`).join('')
+    + (response?.youLabel ? `<div class="talk-beat you"><div class="dialogue-who">You</div><p class="dialogue-text">${esc(response.youLabel)}</p></div>` : '');
 
   let replyBlock = '';
   if (response) {
@@ -1467,10 +1493,11 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
       ? '<button class="btn primary talk-continue" data-action="talk-close" autofocus>Return to the Ludus</button>'
       : `<button class="btn primary talk-continue" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="" autofocus>Continue speaking</button>
           <button class="btn" data-action="talk-close">Return to the Ludus</button>`;
+    const revealed = response.effects ? formatChoiceEffects(response.effects, { reveal: true, wrap: false }) : [];
     replyBlock = `<div class="talk-response${isNarratorReply ? ' narrator' : ''}">
         ${replyWhoName ? `<div class="dialogue-who">${esc(replyWhoName)}</div>` : ''}
         <p class="dialogue-text">${esc(response.text)}</p>
-        ${response.effectsHtml ? `<div class="sub">${response.effectsHtml}</div>` : ''}
+        ${response.effects ? `<div class="talk-reaction"><span>${esc(reactionLine(f.name, response.feel ?? response.effects))}</span>${revealed.length ? `<span class="talk-reaction-chips">${revealed.map((t) => `<span class="chip small">${esc(t)}</span>`).join('')}</span>` : ''}</div>` : ''}
         <div class="row">
           ${replyActions}
         </div>
@@ -1483,7 +1510,10 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
             return `<button class="btn talk-choice talk-choice-btn talk-choice--locked" disabled title="${esc(reason)}">${esc(c.label)} <small class="choice-lock">🔒 ${esc(reason)}</small></button>`;
           }
           const auto = idx === firstUnlockedIdx ? ' autofocus' : '';
-          return `<button class="btn talk-choice talk-choice-btn" data-action="talk-choice" data-id="${esc(f.id)}" data-scene="${esc(tree.id)}" data-choice="${esc(c.id)}"${auto}>${esc(c.label)}${formatChoiceEffects(c.effects)}</button>`;
+          const full = c.path ?? c.id;
+          // A reply that leads on to more of the conversation only moves the exchange along (talk-step); the last one is the game action.
+          const act = c.followUp ? `data-action="talk-step" data-path="${esc(full)}"` : `data-action="talk-choice" data-choice="${esc(full)}"`;
+          return `<button class="btn talk-choice talk-choice-btn" ${act} data-id="${esc(f.id)}" data-scene="${esc(tree.id)}"${auto}>${esc(c.label)}${formatChoiceEffects(c.effects)}</button>`;
         }).join('')}
       </div>`;
   }

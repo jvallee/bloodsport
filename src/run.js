@@ -11,7 +11,7 @@ export {
   activeModalOrPendingBlocker, isInActiveBracket, bracketLockReason, lockedIntoBracket, nextStage, addPrestige,
   clearHealedMedbay, removeFighter, queueMilestone, pruneFighterDialogue,
   CORE_COMPANIONS, PERSONAL_TRAITS, LORE_KEEPSAKES, CORE_WANTS, CORE_BOND_TREES, ESTATE_STAFF,
-  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree, evaluateKeepsake,
+  createDialogueState, ensureDialogueState, enqueueMilestone, pruneStaleDialogue, resolveDialogueTree, resolveChoicePath, evaluateKeepsake,
 } from './run/helpers.js';
 import { applyDialogueChoice as baseApplyDialogueChoice } from './run/helpers.js';
 import { changeSuspicion } from './run/plotEngine.js';
