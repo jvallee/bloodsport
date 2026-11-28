@@ -1560,6 +1560,8 @@ body[data-house="gold"] { --accent: #d9b45a; --accent-dim: #4a3810; --accent-ink
     top: calc(var(--head-h, 102px) + 12px);
     max-height: calc(100vh - var(--head-h, 102px) - 24px);
     overflow-y: auto;
+    /* 8.1.1: room at the end of each column so the fixed End-week dock never sits over its last buttons */
+    padding-bottom: 96px;
   }
 }
 
