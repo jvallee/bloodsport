@@ -2,8 +2,11 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
-## Unreleased (8.1.0): conversations
+## 8.1.0 (2026-11-28): conversations
 
+Built on 8.0.1. Saves from 8.0.1 load as they are (the save format stays **8**).
+
+- **Nothing in this version changes a dice roll.** The career bots never talk, so they play 8.1.0 exactly as they played 8.0.1, and the balance run passes all 24 gates (`docs/roadmap-v2.md`, "v8.1.0").
 - **Talking to people is now a conversation.** On the everyday topics (the arena, their quarters, their past) you can wrap it up warmly, wrap it up bluntly, or ask a follow-up question. They answer, and then you reply again. You can start these from their greeting too.
 - **You no longer see how someone will take a reply before you give it.** Reply buttons still show costs such as Gold, but not Morale, Stress or Trust. Each fighter has their own taste: some like plain speaking, some like being asked, some like warmth. Once you've spoken they react in their own words, and a line under their reply says how it landed and what it changed. A reply they dislike costs a little Trust, never Morale. As before, each topic only changes anything once a month (their past only once).
 - **The conversation reads like one.** Their lines sit on the left, yours on the right, and the narration in between, so you can scroll back through the exchange.
