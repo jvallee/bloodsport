@@ -4,7 +4,7 @@ What changed from version to version, newest first. Each frozen version can stil
 
 ## 8.1.2 (2026-12-05): fixes and polish from the playtests
 
-Built on 8.1.1. Saves load as they are (the save format stays **8**). No balance numbers change (GATES_PLACEHOLDER).
+Built on 8.1.1. Saves load as they are (the save format stays **8**). No balance numbers change: the balance run passes all 24 gates with the same report as 8.1.1.
 
 - **The cousin in the cells is family now.** He is the same kind as the fighter who asks for him. A human's cousin used to come out of the cells as an Android with an Android's past. Once you've bought him out, the plea "There isn't much time" no longer plays afterwards.
 - **A tidier start on a phone.** The steward's tutorial step is two lines on a phone, with "More" to read the rest and the step list. In a fight, the tutorial tip now sits below the tactics, so the story leads straight into your choices.

@@ -401,3 +401,17 @@ The new dialogue numbers (tone tastes, rewards and costs) are in `docs/fight-rul
 
 No number changes. The bot fingerprint hashes identically to 8.1.0. `npm run check` (300 careers, cloud session): **24/24**,
 and the report is identical to 8.1.0's line for line.
+
+
+### v8.1.2 (fixes and polish from the playtests)
+
+No number changes. The bot fingerprint hashes identically to 8.1.1 (`18388cd4949e45fa`). `npm run check` (300 careers,
+cloud session): **24/24**, and the report is identical to 8.1.1's line for line.
+
+**Held back: settling a companion's met request automatically.** When a companion's next request was already met, the
+first 8.1.2 build settled it at the weekly check (thanks, the usual reward, and the chain moving on). Bots draft
+companions, so it moved them: `npm run check` gave **23/24**, failing "The evil road is easier" at **+4** (limit 5–20;
+8.1.1 gives +19). First career 32%, Full Legacy 38%, Long Road 27%. Measured on the gates' own seeds (`sweep --groups
+careful,loyalist`, 300 careers): with it, careful 32% ±5 and loyalist 41% ±8; without it, careful 27% ±5 and loyalist
+47% ±8. 8.1.2 ships without it: the hub marks such a request "(already done)" and one reply settles it, which the
+bots never use. Whether the chain should move on by itself is the designer's call.

@@ -4,7 +4,7 @@
 
 - **Version:** 8.1.x is live at https://jvallee.github.io/bloodsport/ (`src/version.js`, kept equal to `package.json`). The save format is **8** (`SAVE_VERSION` in `src/run/helpers.js`; migrations in `src/run/migrations.js`).
 - **Releasing:** merge the release branch into `main` and push. GitHub Pages deploys `main` as it is, and `.github/workflows/tag-release.yml` tags `v<VERSION>` (Claude sessions can push branches but not tags). The user deletes old branches.
-- **Balance:** `npm run check` has **24 gates** (300 careers, about 25 minutes in a cloud session; run it in the background and don't stop it). 8.0.0, 8.0.1, 8.1.0 and 8.1.1 give the same report line for line (`docs/roadmap-v2.md`).
+- **Balance:** `npm run check` has **24 gates** (300 careers, about 25 minutes in a cloud session; run it in the background and don't stop it). 8.0.0, 8.0.1, 8.1.0, 8.1.1 and 8.1.2 give the same report line for line (`docs/roadmap-v2.md`).
 - **Recent versions:**
   - 8.0: Palatina, Core Companions, branching dialogue trees, interactive staff, Hades and debt.
   - 8.0.1: fixes and the guided tutorial to the first Boss.
@@ -14,6 +14,7 @@
 - **Open decisions for the designer:**
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
+  - **Should a companion's request that is already met complete by itself?** Tried for 8.1.2 and held back: it failed "The evil road is easier" at +4 (`docs/roadmap-v2.md`, "v8.1.2").
   - **Two balance picks waiting on sweep tables** (from the 8.1.2 playtest; nothing changed yet): pausing the fame expectation in winter or letting a Mutinous fighter volunteer for one fight (the mutiny spiral), and softening the Favour lost for repeat losses to the same Boss. See `docs/roadmap-v2.md`, "v8.1.2".
 - **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up. After code edits, run `npm run text-index` then `-- --check`.
 - **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
