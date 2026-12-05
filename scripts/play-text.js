@@ -35,7 +35,7 @@ import { formatDate, weeksUntilTournament, weeksUntilWinter, isWinter, nextFesti
 import { estimateOdds, describeOdds, oddsKey } from '../src/odds.js';
 import { narrateStory, narrateRound, resultText, adviceFor, classAbility, slotName } from '../src/narrate.js';
 import { INTRO, GUIDE, STEPS, FIGHT_STEPS, nextStep, stepText, advanceGuide, guideBlocker, guideProgress } from '../src/tutorial.js';
-import { SCENES, SPEAKERS, dueScene, dueRebel, rebelScene, dueRebelStage, demandMetScene, demandMissedScene, isStaffId, getStaffActor } from '../src/dialogue.js';
+import { SCENES, SPEAKERS, dueScene, dueRebel, rebelScene, dueRebelStage, demandMetScene, demandMissedScene, endingScene, isStaffId, getStaffActor } from '../src/dialogue.js';
 import { WANTS, REBEL_QUESTS } from '../src/quests.js';
 import { ENTRIES, SECTIONS, createCodex, discover, discoverMatch, isUnlocked, hasLore, progress, gearText, slotLabel } from '../src/codex.js';
 
@@ -302,9 +302,12 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
       `=== ${formatDate(run.week)} ===`,
       `Gold ${run.gold} · Prestige ${run.prestige} (House level ${run.prestigeLevel}${next ? `, level ${next.level} at ${next.at}` : ''}) · Imperial Favour ${run.favor}/${FAVOR.max}${run.favor <= FAVOR.warning ? ' (DANGER)' : ''}${run.unrest > 0 ? ` · Unrest ${run.unrest}/${UNREST.threshold}${run.unrest >= UNREST.warn ? ' (HIGH)' : ''}` : ''}`,
       tribute,
-      `Coming up in ${arenaName(run.topTier)}: ${upcomingBouts(run).map((b) => `${b.stage} ${b.weeks ? `in ${plural(b.weeks, 'week')}` : 'THIS WEEK'} (${dateOf(b.week).month}${b.festival ? `, ${b.festival}` : ''})`).join(' → ')}`,
-      festival,
-      when,
+      // 8.1.2: once the career is over, nothing is coming up.
+      ...(run.status === 'active' ? [
+        `Coming up in ${arenaName(run.topTier)}: ${upcomingBouts(run).map((b) => `${b.stage} ${b.weeks ? `in ${plural(b.weeks, 'week')}` : 'THIS WEEK'} (${dateOf(b.week).month}${b.festival ? `, ${b.festival}` : ''})`).join(' → ')}`,
+        festival,
+        when,
+      ] : []),
     ].join('\n');
   }
 
@@ -374,6 +377,12 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
     }
     if (run.mercy) out.push(`\n${mercyText()}`);
     if (run.status !== 'active') {
+      // 8.1.2: the ending scene the page plays (src/dialogue.js), once.
+      const ending = endingScene(run);
+      if (ending && !scenesSeen.includes('ending')) {
+        scenesSeen.push('ending');
+        out.push(sceneText('ending', ending));
+      }
       const fought = run.history.filter((h) => !h.skipped && !h.forfeit);
       for (const line of run.epilogue ?? []) out.push(`\n${line}`);
       out.push(`\n*** CAREER OVER: ${run.endReason} ***\nSurvived ${plural(run.week, 'week')} · ${fought.filter((h) => h.won).length} wins, ${fought.filter((h) => !h.won).length} losses · top arena: ${arenaName(run.topTier)} · fallen: ${run.fallen.map((f) => f.name).join(', ') || 'none'}`);

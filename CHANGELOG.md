@@ -2,6 +2,10 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
+## Unreleased (8.1.2): fixes and polish from the playtests
+
+- **Text client:** the career's ending scene now plays (the coup, the Grand victory, the execution, and the rest), as it does on the page. The header no longer promises tournaments after the career has ended.
+
 ## 8.1.1 (2026-12-05): fixes from the 8.1 review and playtest
 
 Built on 8.1.0. Saves load as they are (the save format stays **8**). No dice roll changes: the balance run passes all 24 gates with the same report as 8.1.0.
