@@ -16,7 +16,7 @@
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
   - **Should a companion's request that is already met complete by itself?** Tried for 8.1.2 and held back: it failed "The evil road is easier" at +4 (`docs/roadmap-v2.md`, "v8.1.2").
-  - **Softening the Favour lost for repeat losses to the same Boss** (from the 8.1.2 playtest; nothing changed yet). A flat discount is too strong (`docs/roadmap-v2.md`, "v8.1.3"); gentler variants (only from the 3rd loss, or a Favour floor) were swept for the designer. The lever code is not in the repo yet.
+  - **Softening the Favour lost for repeat losses to the same Boss** (from the 8.1.2 playtest; nothing changed yet). A flat discount is too strong (`docs/roadmap-v2.md`, "v8.1.3"); gentler variants (only from the 3rd loss, or a Favour floor) all fail at least one gate on 8.1.3. The lever code is not in the repo.
 - **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up; 28 is 8.1.3's mutiny text. After code edits, run `npm run text-index` then `-- --check`.
 - **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
 - **Style the user wants:**

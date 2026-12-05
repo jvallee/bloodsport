@@ -422,7 +422,11 @@ needs a sweep first.
 **Favour for repeat Boss losses (sweep, not shipped):** scaling the Favour lost on the 2nd and later loss to the same
 Boss (`FAVOR.bossRepeat`, on 8.1.2): 0.9 → careful 33%, loyalist 53% (gap +20), Long Road 31%; 0.85 → 35% / 58% (+23,
 fails); 0.75 → 41% / 63% (fails First career and the evil road); 0.5 → 66% / 73%; 0.25 → 82% / 85%. A flat discount is
-too strong. Gentler variants (only from the 3rd loss; a Favour floor) are being swept for the designer.
+too strong. Gentler variants, on 8.1.3's rules (careful / loyalist / gap / Long Road; 8.1.3 itself 31 / 49 / +20 / 25):
+¾ from the 3rd loss 35 / 56 / +21 / 33 (fails the evil road); ½ from the 3rd loss 42 / 63 / +21 / 40 (fails First
+career and the evil road); a Favour floor for repeat Boss losses: floor 10
+68 / 79 / +11 / 39, floor 15 75 / 85 / +10 / 47, floor 20 82 / 88 / +6 / 49 (all fail First career badly: a floor makes
+retrying a Boss nearly free, and the bots retry 9–10 times a career instead of 6). Nothing shipped; the designer decides.
 
 ### v8.1.2 (fixes and polish from the playtests)
 
