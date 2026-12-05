@@ -973,7 +973,8 @@ function loungePanel(run) {
 // ---------- Market tab: fighters, decor, Armourer, storeroom ----------
 
 // A Market section that folds away; the fold state is remembered by data-key (playtest #7).
-const fold = (key, title, body, note = '') => `<details class="panel fold" data-key="market-${key}" open><summary><h2>${title}${note ? ` <small>${note}</small>` : ''}</h2></summary>${body}</details>`;
+// 8.1.2: `open` false starts a section folded (the shops and temples before you have a fighter); a fold you opened stays open.
+const fold = (key, title, body, note = '', open = true) => `<details class="panel fold" data-key="market-${key}"${open ? ' open' : ''}><summary><h2>${title}${note ? ` <small>${note}</small>` : ''}</h2></summary>${body}</details>`;
 
 function companionMarketFold(run) {
   const pool = getCompanionPool(run);
@@ -993,15 +994,16 @@ function companionMarketFold(run) {
       action,
       { id: f.coreId, cls: c },
       why,
-      `btn small${c === f.cls ? ' primary' : ''}`,
-    )).join('');
+      'btn small',
+    )).filter((_, i) => (def?.allowedClasses ?? [])[i] !== f.cls).join('');
     return fighterCard(f, {
       stress: false,
       tag: `✦ Core Companion · ${esc(f.handle ?? '')}${f.coreId === 'elf' && maxLevel(run, 'liaison') ? ' · Liaison discount' : ''}`,
-      notes: `<div class="record"><div class="label">Chronicle &amp; Keepsake</div><div>${esc(def?.bio ?? '')}</div>${kDef ? `<div class="sub">🏺 <b>${esc(kDef.name)}:</b> ${esc(kDef.desc)}</div>` : ''}</div>`,
+      // 8.1.2: the story folds away, and one button drafts the usual class; the others wait under a fold.
+      notes: `<details class="record bio-fold"><summary class="label">Chronicle &amp; Keepsake</summary><div>${esc(def?.bio ?? '')}</div>${kDef ? `<div class="sub">🏺 <b>${esc(kDef.name)}:</b> ${esc(kDef.desc)}</div>` : ''}</details>`,
       actions: `<div class="actions">
         ${buttonWhy(label, action, { id: f.coreId }, why, 'btn primary btn-block')}
-        <div class="row tight">${classQuick}</div>
+        ${classQuick ? `<details class="class-pick"><summary>Or ${isFree ? 'draft' : 'recruit'} as another class</summary><div class="row tight">${classQuick}</div></details>` : ''}
       </div>`,
     });
   }).join('');
@@ -1013,6 +1015,7 @@ function companionMarketFold(run) {
 
 export function marketTab(run) {
   const price = marketPrice(run);
+  const early = !run.roster.length; // 8.1.2: before the first fighter, the shops and temples start folded
   const recruitCard = (f, tag) => fighterCard(f, {
     stress: false, tag,
     notes: f.mole?.tell ? `<div class="record"><div class="label">Something is off</div><div>${esc(f.mole.tell)}.</div></div>` : '',
@@ -1075,8 +1078,8 @@ export function marketTab(run) {
         ${companionMarketFold(run)}
         ${fold('fighters', 'Market', `<p class="sub">From ${price} Gold (seasoned fighters cost more). New fighters arrive at the start of every month, stronger and more experienced as you climb the tiers. Roster: ${run.roster.length}/${rosterCap(run)}.</p>
           <div class="cards two">${cards || '<div class="empty">Sold out until next month.</div>'}</div>`, circuitInfo(run).name)}
-        ${fold('hades', 'The Temple of Hades', hades)}
-        ${fold('vulcan', 'The Unnatural Temple of Vulcan', vulcan)}
+        ${fold('hades', 'The Temple of Hades', hades, '', !early)}
+        ${fold('vulcan', 'The Unnatural Temple of Vulcan', vulcan, '', !early)}
         ${fold('liaison', 'The Liaison', liaison)}
       </div>
       <div class="stack">
@@ -1087,8 +1090,8 @@ export function marketTab(run) {
           <div class="label">Fight items</div><div class="chips">${Object.entries(run.inventory.items ?? {}).filter(([, n]) => n).map(([k, n]) => `<span class="chip" title="${esc(CONSUMABLES[k].desc)}">${esc(CONSUMABLES[k].name)} ×${n}</span>`).join(' ') || '<small class="sub">None. The Apothecary sells them.</small>'}</div>
           ${run.plot?.pass && !run.plot.ended ? '<div class="label">In the strongbox</div><div class="chips"><span class="chip" title="A pass bearing the Emperor\'s seal. Good for one visit from the Praetorians.">📜 Forged imperial pass</span></div>' : ''}`)}
         ${fold('apothecary', 'Apothecary', `<p class="sub">Single-use items for a fight. Use them before Round 1 or between rounds: one of each kind per fight.</p>${Object.entries(CONSUMABLES).map(([k, c]) => `<div class="shop-row"><div><b>${esc(c.name)}</b> · ${c.price} Gold <small>(${run.inventory.items?.[k] ?? 0} in storeroom)</small><br><small>${esc(c.desc)}</small></div>
-          ${button('Buy', 'buy-item', { item: k }, buyItemBlocker(run, k), 'btn small primary')}</div>`).join('')}`)}
-        ${fold('decor', 'Decor merchant', `<p class="sub">Every item adds comfort to the fighter whose room it's in (finer pieces add more): their Morale drifts that much higher. Each room fits up to ${maxLevel(run, 'quarters')} of each item (your best Fighter Quarters level).</p>${decorShop}`)}
+          ${button('Buy', 'buy-item', { item: k }, buyItemBlocker(run, k), 'btn small primary')}</div>`).join('')}`, '', !early)}
+        ${fold('decor', 'Decor merchant', `<p class="sub">Every item adds comfort to the fighter whose room it's in (finer pieces add more): their Morale drifts that much higher. Each room fits up to ${maxLevel(run, 'quarters')} of each item (your best Fighter Quarters level).</p>${decorShop}`, '', !early)}
         ${fold('armourer', 'The Armourer', `${maxLevel(run, 'armourer') ? '<p class="sub">Buy gear here. Sell your spare gear back from the Storeroom above, for half its price.</p>' : ''}${armourer}`)}
       </div>
     </div>`;
@@ -1200,7 +1203,8 @@ export function guideBar(step, onTab, run = null, extra = null) {
     ? `<div class="guide-checklist">${prog.items.map((x) => `<span class="guide-item ${x.done ? 'done' : x.current ? 'current' : ''}">${x.done ? '✓ ' : x.current ? '→ ' : ''}${esc(x.label)}</span>`).join('')}</div>`
     : '';
   const blocker = extra?.blocker ? `<div class="guide-blocker"><b>First:</b> ${esc(extra.blocker)}</div>` : '';
-  return `<div class="guide" role="status">${npcPortrait('steward', 44)}<div class="guide-body"><div class="guide-head"><div class="guide-name">Galen-VII</div>${counter}</div><div>${stepText(step, run)}</div>${blocker}${checklist}</div>
+  // 8.1.2: on a phone the step is two lines and the checklist folds away; "More" opens it (CSS only, so a redraw folds it again).
+  return `<div class="guide" role="status"><input type="checkbox" id="guide-more" class="guide-toggle" aria-label="Show the whole step">${npcPortrait('steward', 44)}<div class="guide-body"><div class="guide-head"><div class="guide-name">Galen-VII</div>${counter}<label for="guide-more" class="guide-more link small"><span class="more">More</span><span class="less">Less</span></label></div><div class="guide-text">${stepText(step, run)}</div>${blocker}${checklist}</div>
     <div class="guide-actions">${onTab ? '' : `<button class="btn small primary" data-action="tab" data-tab="${step.tab}">Go to the ${TAB_NAMES[step.tab]}</button>`}<button class="link small" data-action="tutorial-skip">Skip tutorial</button></div></div>`;
 }
 
@@ -1215,6 +1219,9 @@ export function weekDock(run, inMatch = false) {
   const fightDay = run.bouts ? '' : button(`⚔ To fight day <small>(${weeksUntilTournament(run.week)} wk${weeksUntilTournament(run.week) === 1 ? '' : 's'})</small>`, 'advance-tournament', {}, blocked, 'btn big');
   return `<div class="week-dock">${fightDay}${button('End week <small>(Space)</small>', 'advance', {}, blocked, 'btn primary big')}</div>`;
 }
+
+// 8.1.2: a short confirmation that fades by itself (CSS), e.g. who just joined the house.
+export const toastHtml = (t) => `<div class="toast" role="status" aria-live="polite">${esc(t.text)}</div>`;
 
 export function nextBar(hint, currentTab = null) {
   if (!hint) return '';

@@ -12,7 +12,7 @@ import { saveFailedBanner, loadFailedModal, summaryKey, otherTabBanner, resultNo
 import { fightKey } from './ui/keys.js';
 import { loadIndex, saveCareer, loadCareerText, removeCareer, newCareerBlocker, freshId, scenesKey, makeRoom, careerKey } from './careers.js';
 import { estimateOdds, oddsKey } from './odds.js';
-import { topbar, endBanner, summaryBanner, tutorialCard, dialogueModal, resultModal, guideBar, stewardNote, today, ludusTab, estateTab, marketTab, codexTab, helpModal, noticePager, nextBar, bugModal, eventCard, fortunePanel, fortuneDealKey, setupModal, careersModal, overtrainModal, freeFightModal, draftModal, weekDock, legacyPanel, achievementNotice, roomTabs } from './ui/views.js';
+import { toastHtml, topbar, endBanner, summaryBanner, tutorialCard, dialogueModal, resultModal, guideBar, stewardNote, today, ludusTab, estateTab, marketTab, codexTab, helpModal, noticePager, nextBar, bugModal, eventCard, fortunePanel, fortuneDealKey, setupModal, careersModal, overtrainModal, freeFightModal, draftModal, weekDock, legacyPanel, achievementNotice, roomTabs } from './ui/views.js';
 import { loadLegacy, checkAchievements, recordCareer, recordLegends, dailySeed, dailySetup, careerSetup } from './legacy.js';
 import { nextHint } from './hints.js';
 import { ENTRIES, SECTIONS, discover, discoverMatch, isUnlocked, hasLore, progress, loadCodex } from './codex.js';
@@ -70,6 +70,7 @@ let stewardNotes = []; // the steward's news this week (new buildings, new stock
 let resultNotes = [];
 let eventIsWeighty = false; // a gamble, The Chains Break or an unmasked mole keeps its pop-up
 let scrollAfterRender = null; // a selector to bring into view after the next render
+let toast = null; // 8.1.2: a short confirmation (who joined), shown once and faded out by CSS
 let monthBefore = null; // before To fight day: { snap, mark } for the month's digest
 let helpTab = 'play'; // How to play's tab (7.8)
 let eventResult = null; // after an event card's choice: { title, lines } shown in a popup
@@ -385,7 +386,8 @@ function render() {
   if (fortune) dealtHand = fortuneDealKey(run);
   document.body.dataset.house = run.setup?.colour ?? '';
   const guideExtra = guide ? { progress: guideProgress(run, prefs.tutorial), blocker: guideBlocker(run, guide) } : null;
-  app.innerHTML = `${topbar(run, tab, codex.fresh.length, prefs.sound !== false)}<main>${otherTab ? otherTabBanner() : saveFailed ? saveFailedBanner() : ''}${run.status !== 'active' ? endBanner(run, legacy) : ''}${guide ? guideBar(guide, tab === guide.tab, run, guideExtra) : nextBar(nextHint(run), tab)}${eventCard(run)}${fortune}${noticePager(notices, noticePage)}${body}</main>${weekDock(run, Boolean(match))}${modal}`;
+  app.innerHTML = `${topbar(run, tab, codex.fresh.length, prefs.sound !== false)}<main>${otherTab ? otherTabBanner() : saveFailed ? saveFailedBanner() : ''}${run.status !== 'active' ? endBanner(run, legacy) : ''}${guide ? guideBar(guide, tab === guide.tab, run, guideExtra) : nextBar(nextHint(run), tab)}${eventCard(run)}${fortune}${noticePager(notices, noticePage)}${body}</main>${weekDock(run, Boolean(match))}${modal}${toast ? toastHtml(toast) : ''}`;
+  toast = null;
   const stickyHead = app.querySelector('.sticky-head');
   if (stickyHead) document.documentElement.style.setProperty('--head-h', `${stickyHead.offsetHeight + 8}px`);
   for (const d of app.querySelectorAll('details[data-key]')) if (d.dataset.key in ui.open) d.open = ui.open[d.dataset.key];
@@ -916,7 +918,20 @@ function endWeekChecks({ drafts = true, fights = true } = {}) {
   if (at.length) { overtrainWarn = at.map((f) => ({ id: f.id, name: f.name, stress: f.stress })); return false; }
   return true;
 }
+// 8.1.2: drafting or recruiting says who joined and what's left, then brings the list (or, when done, the next step) into view.
+function joinedToast() {
+  const f = run.roster.at(-1);
+  if (!f) return;
+  const picks = freeDraftPicks(run);
+  const left = picks ? ` · ${picks.remaining} free pick${picks.remaining === 1 ? '' : 's'} left` : '';
+  toast = { text: `${f.name} joins the house${left}.` };
+  scrollAfterRender = picks ? 'details[data-key="market-companions"]' : 'main';
+}
+
 const after = {
+  'draft-companion': joinedToast,
+  'recruit-companion': joinedToast,
+  recruit: joinedToast,
   advance: () => { if (run.boutPending) mobilePane = 'bout'; },
   'advance-tournament': () => {
     if (run.boutPending) mobilePane = 'bout';

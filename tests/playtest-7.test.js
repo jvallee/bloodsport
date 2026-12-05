@@ -74,7 +74,14 @@ test('the Market shows the Temple of Vulcan: how to build it, then the bodies it
 test('Market sections fold away, and the Decor merchant shows each item\'s comfort', async () => {
   const { marketTab } = await import('../src/ui/views.js');
   const { DECOR, decorComfort } = await import('../src/data.js');
-  const html = marketTab(createRun(1));
+  // 8.1.2 (designer-approved UX pass): before the first fighter, the shops and temples start folded; once there is a
+  // roster, every section starts open as before.
+  const empty = marketTab(createRun(1));
+  for (const key of ['fighters', 'liaison', 'storeroom', 'armourer']) assert.match(empty, new RegExp(`<details class="panel fold" data-key="market-${key}" open>`));
+  for (const key of ['vulcan', 'apothecary', 'decor']) assert.match(empty, new RegExp(`<details class="panel fold" data-key="market-${key}">`));
+  const run = createRun(1);
+  run.roster.push(run.market[0]);
+  const html = marketTab(run);
   for (const key of ['fighters', 'vulcan', 'liaison', 'storeroom', 'apothecary', 'decor', 'armourer']) assert.match(html, new RegExp(`<details class="panel fold" data-key="market-${key}" open>`));
   // Playtest #8: each item shows its own comfort, scaled by price.
   // 7.1: an item with no comfort (the Spiky Bed) says so.

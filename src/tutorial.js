@@ -53,7 +53,10 @@ export const GUIDE = [
     goal: (r) => r.roster.length >= (r.roster.some((f) => f.companion) ? 2 : 1),
     tab: "market",
     focus: '[data-action="draft-companion"], [data-action="recruit"]',
-    text: "Let's start with a gladiator. In the Market, you may <b>draft up to two Core Companions for free</b> in Week 0, or recruit from the general rail. Look at each fighter's <b>Power</b> (the sword: wins rounds) and <b>Speed</b> (the arrow: strikes first). Higher is better, and dearer.",
+    // 8.1.2: after the first pick, the step says how many are left.
+    text: (r) => (r?.roster?.some((f) => f.companion)
+      ? "Good. You have <b>1 more free pick</b>: draft a second Core Companion this week, or recruit from the general rail. Two fighters means one can rest while the other fights."
+      : "Let's start with a gladiator. In the Market, you may <b>draft up to two Core Companions for free</b> in Week 0, or recruit from the general rail. Look at each fighter's <b>Power</b> (the sword: wins rounds) and <b>Speed</b> (the arrow: strikes first). Higher is better, and dearer."),
   },
   {
     id: "jobs",

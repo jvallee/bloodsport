@@ -425,7 +425,7 @@ export function fightView(m, ui, bout, tutorial = '', items = {}, nextBlocker = 
         </div>
         <div class="side${sideCls('B')}"${sideStyle}>${pop('B')}<div class="side-label b">${m.house ? `Opponent · <span style="color:${safeColor(m.house.color)}">${esc(m.house.name)}</span>` : 'Opponent'}</div><div id="side-card-B">${sideCardHtml(m, 'B', ui, { revealed: !hasSnapshot, freshOpts: fresh('B') })}</div><div class="${hold(reveal)}">${statLine(stats, 'B')}</div></div>
       </div>
-      ${tutorial}
       <div class="controls${m.over ? '' : hold((timing?.end ?? 0) + 0.3)}">${controls(m, ui, bout, items, nextBlocker, mercy)}</div>
+      ${tutorial /* 8.1.2: below the controls, so the story runs straight into the tactics */}
     </div>`;
 }

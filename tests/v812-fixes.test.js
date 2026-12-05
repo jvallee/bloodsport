@@ -208,3 +208,15 @@ test('8.1.2: text client: a scene title that already names the speaker is not pr
   assert.match(out, new RegExp(`-- ${aux.name}: (Their Past|Deeper Memory)`));
   assert.doesNotMatch(out, new RegExp(`${aux.name}: ${aux.name}:`));
 });
+
+test('8.1.2: the Week 0 companion cards are slimmer: story folded, one Draft button, other classes under a fold', async () => {
+  const { createRun } = await import('../src/run.js');
+  const { marketTab } = await import('../src/ui/views.js');
+  const html = marketTab(createRun(4250));
+  assert.match(html, /<details class="record bio-fold"><summary class="label">Chronicle &amp; Keepsake<\/summary>/);
+  assert.doesNotMatch(html, /<details class="record bio-fold" open/);
+  assert.match(html, /<details class="class-pick"><summary>Or draft as another class<\/summary>/);
+  // One primary draft button per companion: the class buttons are plain.
+  const cards = html.split('✦ Core Companion').slice(1);
+  for (const c of cards) assert.equal((c.match(/class="btn[^"]*primary[^"]*"[^>]*data-action="draft-companion"|data-action="draft-companion"[^>]*class="btn[^"]*primary/g) ?? []).length <= 1, true);
+});
