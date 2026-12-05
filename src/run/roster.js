@@ -52,10 +52,10 @@ export function refreshMarket(run) {
 }
 
 // One Liaison prisoner, rolled on `rng`: a condemned convict, or with Liaison Lv 2 an elite prisoner of war.
-function liaisonPrisoner(run, rng, lv, others) {
+function liaisonPrisoner(run, rng, lv, others, kind = undefined) {
   const elite = lv >= 2;
-  const natural = (kind) => KINDS[kind].basePower + tierMarketPower(run);
-  const f = createFighter(rng, { id: newId(run, 'f'), takenNames: takenNames(run, others), classes: run.setup?.classes });
+  const natural = (k) => KINDS[k].basePower + tierMarketPower(run);
+  const f = createFighter(rng, { id: newId(run, 'f'), kind, takenNames: takenNames(run, others), classes: run.setup?.classes });
   f.power = elite ? Math.max(natural(f.kind), currentBout(run).oppPower + LIAISON.elitePower) : natural(f.kind);
   const prior = Math.max(0, f.power - natural(f.kind));
   Object.assign(f, { trained: Math.ceil(prior / trainGain(run, 'power')), trainedPower: prior });
@@ -99,7 +99,9 @@ function offerCousin(run) {
   const c = run.cousin;
   const lv = liaisonLevel(run);
   if (!c || c.done || c.f || !lv) return;
-  const f = liaisonPrisoner(run, run.rng.plot, lv, run.liaisonOffers ?? []);
+  // 8.1.2: a cousin is family, so he is the asker's kind (a human's cousin was coming out of the cells an Android).
+  const askerKind = cousinAsker(run)?.kind;
+  const f = liaisonPrisoner(run, run.rng.plot, lv, run.liaisonOffers ?? [], KINDS[askerKind] ? askerKind : undefined);
   markPolitical(run, f, { force: true });
   f.cousinOf = cousinAsker(run)?.name ?? null;
   c.f = f.id;
@@ -138,6 +140,9 @@ function cousinSaved(run, f) {
   const c = run.cousin;
   if (!c || c.done || c.f !== f.id) return;
   c.done = 'saved';
+  // 8.1.2: the plea ("There isn't much time") is moot once he is bought, so it isn't played after the rescue.
+  run.talk = (run.talk ?? []).filter((t) => t.key !== 'cousin-found');
+  run.talkLater = (run.talkLater ?? []).filter((t) => t.key !== 'cousin-found');
   const asker = cousinAsker(run);
   if (asker) {
     bumpMorale(run, asker, COUSIN.savedMorale);

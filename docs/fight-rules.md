@@ -1338,3 +1338,7 @@ Each is a fix to a rule that did not work as written; no balance number moved.
 - On a topic's cooldown, `applyDialogueChoice` reports `feel: {}` and `onCooldown: true`, and the reply says nothing changes this month. The reaction line reads only what was actually applied.
 - Reply buttons hide these until the reply is given: Morale, Stress, Trust, XP, Renown, the rebels' trust (`plotTrust`), other fighters' feelings (`byCoreId`), and the staff's effects on the roster, trainees and the medbay. Suspicion is shown (it was hidden in 8.1.0).
 - No number changes.
+
+## 8.1.2: fixes from the playtests
+
+- The cousin in the cells (7.9) is created with the asker's kind, which is any kind except Revenant. Only when the steward asks (no asker) is his kind random. This changes how the cousin is rolled, so careers that reach the cousin can differ from 8.1.1 from that week on (re-checked with `npm run check`).
