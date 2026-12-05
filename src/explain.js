@@ -62,6 +62,25 @@ export function arenaStakes(run, tier) {
   return `Win: the arena's Title (+1 Power) for a fighter who isn't its Champion yet, +${FAVOR.bossWin} Favour and the next arena. Lose: ${bossLossFavor(tier, run)} Favour${detail}. Forfeit: ${bossLossFavor(tier, run) + FAVOR.forfeitExtra} Favour.`;
 }
 
+// 8.1.3 (playtest: executed after losing to the same Boss again and again without seeing it coming): what losing to
+// your top arena's Boss does to Favour, counted at the full Boss loss (a bracket's early rounds cost less). `ends`: a loss
+// ends the career. Tone: 'bad' if it ends it, 'warn' if one more loss after that would, else 'info'. Null when this
+// isn't your top arena's Boss. PLACEHOLDER wording.
+export function bossFavorRisk(run, tier) {
+  const bout = boutFor(run, tier);
+  if (!bout.top || !bout.boss) return null;
+  const loss = -bossLossFavor(tier, run);
+  const after = run.favor - loss;
+  const ends = after <= 0;
+  const next = !ends && after - loss <= 0;
+  const beaten = run.history.filter((h) => h.tier === tier && h.boss && !h.won && !h.skipped).length;
+  const again = beaten ? ` This Boss has beaten you ${beaten === 1 ? 'once' : `${beaten} times`}.` : '';
+  const text = ends
+    ? `A loss here ends the career: you have ${run.favor} Favour and losing to the Boss costs ${loss}.${again}`
+    : `You have ${run.favor} Favour; losing to the Boss leaves ${after}${next ? ', and one more loss after that ends the career' : ''}.${again}`;
+  return { loss, after, beaten, ends, tone: ends ? 'bad' : next ? 'warn' : 'info', text };
+}
+
 // Power and Speed each side brings to the next round, including queued and guaranteed opponent signatures.
 export function roundStats(match) {
   const round = Math.min(3, match.round + (match.over ? 0 : 1)) || 1;

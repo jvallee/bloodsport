@@ -891,11 +891,17 @@ const before = {
   retire: () => confirm('Retire this fighter to the Hall of Champions? They leave your roster for good.'),
   forfeit: () => confirm('Forfeit the Boss? It costs more Imperial Favour than losing the fight.'),
   // 8.1.2: a fighter the odds give a High chance of dying is sent only after a yes. The flag isn't part of the action.
+  // 8.1.3: so is one whose loss to the Boss would end the career (Favour at 0). Both are named when both apply.
   fight: (data) => {
-    if (data.risk !== 'death') return true;
+    if (!data.risk) return true;
+    const risks = String(data.risk).split(' ');
     delete data.risk;
     const f = run.roster.find((x) => x.id === data.id);
-    return confirm(`${f?.name ?? 'This fighter'} has a high chance of dying in this fight. You can still capitulate between rounds. Send them anyway?`);
+    const name = f?.name ?? 'This fighter';
+    const lines = [];
+    if (risks.includes('death')) lines.push(`${name} has a high chance of dying in this fight. You can still capitulate between rounds.`);
+    if (risks.includes('favor')) lines.push('A loss here ends the career: the Emperor\'s Favour would reach 0.');
+    return confirm(`${lines.join(' ')} Send ${f?.name ?? 'them'} anyway?`);
   },
   withdraw: () => confirm('Withdraw from the tournament? It counts as capitulating; your fighter is safe.'),
   'unequip-all': () => {

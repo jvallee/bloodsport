@@ -14,7 +14,7 @@ import { applyGameAction } from '../src/game.js';
 import { Refused } from '../src/errors.js';
 import { PREFECT } from '../src/plot.js';
 import { cityHeadlines } from '../src/gazette.js';
-import { fighterWarnings, arenaStakes, roundStats } from '../src/explain.js';
+import { fighterWarnings, arenaStakes, roundStats, bossFavorRisk } from '../src/explain.js';
 import { nextHint } from '../src/hints.js';
 import { EVENT_BY_ID, choiceLabel, stakesText } from '../src/events.js';
 import { RELICS, TAGS, perkTags, fortuneTitle, fortuneText } from '../src/fortune.js';
@@ -241,6 +241,8 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
     const stakes = arenaStakes(run, tier);
     // The long lower-arena rules print once per screen; later lower arenas point back to them.
     if (stakes) lines.push(!bout.top && tier !== GRAND_TIER && lowerShown++ ? '     Lower arena: same rules as above.' : `     ${stakes}`);
+    const favorRisk = bossFavorRisk(run, tier); // 8.1.3
+    if (favorRisk) lines.push(`     ⚖ ${favorRisk.ends ? 'WARNING: ' : ''}${favorRisk.text}`);
     const revealed = run.plot?.reveal === tier; // v6: a rebel visitor whispered it
     const ruleId = bout.boss ? bout.debuff : bout.top && (oracleLevel(run) >= 2 || revealed) && tier > 1 ? arena.debuff : null;
     if (ruleId) lines.push(`     ${bout.boss ? 'Boss arena rule' : revealed && oracleLevel(run) < 2 ? 'A visitor whispered the Boss arena rule' : 'The Oracle foresees the Boss arena rule'}: ${BOSS_DEBUFFS[ruleId].name}. ${BOSS_DEBUFFS[ruleId].desc}`);

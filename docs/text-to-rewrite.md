@@ -464,7 +464,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:1270](../src/ui/views.js#L1270) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
+| [src/ui/views.js:1274](../src/ui/views.js#L1274) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
 | Where | Text |
 |---|---|
 | [src/ui/fightView.js:41](../src/ui/fightView.js#L41) | const SUSPENSE = 1; // the pause ("Steel meets steel…") before the round's winner is announced |
@@ -720,8 +720,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/codex.js:40](../src/codex.js#L40) | 'kind:revenant': 'A gladiator denied the quiet of Hades and carried to the Unnatural Temple of Vulcan. The smith-god\'s priests rebuild them in brass and stitched flesh. They remember every fight, and feel nothing at all.', |
 | [src/run/roster.js:1001](../src/run/roster.js#L1001) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
 | [src/run/roster.js:1002](../src/run/roster.js#L1002) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
-| [src/ui/views.js:1063](../src/ui/views.js#L1063) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
-| [src/ui/views.js:1064](../src/ui/views.js#L1064) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
+| [src/ui/views.js:1067](../src/ui/views.js#L1067) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
+| [src/ui/views.js:1068](../src/ui/views.js#L1068) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
 
 **The rebel's confession** (5.3.0, src/dialogue.js `rebelScene`: the first political prisoner tells you about the rising; what they've heard depends on your record)
 
@@ -882,7 +882,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:889](../src/ui/views.js#L889) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
+| [src/ui/views.js:893](../src/ui/views.js#L893) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
 
 ## 14. New in version 6 (first drafts, PLACEHOLDER)
 
@@ -1324,7 +1324,7 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 
 ## 28. New in 8.1.3: the mutiny spiral (first drafts by Claude, PLACEHOLDER)
 
-A Mutinous fighter now takes one more fight before refusing, and fame expects half as much in winter. These lines explain it.
+A Mutinous fighter now takes one more fight before refusing, and fame expects half as much in winter. These lines explain it. The last four rows are the Boss Favour warning.
 
 | Where | Text |
 |---|---|
@@ -1334,5 +1334,9 @@ A Mutinous fighter now takes one more fight before refusing, and fame expects ha
 | [src/tutorial.js:304](../src/tutorial.js#L304) | // 8.1.3 PLACEHOLDER: one more fight before refusing. |
 | [src/codex.js:89](../src/codex.js#L89) | // 8.1.3 PLACEHOLDER: one more fight before refusing; fame expects less in winter. |
 | [src/ui/components.js:197](../src/ui/components.js#L197) | unteered == null ? 'Mutinous: one more fight, then refuses' : 'Mutinous: refuses to fight'] : f.morale < MORALE.restless ? ['restless', "Discontented: won't tra |
-| [src/ui/views.js:1132](../src/ui/views.js#L1132) | <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b> |
+| [src/ui/views.js:1136](../src/ui/views.js#L1136) | <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b> |
 | [src/ui/views.js:709](../src/ui/views.js#L709) | pects}${winter ? ' (halved in winter, with no tournaments to answer it)' : ''}.</li></ul>`; // 8.1.3 PLACEHOLDER: winter |
+| [src/explain.js:79](../src/explain.js#L79) | ? `A loss here ends the career: you have ${run.favor} Favour and losing to the Boss costs ${loss}.${again}` |
+| [src/explain.js:80](../src/explain.js#L80) | : `You have ${run.favor} Favour; losing to the Boss leaves ${after}${next ? ', and one more loss after that ends the career' : ''}.${again}`; |
+| [src/ui/views.js:824](../src/ui/views.js#L824) | const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : ''; |
+| [src/main.js:903](../src/main.js#L903) | if (risks.includes('favor')) lines.push('A loss here ends the career: the Emperor\'s Favour would reach 0.'); |

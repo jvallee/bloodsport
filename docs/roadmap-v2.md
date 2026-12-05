@@ -426,7 +426,9 @@ too strong. Gentler variants, on 8.1.3's rules (careful / loyalist / gap / Long 
 ¾ from the 3rd loss 35 / 56 / +21 / 33 (fails the evil road); ½ from the 3rd loss 42 / 63 / +21 / 40 (fails First
 career and the evil road); a Favour floor for repeat Boss losses: floor 10
 68 / 79 / +11 / 39, floor 15 75 / 85 / +10 / 47, floor 20 82 / 88 / +6 / 49 (all fail First career badly: a floor makes
-retrying a Boss nearly free, and the bots retry 9–10 times a career instead of 6). Nothing shipped; the designer decides.
+retrying a Boss nearly free, and the bots retry 9–10 times a career instead of 6). No Favour number changed. Instead,
+8.1.3 shows the risk: the Boss arena says what a loss does to Favour, and a fight that could end the career asks first.
+Display only: the bot fingerprint hashes identically with and without it (`aaf24542c28dfbd8`), so the gates are 8.1.3's.
 
 ### v8.1.2 (fixes and polish from the playtests)
 

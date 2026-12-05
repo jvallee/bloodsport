@@ -24,7 +24,7 @@ import {
   rosterCap, trainCap, trainCost, oracleLevel, maxLevel, effectAt,
 } from '../ludus.js';
 import { describeOdds } from '../odds.js';
-import { fighterWarnings, arenaStakes } from '../explain.js';
+import { fighterWarnings, arenaStakes, bossFavorRisk } from '../explain.js';
 import { gearText, slotLabel } from '../codex.js';
 import { esc, safeColor, safeTone, button, buttonWhy, fighterCard, ICON, mercyChoices } from './components.js';
 import { renderEstatePanel } from './estateView.js';
@@ -819,8 +819,10 @@ function rosterPanel(run) {
 // 8.1.2: when the odds say Death is High, the Send button turns red, says so, and asks before sending (src/main.js).
 export function sendButton(run, f, tier, bout, odds) {
   const label = bracketOf(run, tier)?.fighterId === f.id && bracketOf(run, tier).round > 0 ? `Fight the ${bracketRound(run, tier)}` : `Send (−${bout.buyIn} Prestige)`;
-  const risky = odds.death === 'High';
-  return buttonWhy(risky ? `${label} · ☠ risky` : label, 'fight', risky ? { id: f.id, tier, risk: 'death' } : { id: f.id, tier }, fightBlocker(run, f.id, tier), risky ? 'btn danger small' : 'btn primary small');
+  // 8.1.2: a High chance of dying; 8.1.3: a loss to the Boss would end the career. Either makes the button red and asks first.
+  const risks = [odds.death === 'High' ? 'death' : '', bossFavorRisk(run, tier)?.ends ? 'favor' : ''].filter(Boolean);
+  const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : '';
+  return buttonWhy(`${label}${note}`, 'fight', risks.length ? { id: f.id, tier, risk: risks.join(' ') } : { id: f.id, tier }, fightBlocker(run, f.id, tier), risks.length ? 'btn danger small' : 'btn primary small');
 }
 
 function oddsRow(run, f, tier, oddsFor) {
@@ -854,7 +856,7 @@ function bracketOdds(run, f, tier, oddsFor, pct) {
   return `<div class="o ${p >= 0.55 ? 'good' : p < 0.45 ? 'bad' : ''}" title="Chance to win all ${left.length} remaining matches, multiplied (injuries that carry over aren't counted, so it's optimistic)">Whole tournament: ${d.win}${pct(d.winPct)}</div>`;
 }
 
-function arenaBlock(run, tier, oddsFor) {
+export function arenaBlock(run, tier, oddsFor) {
   const bout = boutFor(run, tier);
   const arena = run.arenas[tier];
   const state = run.bouts?.[tier];
@@ -867,6 +869,8 @@ function arenaBlock(run, tier, oddsFor) {
     ? `<div class="debuff">☠ ${bout.boss ? 'Boss arena' : revealed && oracleLevel(run) < 2 ? 'A visitor whispered the Boss arena' : 'Oracle foresees the Boss arena'}: <b>${esc(debuff.name)}</b>. ${esc(debuff.desc)}</div>`
     : bout.boss && tier === 1 ? '<div class="sub">This first Boss fights without an arena rule.</div>' : '';
   const stakes = esc(arenaStakes(run, tier));
+  const risk = bossFavorRisk(run, tier);
+  const favorRisk = risk ? `<div class="${risk.tone === 'info' ? 'sub' : 'warn'} favour-risk${risk.ends ? ' ends' : ''}" title="Favour at 0 ends the career">⚖ ${esc(risk.text)}</div>` : '';
   const rival = arena.opponent.rival ? '<div class="warn">⚔ A rival returns: this Boss beat you before, and has grown stronger.</div>' : '';
   const rows = state === 'open' || !run.bouts ? run.roster.map((f) => oddsRow(run, f, tier, oddsFor)).join('') : '';
   const choice = bout.top && run.boutPending
@@ -881,7 +885,7 @@ function arenaBlock(run, tier, oddsFor) {
       <details class="more" data-key="final-${tier}"><summary>Final opponent: <b>${esc(arena.opponent.name)}</b> (Power ${effectivePower(arena.opponent)}, Speed ${effectiveSpeed(arena.opponent)})</summary>${finalCard}</details>`
     : finalCard;
   const body = `<p class="sub"><b>${esc(bout.name)}</b> · ${buyIn} · Win: +${bout.winGold} Gold <small title="Famous fighters draw a bigger purse: +1 Gold per ${RENOWN.goldPer} Renown">(+ fame)</small>, +${bout.winPrestige} Prestige · Loss: +${bout.lossGold} Gold</p>
-      ${stakes ? `<p class="sub">${stakes}</p>` : ''}${rival}${debuffNote}
+      ${stakes ? `<p class="sub">${stakes}</p>` : ''}${favorRisk}${rival}${debuffNote}
       ${bout.festival ? `<div class="festival now">🏛 <b>${esc(FESTIVAL_BY_ID[bout.festival].name)}</b>: ${esc(FESTIVAL_BY_ID[bout.festival].desc)}</div>` : ''}
       ${bracketLine(run, tier)}
       ${opponentSection}

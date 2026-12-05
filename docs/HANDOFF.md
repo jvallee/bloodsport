@@ -11,12 +11,12 @@
   - 8.1.0: conversations. Everyday and staff topics are a short exchange (`question>reply` choice paths, `resolveChoicePath` in `src/dialogueTrees.js`). Feelings are hidden on reply buttons until you speak. Each voice has a hidden taste in tone (`HUB_TONE_TASTE`).
   - 8.1.1: fixes from the 8.1 review.
   - 8.1.2: fixes and polish from two playtests (a text career and a browser UX pass): consistent fight numbers, requests that fit the house, narration and text-client fixes, a compact phone tutorial, draft feedback, a shorter Week 0 Market, phone top-bar captions, a red Send for deadly fights, and a new-arena heads-up.
-  - 8.1.3: the mutiny spiral. A Mutinous fighter takes one more fight before refusing, and fame expects half as much in winter (`MORALE.winterExpects`, `MORALE.mutinyVolunteer`).
+  - 8.1.3: the mutiny spiral. A Mutinous fighter takes one more fight before refusing, and fame expects half as much in winter (`MORALE.winterExpects`, `MORALE.mutinyVolunteer`). The Boss arena also warns what a loss does to Favour (`bossFavorRisk`).
 - **Open decisions for the designer:**
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
   - **Should a companion's request that is already met complete by itself?** Tried for 8.1.2 and held back: it failed "The evil road is easier" at +4 (`docs/roadmap-v2.md`, "v8.1.2").
-  - **Softening the Favour lost for repeat losses to the same Boss** (from the 8.1.2 playtest; nothing changed yet). A flat discount is too strong (`docs/roadmap-v2.md`, "v8.1.3"); gentler variants (only from the 3rd loss, or a Favour floor) all fail at least one gate on 8.1.3. The lever code is not in the repo.
+  - **Softening the Favour lost for repeat losses to the same Boss**: not done. Every form swept fails a gate on 8.1.3 (`docs/roadmap-v2.md`, "v8.1.3"); the designer chose a warning instead (the Boss arena shows what a loss does to Favour, and a fight that could end the career asks first). The lever code is not in the repo.
 - **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up; 28 is 8.1.3's mutiny text. After code edits, run `npm run text-index` then `-- --check`.
 - **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
 - **Style the user wants:**
