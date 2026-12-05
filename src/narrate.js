@@ -240,5 +240,6 @@ export function adviceFor(m) {
   if (chance >= 60000) return `${you} was favoured in the rounds (about ${Math.round(chance / 1000)}% each) and lost anyway: the dice turned. Keep sending them.`;
   if (worst <= -2 && chance < 45000) return `${you} was out-powered (Delta ${worst}). Train Power, add Titles, or send a stronger fighter.`;
   if (m.rounds.some((r) => r.checks.some((c) => c.pierced && c.defender === 'A'))) return `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.`;
-  return 'An even fight that went the other way. Small edges add up: training, decor and fighting rested.';
+  // 8.1.2: say what the rounds were (a fighter shown as Favoured before the match could still have close rounds).
+  return `The rounds were close (about ${Math.round(chance / 1000)}% each) and went the other way. Small edges add up: training, decor and fighting rested.`;
 }

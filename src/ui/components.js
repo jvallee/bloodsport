@@ -151,6 +151,10 @@ export function fighterCard(f, { combatant = null, live = null, fresh = 0, fresh
             const gSpd = gearSpd(f);
             const birdActive = !classOff && combatant?.arena !== 'ironRules';
             const bSpd = birdActive && f.cls === 'ornitharius' && (f.decor?.bird ?? 0) >= 1 ? COMBAT.ornithariusSpeedCap : 0;
+            // 8.1.2: in a fight, the round's Speed (tactic, items, injuries, Entangled and the rest), as the Power badge does.
+            if (typeof live?.speed === 'number') {
+              return `<div class="badge speed${live.speed !== f.speed + gSpd + bSpd ? ' live' : ''}" title="Speed this round: ${live.speed}. Speed decides who strikes first (Speed + d6) and makes them harder to wound. Base ${f.speed}${gSpd ? `, ${gSpd > 0 ? '+' : '−'} ${Math.abs(gSpd)} from gear` : ''}${bSpd ? `, + ${bSpd} from Birds of Prey` : ''}, plus this round's effects.">${ICON.speed}<b>${live.speed}</b></div>`;
+            }
             return `<div class="badge speed" title="Speed decides who strikes first (Speed + d6) and makes them harder to wound. ${f.speed}${gSpd ? ` ${gSpd > 0 ? '+' : '−'} ${Math.abs(gSpd)} from gear` : ''}${bSpd ? ` + ${bSpd} from Birds of Prey` : ''}.">${ICON.speed}<b>${f.speed + gSpd + bSpd}</b></div>`;
           })()}
         </div>

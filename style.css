@@ -565,7 +565,7 @@ main { padding: 16px 18px 28px; max-width: 1380px; margin: 0 auto; }
   cursor: help;
 }
 .badge b { font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1; }
-.badge.power.live { border-color: var(--gold); }
+.badge.power.live, .badge.speed.live { border-color: var(--gold); }
 .pdelta { font-size: 11px; font-weight: 700; margin-left: 1px; }
 .pdelta.up { color: #72cf7a; }
 .pdelta.down { color: #e56a60; }

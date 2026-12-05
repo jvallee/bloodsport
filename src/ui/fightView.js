@@ -1,6 +1,6 @@
 // The fight overlay: tarot cards, Delta gauge, tag pills, story/math feed, capitulate decision, breakdown.
 
-import { BOSS_DEBUFFS, GEAR, CONSUMABLES, TACTICS, HUMORS, FESTIVAL_BY_ID, SIGNATURE, CLASS_RESONANCE, signatureDef, MERCY, BET, HYPE, ROUND_TACTICS } from '../data.js';
+import { clampDelta, BOSS_DEBUFFS, GEAR, CONSUMABLES, TACTICS, HUMORS, FESTIVAL_BY_ID, SIGNATURE, CLASS_RESONANCE, signatureDef, MERCY, BET, HYPE, ROUND_TACTICS } from '../data.js';
 import { effectiveInjuries, mortalDanger, canThrowTowel, suggestTactic, deathRisk, signatureOf, signatureBlocker, hypeOf, opponentTell, tellForecast, opponentUnleashesNext, firstStrikeChance } from '../fight.js';
 import { narrateRound, narrateStory, resultText, adviceFor, fmtPct, signed, modLabel, slotName } from '../narrate.js';
 import { esc, safeColor, fighterCard, mercyChoices, ICON } from './components.js';
@@ -377,12 +377,13 @@ export function bracketStrip(bracket, over) {
 // `bracket`: bracketView(run, tier) during a three-match tournament, or null.
 export function fightView(m, ui, bout, tutorial = '', items = {}, nextBlocker = null, mercy = null, bracket = null) {
   const last = m.rounds.at(-1);
-  const delta = last ? last.delta : 0;
+  // 8.1.2: before Round 1 the gauge shows the Power gap the cards show, not 0.
+  const stats = roundStats(m);
+  const delta = last ? last.delta : clampDelta(stats.A.power - stats.B.power);
   const pills = last ? tagPills(last) : [];
   const animate = Boolean(last) && last.round === ui.animateRound;
   const shook = animate && last.death ? ' shake kill' : animate && last.checks.some((c) => c.injury) ? ' shake' : '';
   const debuff = m.debuff ? BOSS_DEBUFFS[m.debuff] : null;
-  const stats = roundStats(m);
   // While the dice roll and the round plays out, hold back the score and the winner so the result isn't spoiled.
   const timing = animate ? roundTiming(m, last, ui.showMath) : null;
   const reveal = timing?.reveal ?? 0;
@@ -411,13 +412,13 @@ export function fightView(m, ui, bout, tutorial = '', items = {}, nextBlocker = 
       <div class="arena${shook}"${shook ? ` style="animation-delay:${timing?.shake ?? 0}s"` : ''}>
         <div class="side${sideCls('A')}"${sideStyle}>${pop('A')}<div class="side-label a">Your gladiator</div><div id="side-card-A">${sideCardHtml(m, 'A', ui, { revealed: !hasSnapshot, freshOpts: fresh('A') })}</div><div class="${hold(reveal)}">${statLine(stats, 'A')}</div></div>
         <div class="center">
-          <div class="gauge-labels"><span>You're stronger</span><span>Power Delta ${last ? signed(delta) : '0'}</span><span>They're stronger</span></div>
+          <div class="gauge-labels"><span>You're stronger</span><span>Power Delta ${signed(delta)}</span><span>They're stronger</span></div>
           <div class="gauge" title="Leans towards the stronger side: yours on the left, theirs on the right"><div class="needle" style="left:${((10 - delta) / 20) * 100}%"></div></div>
           ${hypeMeter(m, hold(reveal))}
           ${m.a.f.risen && !m.rounds?.length ? `<div class="sub chant">📣 The crowd remembers ${esc(m.a.f.name)}. They chant the name they buried: +${HYPE.risen} hype.</div>` : ''}
           ${last ? initiativeRoll(m, last, animate) : ''}
           ${last ? tacticLine(m, last) : ''}
-          ${last ? `<div class="odds"><span>Your round chance <b>${fmtPct(last.win.chance)}</b></span>${animate ? `<span class="suspense${isDecider(m, last) ? ' slow' : ''}" style="--from:${reveal - suspenseOf(m, last)}s;--reveal:${reveal}s">${isDecider(m, last) ? 'Everything on one blow…' : 'Steel meets steel…'}</span>` : ''}</div>${roundBanner(m, last, reveal)}` : '<div class="odds"><span>The crowd roars. Three rounds; first to two wins.</span></div>'}
+          ${last ? `<div class="odds"><span>Round ${last.round} chance <b>${fmtPct(last.win.chance)}</b></span>${animate ? `<span class="suspense${isDecider(m, last) ? ' slow' : ''}" style="--from:${reveal - suspenseOf(m, last)}s;--reveal:${reveal}s">${isDecider(m, last) ? 'Everything on one blow…' : 'Steel meets steel…'}</span>` : ''}</div>${roundBanner(m, last, reveal)}` : '<div class="odds"><span>The crowd roars. Three rounds; first to two wins.</span></div>'}
           <div class="tags">${pills.map((p, i) => `<span class="tag ${p.side.toLowerCase()}${animate ? '' : ' static'}"${animate ? ` style="animation-delay:${diceTime() + i * 0.2}s"` : ''}>${esc(p.text)}</span>`).join('')}</div>
           <div class="feed-head"><span>${ui.showMath ? 'Every roll' : 'The story'}</span><span class="feed-tools"><button class="link" data-action="toggle-pace" title="How fast rounds play out (the deciding round always takes its time)">${pace < 1 ? 'Full pace' : 'Quick pace'}</button> <button class="link" data-action="toggle-math">${ui.showMath ? 'Show the story' : 'Show the maths'}</button></span></div>
           <div class="feed" id="feed">${feed(m, ui)}</div>

@@ -39,3 +39,37 @@ test('8.1.2: the cousin is the same kind as the fighter who asks, and the plea i
     assert.ok((run.talk ?? []).some((t) => t.key === 'cousin-saved'));
   }
 });
+
+test('8.1.2: in a fight the cards show this round\'s Speed, the gauge shows the Power gap before Round 1, and the chance names its round', async () => {
+  const { createMatch, playRound } = await import('../src/fight.js');
+  const { createRng } = await import('../src/rng.js');
+  const { fightView } = await import('../src/ui/fightView.js');
+  const { roundStats } = await import('../src/explain.js');
+  const { blank } = await import('./helpers.js');
+  const a = blank({ id: 'a', name: 'Torq', power: 11, speed: 3 });
+  const b = blank({ id: 'b', name: 'Opimia', power: 9, speed: 3, gear: { armor: null, weapon: null, offhand: null } });
+  const m = createMatch({ a, b, rng: createRng(3) });
+  m.b.boosts = [{ speed: 3, round: 1, name: 'Test haste' }];
+  const stats = roundStats(m);
+  const html = fightView(m, { animateRound: 0 }, { name: 'Test', tier: 1, buyIn: 1 });
+  const speeds = [...html.matchAll(/class="badge speed[^"]*"[^>]*>[\s\S]*?<b>(\d+)<\/b>/g)].map((x) => Number(x[1]));
+  assert.deepEqual(speeds.slice(0, 2), [stats.A.speed, stats.B.speed], 'the Speed badges match the round\'s Speed');
+  const gap = Math.max(-10, Math.min(10, stats.A.power - stats.B.power));
+  assert.match(html, new RegExp(`Power Delta ${gap > 0 ? '\\+' : ''}${gap}`), 'before Round 1 the gauge shows the gap, not 0');
+  playRound(m, { stance: 'steady' });
+  const after = fightView(m, { animateRound: 0 }, { name: 'Test', tier: 1, buyIn: 1 });
+  assert.match(after, /Round 1 chance/);
+});
+
+test('8.1.2: a loss in close rounds is not called "an even fight" when the fighter was favoured', async () => {
+  const { adviceFor } = await import('../src/narrate.js');
+  const m = {
+    a: { f: { name: 'Torq' } }, b: { f: { name: 'Opimia' } }, debuff: null, preMatch: [],
+    result: { winner: 'B', reason: 'rounds' },
+    rounds: [{ delta: 1, win: { chance: 55000 }, checks: [] }, { delta: 1, win: { chance: 52000 }, checks: [] }],
+  };
+  const text = adviceFor(m);
+  assert.doesNotMatch(text, /even fight/i);
+  assert.match(text, /close/i);
+  assert.match(text, /5\d%/);
+});
