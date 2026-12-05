@@ -1,22 +1,23 @@
 # Blood and Circus (formerly Bloodsport): handoff for the next agent
 
-## Start here: the current state (8.1.2, 2026-12-05)
+## Start here: the current state (8.1.3, 2026-12-05)
 
 - **Version:** 8.1.x is live at https://jvallee.github.io/bloodsport/ (`src/version.js`, kept equal to `package.json`). The save format is **8** (`SAVE_VERSION` in `src/run/helpers.js`; migrations in `src/run/migrations.js`).
 - **Releasing:** merge the release branch into `main` and push. GitHub Pages deploys `main` as it is, and `.github/workflows/tag-release.yml` tags `v<VERSION>` (Claude sessions can push branches but not tags). The user deletes old branches.
-- **Balance:** `npm run check` has **24 gates** (300 careers, about 25 minutes in a cloud session; run it in the background and don't stop it). 8.0.0, 8.0.1, 8.1.0, 8.1.1 and 8.1.2 give the same report line for line (`docs/roadmap-v2.md`).
+- **Balance:** `npm run check` has **24 gates** (300 careers, about 25 minutes in a cloud session; run it in the background and don't stop it). 8.0.0 to 8.1.2 give the same report line for line; 8.1.3 changes it (24/24, but "The evil road is easier" is at its limit, +20; `docs/roadmap-v2.md`).
 - **Recent versions:**
   - 8.0: Palatina, Core Companions, branching dialogue trees, interactive staff, Hades and debt.
   - 8.0.1: fixes and the guided tutorial to the first Boss.
   - 8.1.0: conversations. Everyday and staff topics are a short exchange (`question>reply` choice paths, `resolveChoicePath` in `src/dialogueTrees.js`). Feelings are hidden on reply buttons until you speak. Each voice has a hidden taste in tone (`HUB_TONE_TASTE`).
   - 8.1.1: fixes from the 8.1 review.
   - 8.1.2: fixes and polish from two playtests (a text career and a browser UX pass): consistent fight numbers, requests that fit the house, narration and text-client fixes, a compact phone tutorial, draft feedback, a shorter Week 0 Market, phone top-bar captions, a red Send for deadly fights, and a new-arena heads-up.
+  - 8.1.3: the mutiny spiral. A Mutinous fighter takes one more fight before refusing, and fame expects half as much in winter (`MORALE.winterExpects`, `MORALE.mutinyVolunteer`).
 - **Open decisions for the designer:**
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
   - **Should a companion's request that is already met complete by itself?** Tried for 8.1.2 and held back: it failed "The evil road is easier" at +4 (`docs/roadmap-v2.md`, "v8.1.2").
-  - **Two balance picks waiting on sweep tables** (from the 8.1.2 playtest; nothing changed yet): pausing the fame expectation in winter or letting a Mutinous fighter volunteer for one fight (the mutiny spiral), and softening the Favour lost for repeat losses to the same Boss. See `docs/roadmap-v2.md`, "v8.1.2".
-- **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up. After code edits, run `npm run text-index` then `-- --check`.
+  - **Softening the Favour lost for repeat losses to the same Boss** (from the 8.1.2 playtest; nothing changed yet). A flat discount is too strong (`docs/roadmap-v2.md`, "v8.1.3"); gentler variants (only from the 3rd loss, or a Favour floor) were swept for the designer. The lever code is not in the repo yet.
+- **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up; 28 is 8.1.3's mutiny text. After code edits, run `npm run text-index` then `-- --check`.
 - **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
 - **Style the user wants:**
   - Plain British English in the CHANGELOG and in player text.

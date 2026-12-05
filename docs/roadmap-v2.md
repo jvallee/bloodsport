@@ -403,6 +403,27 @@ No number changes. The bot fingerprint hashes identically to 8.1.0. `npm run che
 and the report is identical to 8.1.0's line for line.
 
 
+### v8.1.3 (the mutiny spiral)
+
+**Rule change (designer's pick):** fame expects half as much in winter (`MORALE.winterExpects` 0.5) and a Mutinous
+fighter takes one more fight before refusing (`MORALE.mutinyVolunteer`). Sweep on the gates' own seeds (`levsweep`,
+300 careers a Season group, 150 Long Road), win rates careful / loyalist / reckless / brawler / Long Road: 8.1.2
+27 / 47 / 5 / 27 / 25; winter half 31 / 49 / 5 / 30 / 25; winter paused 31 / 45 / 6 / 28 / 27; volunteer only
+27 / 47 / 5 / 27 / 25; **winter half + volunteer 31 / 49 / 5 / 30 / 25**; paused + volunteer 31 / 45 / 7 / 28 / 27. The
+bots rarely go Mutinous (careful never, reckless about 0.9 fighter-weeks a career), so the win rates move mostly through
+winter Morale; the volunteered fight is for human players.
+
+`npm run check` (300 careers, cloud session): **24/24**. Changes from 8.1.2: First career 27% → **31%**, Full Legacy
+44% → 43%, careful over reckless +22 → +26, Grand vs first Boss +74 → +71, climax +25 → +23, **evil road +19 → +20 (at
+the limit)**, coup 13% → 17%, season 15.53 → 15.38 fight months, unrest separation 63× → 50×, Heat 1 +15 → +17. The
+rest are unchanged. The evil-road gate now has no headroom: a later change that helps the loyalist more than careful
+needs a sweep first.
+
+**Favour for repeat Boss losses (sweep, not shipped):** scaling the Favour lost on the 2nd and later loss to the same
+Boss (`FAVOR.bossRepeat`, on 8.1.2): 0.9 → careful 33%, loyalist 53% (gap +20), Long Road 31%; 0.85 → 35% / 58% (+23,
+fails); 0.75 → 41% / 63% (fails First career and the evil road); 0.5 → 66% / 73%; 0.25 → 82% / 85%. A flat discount is
+too strong. Gentler variants (only from the 3rd loss; a Favour floor) are being swept for the designer.
+
 ### v8.1.2 (fixes and polish from the playtests)
 
 No number changes. The bot fingerprint hashes identically to 8.1.1 (`18388cd4949e45fa`). `npm run check` (300 careers,

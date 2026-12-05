@@ -2,7 +2,9 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
-## Unreleased
+## 8.1.3 (2026-12-05): a way out of a mutiny
+
+Built on 8.1.2. Saves load as they are (the save format stays **8**). This is a balance change, chosen by the designer from a sweep; the balance run passes all 24 gates.
 
 - **A way out of a mutiny.** A Mutinous fighter now takes one more fight to earn back their pride (one tournament, or the Emperor's summons), then refuses until their Morale climbs. A win can lift them out. In winter, when there are no tournaments, fame expects half as much, so Morale no longer sinks all winter with nothing you can do about it. This is a balance change; the numbers are in the rules doc.
 
