@@ -248,11 +248,11 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | [src/run/plotEngine.js:278](../src/run/plotEngine.js#L278) | `${c.name} is found hiding in the city, and executed.`, 'bad' |
 | [src/run/plotEngine.js:285](../src/run/plotEngine.js#L285) | `A purse of ${purse} Gold arrives from the palace, with the Emperor's thanks.`, 'event' |
 | [src/run/plotEngine.js:300](../src/run/plotEngine.js#L300) | run.epilogue = [...(run.epilogue ?? []), victims.length ? `Executed on your word: ${victims.join(', ')}.` : 'You gave the Emperor names. He made sure they were the right ones.'] |
-| [src/run/plotEngine.js:315](../src/run/plotEngine.js#L315) | 'The signal is never given. The rebels melt back into the crowd, to wait for another day of games.', 'warn' |
-| [src/run/plotEngine.js:321](../src/run/plotEngine.js#L321) | `${fighter.name} wins the Final, turns, and climbs into the imperial box. Silbannacus falls on the sand he filled with blood. The empire is yours to remake.` |
-| [src/run/plotEngine.js:323](../src/run/plotEngine.js#L323) | if (freed.length) run.epilogue = [...(run.epilogue ?? []), `In the crowd, the people you freed were the first to cheer: ${freed.join(', ')}.`] |
-| [src/run/plotEngine.js:340](../src/run/plotEngine.js#L340) | run.epilogue = [...(run.epilogue ?? []), 'The signal never came: the wrong fighter won the Final, and the moment passed. Somewhere, a chalk mark fades.'] |
-| [src/run/plotEngine.js:345](../src/run/plotEngine.js#L345) | `${fighter.name} falls in the Final, and the rising dies with them. The broken chain is scrubbed from every door, but the city remembers.` |
+| [src/run/plotEngine.js:325](../src/run/plotEngine.js#L325) | 'The signal is never given. The rebels melt back into the crowd, to wait for another day of games.', 'warn' |
+| [src/run/plotEngine.js:331](../src/run/plotEngine.js#L331) | `${fighter.name} wins the Final, turns, and climbs into the imperial box. Silbannacus falls on the sand he filled with blood. The empire is yours to remake.` |
+| [src/run/plotEngine.js:333](../src/run/plotEngine.js#L333) | if (freed.length) run.epilogue = [...(run.epilogue ?? []), `In the crowd, the people you freed were the first to cheer: ${freed.join(', ')}.`] |
+| [src/run/plotEngine.js:348](../src/run/plotEngine.js#L348) | run.epilogue = [...(run.epilogue ?? []), 'The signal never came: the wrong fighter won the Final, and the moment passed. Somewhere, a chalk mark fades.'] |
+| [src/run/plotEngine.js:353](../src/run/plotEngine.js#L353) | `${fighter.name} falls in the Final, and the rising dies with them. The broken chain is scrubbed from every door, but the city remembers.` |
 
 End-screen titles and closing lines:
 
@@ -439,26 +439,26 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 | [src/narrate.js:122](../src/narrate.js#L122) | winner === 'A' ? `${them} died in the arena. ${you} wins.` : `${you} died in the arena.` |
 | [src/narrate.js:132](../src/narrate.js#L132) | concussed: 'Concussed, the world spinning' |
 | [src/narrate.js:133](../src/narrate.js#L133) | poisoned: 'Poisoned (it counts as two injuries!)' |
-| [src/narrate.js:177](../src/narrate.js#L177) | `${second} is still dazed. ${name(init.first)} moves first.` |
-| [src/narrate.js:178](../src/narrate.js#L178) | `${name(init.first)} darts in first on quick feet.` |
-| [src/narrate.js:182](../src/narrate.js#L182) | `Against the odds, ${name(r.winner)} takes Round ${r.round}!` |
-| [src/narrate.js:183](../src/narrate.js#L183) | variant(r, [`${name(r.winner)} dominates Round ${r.round}.`, `${name(r.winner)} overpowers the opposition in Round ${r.round}.`] |
-| [src/narrate.js:184](../src/narrate.js#L184) | variant(r, [`${name(r.winner)} edges out Round ${r.round}.`, `${name(r.winner)} wins a hard-fought Round ${r.round}.`, `${name(r.winner)} takes Round ${r.round}.`] |
-| [src/narrate.js:193](../src/narrate.js#L193) | c.label === 'Off-hand strike' ? `${att}'s off-hand blade finds a gap!` : `${att}'s elven eyes spot an opening: a swift counter!` |
-| [src/narrate.js:194](../src/narrate.js#L194) | `${def} parries ${att}'s blow and ripostes!` |
-| [src/narrate.js:198](../src/narrate.js#L198) | `${att} lands a killing blow. ${def} falls and does not rise.` |
-| [src/narrate.js:202](../src/narrate.js#L202) | let text = `${att} lands a brutal blow: ${def} is ${INJURY_STORY[inj.tag]}.` |
-| [src/narrate.js:204](../src/narrate.js#L204) | if (inj.disabled?.length) text += ` ${def} loses ${inj.disabled.map((s) => slotName((c.defender === 'A' ? m.a : m.b).f, s)).join(' and ')} for this match.` |
-| [src/narrate.js:232](../src/narrate.js#L232) | `${you} fought on with the Death Gate open. When the Death Gate is open, capitulating or healing first keeps fighters alive.` |
-| [src/narrate.js:234](../src/narrate.js#L234) | `${you} entered overtrained (−1 Power, one ability lost). Rest the week before a fight to keep Stress under 50.` |
-| [src/narrate.js:235](../src/narrate.js#L235) | 'You saved your fighter. Heal them in the Medbay before the next bout.'; // capitulated: not "lost anyway" |
-| [src/narrate.js:239](../src/narrate.js#L239) | `${you} was the stronger fighter (Delta +${Math.round(avgDelta)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
-| [src/narrate.js:240](../src/narrate.js#L240) | `${you} was favoured in the rounds (about ${Math.round(chance / 1000)}% each) and lost anyway: the dice turned. Keep sending them.` |
-| [src/narrate.js:241](../src/narrate.js#L241) | `${you} was out-powered (Delta ${worst}). Train Power, add Titles, or send a stronger fighter.` |
-| [src/narrate.js:242](../src/narrate.js#L242) | `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.` |
-| [src/narrate.js:235](../src/narrate.js#L235) | 'You saved your fighter. Heal them in the Medbay before the next bout.' |
-| [src/narrate.js:239](../src/narrate.js#L239) | `${you} was the stronger fighter (Delta +${Math.round(avg)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
-| [src/narrate.js:244](../src/narrate.js#L244) | 'An even fight that went the other way. Small edges add up: training, decor and fighting rested.' |
+| [src/narrate.js:180](../src/narrate.js#L180) | `${second} is still dazed. ${name(init.first)} moves first.` |
+| [src/narrate.js:181](../src/narrate.js#L181) | `${name(init.first)} darts in first on quick feet.` |
+| [src/narrate.js:185](../src/narrate.js#L185) | `Against the odds, ${name(r.winner)} takes Round ${r.round}!` |
+| [src/narrate.js:186](../src/narrate.js#L186) | variant(r, [`${name(r.winner)} dominates Round ${r.round}.`, `${name(r.winner)} overpowers the opposition in Round ${r.round}.`] |
+| [src/narrate.js:187](../src/narrate.js#L187) | variant(r, [`${name(r.winner)} edges out Round ${r.round}.`, `${name(r.winner)} wins a hard-fought Round ${r.round}.`, `${name(r.winner)} takes Round ${r.round}.`] |
+| [src/narrate.js:196](../src/narrate.js#L196) | c.label === 'Off-hand strike' ? `${att}'s off-hand blade finds a gap!` : `${att}'s elven eyes spot an opening: a swift counter!` |
+| [src/narrate.js:197](../src/narrate.js#L197) | `${def} parries ${att}'s blow and ripostes!` |
+| [src/narrate.js:201](../src/narrate.js#L201) | `${att} lands a killing blow. ${def} falls and does not rise.` |
+| [src/narrate.js:205](../src/narrate.js#L205) | let text = `${att} lands a brutal blow: ${def} is ${INJURY_STORY[inj.tag]}.` |
+| [src/narrate.js:207](../src/narrate.js#L207) | if (inj.disabled?.length) text += ` ${def} loses ${inj.disabled.map((s) => slotName((c.defender === 'A' ? m.a : m.b).f, s)).join(' and ')} for this match.` |
+| [src/narrate.js:240](../src/narrate.js#L240) | `${you} fought on with the Death Gate open. When the Death Gate is open, capitulating or healing first keeps fighters alive.` |
+| [src/narrate.js:242](../src/narrate.js#L242) | `${you} entered overtrained (−1 Power, one ability lost). Rest the week before a fight to keep Stress under 50.` |
+| [src/narrate.js:243](../src/narrate.js#L243) | 'You saved your fighter. Heal them in the Medbay before the next bout.'; // capitulated: not "lost anyway" |
+| [src/narrate.js:247](../src/narrate.js#L247) | `${you} was the stronger fighter (Delta +${Math.round(avgDelta)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
+| [src/narrate.js:248](../src/narrate.js#L248) | `${you} was favoured in the rounds (about ${Math.round(chance / 1000)}% each) and lost anyway: the dice turned. Keep sending them.` |
+| [src/narrate.js:249](../src/narrate.js#L249) | `${you} was out-powered (Delta ${worst}). Train Power, add Titles, or send a stronger fighter.` |
+| [src/narrate.js:250](../src/narrate.js#L250) | `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.` |
+| [src/narrate.js:243](../src/narrate.js#L243) | 'You saved your fighter. Heal them in the Medbay before the next bout.' |
+| [src/narrate.js:247](../src/narrate.js#L247) | `${you} was the stronger fighter (Delta +${Math.round(avg)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
+| [src/narrate.js:252](../src/narrate.js#L252) | 'An even fight that went the other way. Small edges add up: training, decor and fighting rested.' |
 
 ## 8. The crowd's verdict (thumbs up or down) and fight-screen lines
 
@@ -1311,3 +1311,11 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 | [src/dialogueTrees.js:594](../src/dialogueTrees.js#L594) | // 8.1.2 PLACEHOLDER: Tarek isn't here yet. |
 | [src/dialogueTrees.js:596](../src/dialogueTrees.js#L596) | // 8.1.2 PLACEHOLDER: one thanks for the friendship, one for the clean win (the old line mixed both). |
 | [src/dialogueTrees.js:602](../src/dialogueTrees.js#L602) | // 8.1.2 PLACEHOLDER: the sulk when Tarek isn't here. |
+
+## 27. New in 8.1.2: narration and the coup's epilogue (first drafts by Claude, PLACEHOLDER)
+
+| Where | Text |
+|---|---|
+| [src/narrate.js:164](../src/narrate.js#L164) | // 8.1.2: a weapon bought from the Armourer is the one in hand, so the blow is told with it (PLACEHOLDER wording). |
+| [src/narrate.js:215](../src/narrate.js#L215) | // 8.1.2: "whole" only while neither fighter carries a wound (PLACEHOLDER wording). |
+| [src/run/plotEngine.js:311](../src/run/plotEngine.js#L311) | // 8.1.2: the coup epilogue's callback to a fighter you spared. Someone spared on an earlier week "once"; if the |

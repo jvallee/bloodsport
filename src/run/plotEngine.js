@@ -308,6 +308,16 @@ export function betray(run) {
   endPlot(run, 'loyalist');
 }
 
+// 8.1.2: the coup epilogue's callback to a fighter you spared. Someone spared on an earlier week "once"; if the
+// only mercy was that same day, it says so (PLACEHOLDER wording).
+export function sparedEpilogue(run) {
+  const all = run.spared ?? [];
+  const earlier = all.filter((x) => (x.week ?? 0) < run.week).at(-1);
+  if (earlier) return `Under the stands, ${earlier.name}, whom you once spared on the sand, unlocked the tunnel gate and looked the other way.`;
+  const today = all.at(-1);
+  return today ? `Under the stands, ${today.name}, spared on the sand only hours before, unlocked the tunnel gate and looked the other way.` : null;
+}
+
 export function resolveCoup(run, fighter, won, final, reason = null) {
   const p = run.plot;
   if (!won && (!final || fighter.id !== p.champion || reason === 'towel')) {
@@ -331,10 +341,8 @@ export function resolveCoup(run, fighter, won, final, reason = null) {
           : `${run.cousin.name}, the cousin you once bought out of the cells, was the first over the rail of the imperial box.`;
       run.epilogue = [...(run.epilogue ?? []), line];
     }
-    const spared = (run.spared ?? []).at(-1);
-    if (spared) {
-      run.epilogue = [...(run.epilogue ?? []), `Under the stands, ${spared.name}, whom you once spared on the sand, unlocked the tunnel gate and looked the other way.`];
-    }
+    const sparedLine = sparedEpilogue(run);
+    if (sparedLine) run.epilogue = [...(run.epilogue ?? []), sparedLine];
   } else if (won) {
     endPlot(run, 'cold');
     run.epilogue = [...(run.epilogue ?? []), 'The signal never came: the wrong fighter won the Final, and the moment passed. Somewhere, a chalk mark fades.'];

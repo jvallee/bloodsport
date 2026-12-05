@@ -1,6 +1,6 @@
 // Turns structured round records from fight.js into readable lines. Pure: no DOM.
 
-import { TRAITS, CLASSES, WEAPONS, TACTICS, deltaRow } from './data.js';
+import { TRAITS, CLASSES, WEAPONS, TACTICS, GEAR, deltaRow } from './data.js';
 import { styleId } from './fight.js';
 
 export function fmtPct(e5) {
@@ -140,6 +140,7 @@ const variant = (r, list, salt = 0) => list[(r.roll + r.round + salt) % list.len
 
 // 7.8 (review brief 2.9): how a blow lands, by the attacker's style (styleId: weapon for a Fighter, else class).
 // PLACEHOLDER words for the designer (docs/text-to-rewrite.md).
+const gearWeaponName = (f) => { const g = GEAR[f?.gear?.weapon]; return g ? g.name.toLowerCase() : null; };
 const own = (n) => `${n}'${/s$/.test(n) ? '' : 's'}`;
 const STRIKES = {
   club: (a, d) => [`${own(a)} club crashes through ${own(d)} guard`, `${a} swings the club two-handed and something in ${d} gives`],
@@ -160,8 +161,10 @@ const STRIKES = {
   thornBlade: (a, d) => [`${own(a)} thorned edge rakes ${d}`, `${a} drags the thorned blade across ${d}, and it catches`],
   samnite: (a, d) => [`${a} drives the shield's rim into ${d}`, `${a} walks the big shield forward, then the short sword comes out from behind it`],
 };
-const strikeClause = (r, styleId, a, d) => {
-  const lines = STRIKES[styleId]?.(a, d) ?? [`${a} lands a brutal blow`, `${a} breaks through`, `${a} catches ${d} cleanly`, `${a} finds a gap and makes ${d} pay for it`];
+// 8.1.2: a weapon bought from the Armourer is the one in hand, so the blow is told with it (PLACEHOLDER wording).
+const gearStrikes = (w, a, d) => [`${own(a)} ${w} catches ${d}`, `${a} brings the ${w} round, and ${d} takes it`];
+const strikeClause = (r, styleId, a, d, gearWeapon = null) => {
+  const lines = (gearWeapon ? gearStrikes(gearWeapon, a, d) : null) ?? STRIKES[styleId]?.(a, d) ?? [`${a} lands a brutal blow`, `${a} breaks through`, `${a} catches ${d} cleanly`, `${a} finds a gap and makes ${d} pay for it`];
   const text = variant(r, lines, 2);
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -199,7 +202,7 @@ export function narrateStory(m, r) {
           `The crowd is on its feet: ${def} is dead before they hit the sand.`, `${att} ends it. ${def} lies still, and the arena goes quiet.`,
           `${def} takes one more step, then the sand has them. ${att} does not look back.`, `It is over in a breath. ${att} stands; ${def} never will again.`], 3));
       } else {
-        let text = inj.deflected ? `${att} lands a crippling blow, but ${def}'s ${inj.deflected} takes it: only a Flesh Wound.` : `${strikeClause(r, styleId((c.attacker === 'A' ? m.a : m.b).f), att, def)}${inj.steered ? ` (${inj.steered.source})` : ''}: ${def} is ${INJURY_STORY[inj.tag]}.`;
+        let text = inj.deflected ? `${att} lands a crippling blow, but ${def}'s ${inj.deflected} takes it: only a Flesh Wound.` : `${strikeClause(r, styleId((c.attacker === 'A' ? m.a : m.b).f), att, def, gearWeaponName((c.attacker === 'A' ? m.a : m.b).f))}${inj.steered ? ` (${inj.steered.source})` : ''}: ${def} is ${INJURY_STORY[inj.tag]}.`;
         if (inj.doubled) text += ' First blood counts double!';
         if (inj.disabled?.length) text += ` ${def} loses ${inj.disabled.map((s) => slotName((c.defender === 'A' ? m.a : m.b).f, s)).join(' and ')} for this match.`;
         add('injury', text);
@@ -209,7 +212,12 @@ export function narrateStory(m, r) {
   }
   // A round where nobody draws blood still gets a line (7.8).
   if (!r.checks.some((c) => c.injury || c.parry?.success || (c.counter && c.hit) || c.allIn)) {
-    add('quiet', variant(r, ['Neither draws blood. They walk back to their marks.', 'Steel rings on steel, and no one bleeds.', 'They part, both still standing, both still whole.', 'The crowd wants blood and gets sweat. Both fighters are still whole.', 'A long, careful exchange, and nothing to show for it but sand in the air.'], 4));
+    // 8.1.2: "whole" only while neither fighter carries a wound (PLACEHOLDER wording).
+    const hurt = m.a.f.injuries?.length || m.b.f.injuries?.length;
+    add('quiet', variant(r, ['Neither draws blood. They walk back to their marks.', 'Steel rings on steel, and no one bleeds.',
+      hurt ? 'They part, both still standing, and no new blood on the sand.' : 'They part, both still standing, both still whole.',
+      hurt ? 'The crowd wants blood and gets sweat. Nobody adds a wound this round.' : 'The crowd wants blood and gets sweat. Both fighters are still whole.',
+      'A long, careful exchange, and nothing to show for it but sand in the air.'], 4));
   }
   for (const e of r.endEffects) add('effect', `${name(e.side)} is ${e.text}.`);
   return lines;

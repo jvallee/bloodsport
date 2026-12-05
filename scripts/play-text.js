@@ -11,6 +11,7 @@ import { dailySeed, dailySetup, ALL_UNLOCKS, careerXp, levelFor, LEGACY_LEVELS }
 import { pathToFileURL } from 'node:url';
 import { FORTUNE, LOUNGE, DEMANDS, DEMAND, CIRCUITS, SUMMONS, RENOWN, STRESS, MORALE, KINDS, TRAITS, CLASSES, WEAPONS, INJURY_BY_TAG, DECOR, PERKS, GEAR, XP, BUILDINGS, BOSS_DEBUFFS, ECONOMY, FAVOR, PRESTIGE_LEVELS, CONSUMABLES, TACTICS, HUMORS, SCARS, AUGMENTS, BRACKET, HOUSES, SIGNATURE, CLASS_RESONANCE, signatureDef, MERCY, ROUND_TACTICS, HYPE, HUMOUR_DRIFT, decorComfort, ESPIONAGE, UNREST, HADES, FAVOR_DEBT, COMPANIONS } from '../src/data.js';
 import { applyGameAction } from '../src/game.js';
+import { Refused } from '../src/errors.js';
 import { PREFECT } from '../src/plot.js';
 import { cityHeadlines } from '../src/gazette.js';
 import { fighterWarnings, arenaStakes, roundStats } from '../src/explain.js';
@@ -57,7 +58,7 @@ const injuryName = (tag) => INJURY_BY_TAG[tag].name;
 export const HELP = `Commands (ids like f3 and b2 are shown in brackets):
   look                          show the house again
   market | estate | store       the Market (fighters, decor, Armourer, Liaison), the Estate (buildings), the storeroom
-  codex [key]                   list unlocked Codex entries, or read one (e.g. codex basics:favour)
+  codex [key]                   list unlocked Codex entries, or read one (e.g. codex basics:favor)
   skip-tutorial                 stop the steward's tutorial (the tutorial month and the tips)
   ok                            dismiss the current tutorial card
   recruit <id> | release <id>
@@ -91,8 +92,8 @@ export const HELP = `Commands (ids like f3 and b2 are shown in brackets):
   investigate <id>              search a fighter for a mole (needs a clue; an innocent fighter resents it)
   covert-op <${Object.keys(ESPIONAGE.ops).join('|')}>   one a month, before fight day, against your next top-arena opponent
   place <id> <item> | remove <id> <item>      put decor in a fighter's room, or take it back
-  buy-gear <stock#> | equip <id> <storeroom#> | unequip <id> <weapon|armour> | sell-gear <storeroom#> (half price)
-  build <type> | upgrade <buildingId>         types: ${Object.keys(BUILDINGS).filter((k) => !BUILDINGS[k].secret).join(', ')}
+  buy-gear <stock#> | equip <id> <gearKey|storeroom#> | unequip <id> <weapon|armour> | sell-gear <gearKey|storeroom#> (half price)
+  build <type> | upgrade <buildingId>         types: ${Object.keys(BUILDINGS).filter((k) => !BUILDINGS[k].secret).join(', ')}; secret until you hear of it: ${Object.keys(BUILDINGS).filter((k) => BUILDINGS[k].secret).join(', ')}
   fight <id> [tier]             send a fighter to an arena on tournament week (default: your top arena)
   pay-tribute                   pay this year's tribute early
   summons <id> <yield|death>    the Emperor's summons (on fight day): send a fighter to the Imperial Coliseum
@@ -496,10 +497,18 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
     const out = ['-- The Storeroom (everything here belongs to the house) --'];
     out.push('Gear:');
     if (!run.inventory.gear.length) out.push('  No spare gear.');
-    run.inventory.gear.forEach((k, i) => out.push(`  #${i} ${GEAR[k].name} · ${slotLabel(GEAR[k].slot)}: ${gearText(GEAR[k])}`));
+    run.inventory.gear.forEach((k, i) => out.push(`  #${i} ${k} · ${GEAR[k].name} · ${slotLabel(GEAR[k].slot)}: ${gearText(GEAR[k])}`));
     const decor = Object.entries(run.inventory.decor).filter(([, n]) => n).map(([k, n]) => `${DECOR[k].name} ×${n}`);
     out.push(`Decor: ${decor.join(', ') || 'none'}`);
     return out.join('\n');
+  }
+
+  function gearIndex(arg) {
+    if (/^\d+$/.test(arg)) return Number(arg);
+    const want = String(arg).toLowerCase();
+    const n = run.inventory.gear.findIndex((k) => k.toLowerCase() === want || GEAR[k].name.toLowerCase().replace(/\s+/g, '') === want);
+    if (n < 0) throw new Refused(`No "${arg}" in the storeroom. Type \`store\` to see what's there.`);
+    return n;
   }
 
   function codexView(key) {
@@ -800,19 +809,22 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
     'buy-gear': ([i]) => {
       need([i].filter(Boolean), 1, 'buy-gear <stock#>');
       const key = buyGear(run, Number(i));
-      return `Bought a ${GEAR[key].name}: storeroom #${run.inventory.gear.length - 1}. Gold ${run.gold}.`;
+      return `Bought a ${GEAR[key].name} (\`${key}\`, storeroom #${run.inventory.gear.length - 1}). Gold ${run.gold}.`;
     },
+    // 8.1.2: gear can be named by its key (stable), or by its storeroom number (which shifts as gear moves).
     equip: ([id, i]) => {
-      need([id, i].filter(Boolean), 2, 'equip <id> <storeroom#>');
-      const key = run.inventory.gear[Number(i)];
-      equip(run, id, Number(i));
-      const left = run.inventory.gear.map((k, n) => `#${n} ${GEAR[k].name}`).join(', ') || 'empty';
-      return `${run.roster.find((f) => f.id === id).name} equips the ${GEAR[key].name}. Storeroom now (numbers changed): ${left}.`;
+      need([id, i].filter(Boolean), 2, 'equip <id> <gearKey|storeroom#>');
+      const n = gearIndex(i);
+      const key = run.inventory.gear[n];
+      equip(run, id, n);
+      const left = run.inventory.gear.map((k, m) => `#${m} ${k}`).join(', ') || 'empty';
+      return `${run.roster.find((f) => f.id === id).name} equips the ${GEAR[key].name}. Storeroom now: ${left}.`;
     },
     'sell-gear': ([i]) => {
-      need([i].filter(Boolean), 1, 'sell-gear <storeroom#>');
-      const key = run.inventory.gear[Number(i)];
-      const gold = sellGear(run, Number(i));
+      need([i].filter(Boolean), 1, 'sell-gear <gearKey|storeroom#>');
+      const n = gearIndex(i);
+      const key = run.inventory.gear[n];
+      const gold = sellGear(run, n);
       return `Sold the ${GEAR[key].name} for ${gold} Gold. Gold ${run.gold}.`;
     },
     unequip: ([id, slot]) => {
@@ -916,7 +928,9 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
         return `${speakerLine}\n(${landed})\n\n${look()}`;
       }
       const tree = resolveDialogueTree(run, actor, scene || null);
-      const lines = [`-- ${actor.name}: ${tree.title} [${tree.id}] --`];
+      // 8.1.2: titles that already start with the name ("Duma: Their Past") aren't prefixed again.
+      const title = String(tree.title ?? '').startsWith(`${actor.name}:`) ? tree.title : `${actor.name}: ${tree.title}`;
+      const lines = [`-- ${title} [${tree.id}] --`];
       for (const b of tree.beats ?? []) {
         const who = b.speaker === 'narrator' ? '' : `${b.speakerName || SPEAKERS[b.speaker]?.name || actor.name}: `;
         lines.push(`  ${who}${b.text}`);
@@ -929,7 +943,9 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
         }
       }
       if (tree.topics?.length) {
-        lines.push(`Topics: ${tree.topics.map((t) => `${t.scene}${t.queued ? '*' : ''}`).join(', ')}`);
+        // 8.1.2: topics by name, one a line, with the scene id to type; waiting scenes are marked new.
+        lines.push(`Topics (talk ${id} <topic>):`);
+        for (const t of tree.topics) lines.push(`  [${t.scene}] ${t.label ?? t.scene}${t.queued ? ' (new)' : ''}${t.recent ? ` · ${t.recent}` : ''}`);
       }
       return lines.join('\n');
     },

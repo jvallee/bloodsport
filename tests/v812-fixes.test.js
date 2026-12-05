@@ -143,3 +143,68 @@ test('8.1.2: the friendship requests never talk about a companion who is not in 
     assert.notEqual(coreWantText(def, 'ask', together, g), coreWantText(def, 'ask', alone, f));
   }
 });
+
+test('8.1.2: a quiet round never calls the fighters "whole" while one of them is wounded', async () => {
+  const { narrateStory } = await import('../src/narrate.js');
+  const { blank } = await import('./helpers.js');
+  const a = blank({ id: 'a', name: 'Tarek' });
+  const b = blank({ id: 'b', name: 'Liora' });
+  b.injuries = [{ tag: 'poisoned', weight: 2 }];
+  const m = { a: { f: a }, b: { f: b }, rounds: [] };
+  for (let roll = 0; roll < 12; roll++) {
+    const r = { round: 1, roll, winner: 'A', win: { chance: 50000 }, initiative: { first: 'A', reason: 'speed' }, checks: [], endEffects: [], signatures: [] };
+    const lines = narrateStory(m, r).map((l) => l.text).join(' ');
+    assert.doesNotMatch(lines, /whole/i, `roll ${roll}`);
+  }
+});
+
+test('8.1.2: a wound is narrated with the weapon in hand, not the class\'s usual weapon', async () => {
+  const { narrateStory } = await import('../src/narrate.js');
+  const { blank } = await import('./helpers.js');
+  const a = blank({ id: 'a', name: 'Kesh', cls: 'sagittarius', gear: { armor: null, weapon: 'warMaul', offhand: null } });
+  const b = blank({ id: 'b', name: 'Liora' });
+  const m = { a: { f: a }, b: { f: b }, rounds: [] };
+  for (let roll = 0; roll < 8; roll++) {
+    const r = { round: 1, roll, winner: 'A', win: { chance: 50000 }, initiative: { first: 'A', reason: 'speed' }, endEffects: [], signatures: [],
+      checks: [{ attacker: 'A', defender: 'B', injury: { tag: 'fleshWound' } }] };
+    const text = narrateStory(m, r).find((l) => l.type === 'injury').text;
+    assert.doesNotMatch(text, /shaft|arrow|draws/i);
+    assert.match(text, /maul/i);
+  }
+});
+
+test('8.1.2: the coup epilogue only says "once spared" about a mercy from an earlier week', async () => {
+  const { sparedEpilogue } = await import('../src/run/plotEngine.js');
+  assert.equal(sparedEpilogue({ week: 40 }), null);
+  assert.match(sparedEpilogue({ week: 40, spared: [{ name: 'Liora', week: 40 }] }), /Liora, spared on the sand only hours before/);
+  const both = sparedEpilogue({ week: 40, spared: [{ name: 'Cato', week: 31 }, { name: 'Liora', week: 40 }] });
+  assert.match(both, /Cato, whom you once spared/);
+});
+
+test('8.1.2: text client: gear by key, topics by name, no doubled name in a scene title, help names the real codex key', async () => {
+  const { HELP } = await import('../scripts/play-text.js');
+  assert.match(HELP, /codex basics:favor\b/);
+  assert.match(HELP, /gallery/);
+  const s = createSession(4248);
+  s.exec('draft orc');
+  const hub = s.exec('talk orc');
+  assert.doesNotMatch(hub, /Topics: .*\*/);
+  assert.match(hub, /\[ask_arena\] Ask about/);
+  const orc = s.run.roster.find((f) => f.coreId === 'orc');
+  s.run.gold = 99;
+  s.run.inventory.gear.push('gladius', 'warMaul');
+  const out = s.exec(`equip ${orc.id} warMaul`);
+  assert.match(out, /equips the War Maul/);
+  assert.equal(orc.gear.weapon, 'warMaul');
+  assert.deepEqual(s.run.inventory.gear, ['gladius']);
+  assert.match(s.exec('equip ' + orc.id + ' nope'), /No "nope" in the storeroom/);
+});
+
+test('8.1.2: text client: a scene title that already names the speaker is not prefixed twice', () => {
+  const s = createSession(4249);
+  const aux = s.run.market[0] ?? s.run.roster[0];
+  if (!s.run.roster.includes(aux)) s.run.roster.push(aux);
+  const out = s.exec(`talk ${aux.id} ask_past`);
+  assert.match(out, new RegExp(`-- ${aux.name}: (Their Past|Deeper Memory)`));
+  assert.doesNotMatch(out, new RegExp(`${aux.name}: ${aux.name}:`));
+});
