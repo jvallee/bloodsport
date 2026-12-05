@@ -194,11 +194,11 @@ function gearSummary(g) {
 // `info`: moraleTarget's { target, comfort, expects }, when known: where Morale is heading and why, with a warning
 // before a fighter turns Discontented (and stops training).
 function moraleChip(f, info = null) {
-  const state = f.morale >= MORALE.inspired ? ['inspired', 'Inspired: +5% win chance'] : f.morale < MORALE.mutinous ? ['mutinous', 'Mutinous: refuses to fight'] : f.morale < MORALE.restless ? ['restless', "Discontented: won't train"] : ['content', 'Content'];
+  const state = f.morale >= MORALE.inspired ? ['inspired', 'Inspired: +5% win chance'] : f.morale < MORALE.mutinous ? ['mutinous', MORALE.mutinyVolunteer && f.mutinyVolunteered == null ? 'Mutinous: one more fight, then refuses' : 'Mutinous: refuses to fight'] : f.morale < MORALE.restless ? ['restless', "Discontented: won't train"] : ['content', 'Content'];
   const why = info?.revenant
     ? ` A Revenant feels nothing: Morale settles at ${info.target} whatever the room.`
     : info
-    ? ` Heading to ${info.target}: base ${MORALE.base}, comfort +${info.comfort} (Quarters +${MORALE.perQuartersLevel} a level, each decor item +3 to +7 by price, Entertainment Room +${MORALE.perEntertainmentLevel} a level), fame expects −${info.expects} (${MORALE.expectationPerRenown} per Renown).`
+    ? ` Heading to ${info.target}: base ${MORALE.base}, comfort +${info.comfort} (Quarters +${MORALE.perQuartersLevel} a level, each decor item +3 to +7 by price, Entertainment Room +${MORALE.perEntertainmentLevel} a level), fame expects −${info.expects} (${MORALE.expectationPerRenown} per Renown${info.winter ? ', halved in winter' : ''}).` // 8.1.3 PLACEHOLDER: one more fight; halved in winter
     : ' Comfort (Quarters, decor, Entertainment Room) raises it; fame raises expectations.';
   const sliding = info && f.morale >= MORALE.restless && info.target < MORALE.restless;
   return `<span class="morale ${state[0]}${sliding ? ' sliding' : ''}" title="Morale ${f.morale}/100. ${state[1]}.${why}${sliding ? ' Sliding towards Discontented: more comfort needed.' : ''}">☺ ${f.morale}${info && info.target !== f.morale ? ` → ${info.target}` : ''} <small>${sliding ? '⚠ Discontented soon' : state[1].split(':')[0]}</small></span>`;

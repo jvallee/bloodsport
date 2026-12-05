@@ -695,7 +695,7 @@ function roomPanel(run, f) {
       ${button('− Take back', 'remove-decor', { id: f.id, item: k }, removeDecorBlocker(run, f.id, k))}</div>
       <small>${helps ? '✦ ' : ''}${esc(d.effect)}${temper ? ` <b>${esc(temper)}</b>` : ''}</small></div>`;
   });
-  const { target, comfort, expects, revenant } = moraleTarget(run, f);
+  const { target, comfort, expects, revenant, winter } = moraleTarget(run, f);
   const gear = ['weapon', 'armor'].map((slot) => {
     const cur = f.gear[slot];
     const picker = equipPicker(run, f, slot);
@@ -706,7 +706,7 @@ function roomPanel(run, f) {
     <ul class="room-facts"><li>Quarters level ${maxLevel(run, 'quarters')}: +${MORALE.perQuartersLevel * maxLevel(run, 'quarters')} comfort; fits ${maxLevel(run, 'quarters')} of each decor item.</li>
     <li>Decor in the room: ${decorCount(f)} item${decorCount(f) === 1 ? '' : 's'} (${decorComfortOf(f) >= 0 ? `+${decorComfortOf(f)}` : `−${-decorComfortOf(f)}`} comfort).</li>
     ${maxLevel(run, 'entertainment') ? `<li>Entertainment Room: +${MORALE.perEntertainmentLevel * maxLevel(run, 'entertainment')} comfort.</li>` : ''}
-    <li>Fame: Renown ${f.renown} sets expectations at ${expects}.</li></ul>`;
+    <li>Fame: Renown ${f.renown} sets expectations at ${expects}${winter ? ' (halved in winter, with no tournaments to answer it)' : ''}.</li></ul>`; // 8.1.3 PLACEHOLDER: winter
   // Two tabs: the room (Morale) and its decor. Gear has its own fold-out (gearPanel).
   const tab = roomTabs[f.id] === 'room' ? 'room' : 'decor';
   const tabs = [['room', 'Room'], ['decor', 'Decor']].map(([k, label]) => `<button class="seg${tab === k ? ' on' : ''}" role="tab" aria-selected="${tab === k}" data-action="room-tab" data-id="${esc(f.id)}" data-tab="${k}">${label}</button>`).join('');
@@ -1129,7 +1129,7 @@ export function helpModal(tab = 'play') {
       <li><b>Equip them</b> from the storeroom: decor and gear belong to the house and pass on when a fighter falls.</li>
       <li><b>Climb</b> four arenas (Tournament → Boss in a season, or Tournament 1 → Tournament 2 → Boss on the Long Road), then win the Grand Tournament. Keep the Emperor's <b>Favour</b> above 0, and pay his tribute each winter. Opponents <b>scout</b> fighters who fight in your top arena two months running (+1 Power against them), so rotate your stars.</li>
       <li><b>Grow the Estate</b>: Prestige levels add room plots and new buildings. Re-tune builds at the Shrine or Temple of Fortuna, and revive fallen fighters whole at the Temple of Hades within 4–6 weeks.</li>
-      <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) refuses to fight and stirs <b>unrest</b>; at 8 the chains break. Rival houses also plant <b>moles</b>: when clues appear, investigate a fighter from their card. With a Liaison or the Whispering Gallery you can run a <b>covert op</b> on your next opponent before fight day (see the Estate).</li>
+      <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b>; at 8 the chains break. Rival houses also plant <b>moles</b>: when clues appear, investigate a fighter from their card. With a Liaison or the Whispering Gallery you can run a <b>covert op</b> on your next opponent before fight day (see the Estate).</li>
       <li><b>Take Fortune's card.</b> Each month offers three: a <b>relic</b> the house keeps (up to 6, and some count a perk's tag, like Brute or Swift), a boon, gear, a fighter, or a wager. Spin again for Gold if none suit.</li>
       <li><b>Every career counts.</b> Win or lose, a career earns <b>Legacy XP</b>, and each Legacy level unlocks something for the careers after it: relics, a patron, house colours, legends who return. Win a career to unlock <b>Heat</b>: harder rules, a higher score, more XP.</li>
     </ol>

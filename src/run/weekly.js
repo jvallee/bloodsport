@@ -248,7 +248,9 @@ export function advanceWeek(run) {
       if (nextBlock) switchToRest(run, f, nextBlock);
     } else if (f.job === 'rest' && f.resume) resumeTraining(run, f);
     if (f.stress >= STRESS.overtrained) log(run, `${f.name} is overtrained (Stress ${f.stress}). Rest them before a fight.`, 'warn');
-    if (f.morale < MORALE.mutinous) log(run, `${f.name} is mutinous and refuses to fight.`, 'bad');
+    if (f.morale >= MORALE.mutinous) delete f.mutinyVolunteered; // 8.1.3: out of Mutinous, a later mutiny may volunteer again
+    else if (MORALE.mutinyVolunteer && f.mutinyVolunteered == null) log(run, `${f.name} is mutinous. They will take one more fight to earn back their pride, then refuse.`, 'bad'); // PLACEHOLDER (8.1.3)
+    else log(run, `${f.name} is mutinous and refuses to fight.`, 'bad');
   }
   tendBonds(run);
   unrestWeek(run); // 7.3: replaces the house-average revolt

@@ -10,6 +10,7 @@ import { relicSum } from '../fortune.js';
 import { Refused } from '../errors.js';
 import { WANTS, LIAISON_LINES, COUSIN_LINES } from '../quests.js';
 import { meleeOnly } from '../fight.js';
+import { isWinter } from '../calendar.js';
 import { MOOD_WEEKS } from '../events.js';
 import {
   rosterCap, trainerRooms, trainCap, trainCost, medbaySlots, decorCap, liaisonLevel, maxLevel, effectAt, build, upgrade,
@@ -520,14 +521,20 @@ export function moraleTarget(run, f) {
     traitComfort -= 15;
   }
   const comfort = MORALE.perQuartersLevel * maxLevel(run, 'quarters') + decorComfortOf(f) + traitComfort + (bondmate(run, f) ? BOND.comfort : 0) + (hasPolicy(run, 'grainToLudus') ? 5 : 0) + MORALE.perEntertainmentLevel * maxLevel(run, 'entertainment');
-  const expects = Math.min(MORALE.maxExpectation, MORALE.expectationPerRenown * f.renown);
+  // 8.1.3: in winter, with no tournament to answer it, fame expects only MORALE.winterExpects of its usual weight.
+  const fame = Math.min(MORALE.maxExpectation, MORALE.expectationPerRenown * f.renown);
+  const expects = isWinter(run.week ?? 0) ? Math.round(fame * MORALE.winterExpects) : fame;
   const mood = f.mood?.n ?? 0;
-  return { target: clamp(MORALE.base + comfort - expects + mood, 0, 100), comfort, expects, mood };
+  return { target: clamp(MORALE.base + comfort - expects + mood, 0, 100), comfort, expects, mood, winter: isWinter(run.week ?? 0) && MORALE.winterExpects !== 1 };
 }
 
 export function moraleState(f) {
   if (f.morale >= MORALE.inspired) return { id: 'inspired', label: 'Inspired', desc: '+5% win chance in every round.' };
-  if (f.morale < MORALE.mutinous) return { id: 'mutinous', label: 'Mutinous', desc: 'Refuses to fight. Give them decor, a better room, or an Entertainment Room.' };
+  if (f.morale < MORALE.mutinous) {
+    // 8.1.3: a Mutinous fighter will take one fight to win their way back (PLACEHOLDER text).
+    const once = MORALE.mutinyVolunteer && f.mutinyVolunteered == null;
+    return { id: 'mutinous', label: 'Mutinous', desc: `${once ? 'Will take one more fight to earn back their pride, then refuses until their Morale climbs.' : 'Refuses to fight.'} Give them decor, a better room, or an Entertainment Room.` };
+  }
   if (f.morale < MORALE.restless) return { id: 'restless', label: 'Discontented', desc: "Won't train. Give them decor or a better room." };
   return { id: 'content', label: 'Content', desc: 'No effect.' };
 }

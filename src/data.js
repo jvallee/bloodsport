@@ -566,6 +566,10 @@ export const MORALE = {
   start: 60, drift: 10, driftDown: 3, base: 40, perQuartersLevel: 10, perEntertainmentLevel: 10, expectationPerRenown: 2, maxExpectation: 60,
   win: 10, loss: -5, towel: -5, allyDeath: -10, crowdJeers: -10,
   inspired: 80, restless: 40, mutinous: 20, inspiredWin: 5000,
+  // 8.1.3 (the mutiny spiral, designer's pick from the sweep): fame expects this share in winter, when there is no
+  // tournament to answer it (1 = 8.1.2's rule, 0 = paused); and a Mutinous fighter will take one fight to win their way
+  // back (false = 8.1.2's rule: a Mutinous fighter always refuses).
+  winterExpects: 0.5, mutinyVolunteer: true,
 };
 
 // Consumables: single-use, one per fight, used before or between rounds. `boost` lasts the next round only.

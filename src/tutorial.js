@@ -301,10 +301,11 @@ export const STEPS = [
     body: "Winter is coming, and with it the Emperor's yearly <b>tribute</b>; the Ludus shows how much and when. Pay it early if you like. If the strongbox is short when it falls due, it costs <b>Imperial Favour</b>, and at 0 Favour he executes you. I keep a little aside. You should too.",
   },
   {
+    // 8.1.3 PLACEHOLDER: one more fight before refusing.
     id: "mutinous",
     when: (r) => r.roster.some((f) => f.morale < MORALE.mutinous),
     title: "A Mutinous fighter",
-    body: `A fighter below Morale ${MORALE.mutinous} is <b>Mutinous</b>: they won't fight, they stir up <b>unrest</b>, and some nights they brawl, steal or go over the wall. If unrest reaches ${UNREST.threshold}, the chains break: a revolt in your own barracks. Calm them with decor, a better room, or an Entertainment Room.`,
+    body: `A fighter below Morale ${MORALE.mutinous} is <b>Mutinous</b>: they take one more fight to earn back their pride, then refuse until their Morale climbs; they stir up <b>unrest</b>, and some nights they brawl, steal or go over the wall. If unrest reaches ${UNREST.threshold}, the chains break: a revolt in your own barracks. Calm them with decor, a better room, or an Entertainment Room.`,
   },
   {
     id: "mole",

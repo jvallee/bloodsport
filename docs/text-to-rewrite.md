@@ -266,7 +266,7 @@ End-screen titles and closing lines:
 
 | Where | Text |
 |---|---|
-| [src/run/tournaments.js:1065](../src/run/tournaments.js#L1065) | 'You won the Grand Tournament. The Emperor names you Master of the Games.' |
+| [src/run/tournaments.js:1080](../src/run/tournaments.js#L1080) | 'You won the Grand Tournament. The Emperor names you Master of the Games.' |
 | [src/run/helpers.js:424](../src/run/helpers.js#L424) | `The Emperor's Favour is gone. You are executed in ${formatDate(run.week)}.` |
 | [src/run/unrest.js:160](../src/run/unrest.js#L160) | 'Killed in a gladiator revolt.' |
 | [src/run/helpers.js:431](../src/run/helpers.js#L431) | 'No fighters left and not enough Gold to buy one. Your house falls.' |
@@ -485,39 +485,39 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 | Where | Text |
 |---|---|
 | [src/run/weekly.js:114](../src/run/weekly.js#L114) | `You take charge of a bottom-tier Ludus in ${arenaName(1)}.` |
-| [src/run/roster.js:402](../src/run/roster.js#L402) | `${fighter.name} joins the Ludus.` |
-| [src/run/roster.js:422](../src/run/roster.js#L422) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
+| [src/run/roster.js:403](../src/run/roster.js#L403) | `${fighter.name} joins the Ludus.` |
+| [src/run/roster.js:423](../src/run/roster.js#L423) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
 | [src/run/helpers.js:369](../src/run/helpers.js#L369) | `${f.name} leaves the Medbay fully healed.`, 'good' |
 | [src/run/weekly.js:250](../src/run/weekly.js#L250) | `${f.name} is overtrained (Stress ${f.stress}). Rest them before a fight.`, 'warn' |
-| [src/run/weekly.js:251](../src/run/weekly.js#L251) | `${f.name} is mutinous and refuses to fight.`, 'bad' |
+| [src/run/weekly.js:253](../src/run/weekly.js#L253) | `${f.name} is mutinous and refuses to fight.`, 'bad' |
 | [src/run/unrest.js:90](../src/run/unrest.js#L90) | `The barracks seethe: unrest ${run.unrest}/${UNREST.threshold}. Calm your Mutinous fighters, or the chains will break.`, 'bad' (7.3) |
-| [src/run/weekly.js:283](../src/run/weekly.js#L283) | 'The stranger in the Medbay slipped away before dawn.', 'event'); } |
-| [src/run/weekly.js:284](../src/run/weekly.js#L284) | `The Emperor's tribute of ${tributeDue(run)} Gold is due at the start of winter.`, 'warn' |
-| [src/run/weekly.js:295](../src/run/weekly.js#L295) | `Tournament week in ${unlockedTiers(run).length > 1 ? `${unlockedTiers(run).length} arenas` : arenaName(run.topTier)}.`, 'event' |
-| [src/run/weekly.js:364](../src/run/weekly.js#L364) | `You pay the Emperor's tribute early: ${due} Gold.`, 'event' |
-| [src/run/weekly.js:373](../src/run/weekly.js#L373) | `The year-end purse: your house finished #${rank + 1} of ${run.houses.length + 1} in Glory${purse ? ` and is paid ${purse} Gold` : ', and is paid nothing'}.`, purse ? 'good' : 'warn' |
-| [src/run/weekly.js:381](../src/run/weekly.js#L381) | 'The Emperor\'s collectors find your tribute already paid.', 'event' |
-| [src/run/weekly.js:385](../src/run/weekly.js#L385) | `You pay the Emperor's tribute: ${due} Gold.`, 'event' |
-| [src/run/weekly.js:388](../src/run/weekly.js#L388) | `You can't pay the ${due} Gold tribute. The Emperor takes what you have, and remembers.`, 'bad' |
+| [src/run/weekly.js:285](../src/run/weekly.js#L285) | 'The stranger in the Medbay slipped away before dawn.', 'event'); } |
+| [src/run/weekly.js:286](../src/run/weekly.js#L286) | `The Emperor's tribute of ${tributeDue(run)} Gold is due at the start of winter.`, 'warn' |
+| [src/run/weekly.js:297](../src/run/weekly.js#L297) | `Tournament week in ${unlockedTiers(run).length > 1 ? `${unlockedTiers(run).length} arenas` : arenaName(run.topTier)}.`, 'event' |
+| [src/run/weekly.js:366](../src/run/weekly.js#L366) | `You pay the Emperor's tribute early: ${due} Gold.`, 'event' |
+| [src/run/weekly.js:375](../src/run/weekly.js#L375) | `The year-end purse: your house finished #${rank + 1} of ${run.houses.length + 1} in Glory${purse ? ` and is paid ${purse} Gold` : ', and is paid nothing'}.`, purse ? 'good' : 'warn' |
+| [src/run/weekly.js:383](../src/run/weekly.js#L383) | 'The Emperor\'s collectors find your tribute already paid.', 'event' |
+| [src/run/weekly.js:387](../src/run/weekly.js#L387) | `You pay the Emperor's tribute: ${due} Gold.`, 'event' |
+| [src/run/weekly.js:390](../src/run/weekly.js#L390) | `You can't pay the ${due} Gold tribute. The Emperor takes what you have, and remembers.`, 'bad' |
 | [src/run/helpers.js:414](../src/run/helpers.js#L414) | `Imperial Favour ${delta > 0 ? '+' : ''}${delta} (${why}): now ${run.favor}.`, delta > 0 ? 'good' : 'bad' |
 | [src/run/helpers.js:325](../src/run/helpers.js#L325) | `${f.name} reaches level ${f.level}! Choose a perk.`, 'event' |
-| [src/run/roster.js:1244](../src/run/roster.js#L1244) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
-| [src/run/roster.js:1357](../src/run/roster.js#L1357) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
-| [src/run/roster.js:1383](../src/run/roster.js#L1383) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
-| [src/run/tournaments.js:385](../src/run/tournaments.js#L385) | `You skip ${bout.name}: +${ECONOMY.skipGold} Gold, and the roster rests.` |
-| [src/run/tournaments.js:923](../src/run/tournaments.js#L923) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${summary.mark}: ${marks.at(-1).desc}`, 'event' |
-| [src/run/tournaments.js:513](../src/run/tournaments.js#L513) | `The crowd boos ${fighter.name}, a champion of this arena picking on its newcomers.`, 'warn' |
-| [src/run/tournaments.js:516](../src/run/tournaments.js#L516) | `The crowd jeers ${fighter.name} for crushing a much weaker opponent.`, 'warn' |
-| [src/run/tournaments.js:737](../src/run/tournaments.js#L737) | `${fighter.name} claims a ${GEAR[summary.loot].name} from the defeated ${opp.name}.`, 'good' |
-| [src/run/tournaments.js:651](../src/run/tournaments.js#L651) | `${fighter.name} is scarred: ${SCARS[id].name} against ${vs} fighters.`, 'warn' |
-| [src/run/tournaments.js:664](../src/run/tournaments.js#L664) | `${fighter.name} died in ${bout.name}. The house mourns; their gear returns to the storeroom.`, 'bad' |
+| [src/run/roster.js:1251](../src/run/roster.js#L1251) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
+| [src/run/roster.js:1364](../src/run/roster.js#L1364) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
+| [src/run/roster.js:1390](../src/run/roster.js#L1390) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
+| [src/run/tournaments.js:400](../src/run/tournaments.js#L400) | `You skip ${bout.name}: +${ECONOMY.skipGold} Gold, and the roster rests.` |
+| [src/run/tournaments.js:938](../src/run/tournaments.js#L938) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${summary.mark}: ${marks.at(-1).desc}`, 'event' |
+| [src/run/tournaments.js:528](../src/run/tournaments.js#L528) | `The crowd boos ${fighter.name}, a champion of this arena picking on its newcomers.`, 'warn' |
+| [src/run/tournaments.js:531](../src/run/tournaments.js#L531) | `The crowd jeers ${fighter.name} for crushing a much weaker opponent.`, 'warn' |
+| [src/run/tournaments.js:752](../src/run/tournaments.js#L752) | `${fighter.name} claims a ${GEAR[summary.loot].name} from the defeated ${opp.name}.`, 'good' |
+| [src/run/tournaments.js:666](../src/run/tournaments.js#L666) | `${fighter.name} is scarred: ${SCARS[id].name} against ${vs} fighters.`, 'warn' |
+| [src/run/tournaments.js:679](../src/run/tournaments.js#L679) | `${fighter.name} died in ${bout.name}. The house mourns; their gear returns to the storeroom.`, 'bad' |
 | [src/run/helpers.js:361](../src/run/helpers.js#L361) | `House Prestige level ${run.prestigeLevel}! New buildings and room plots unlocked.`, 'event' |
-| [src/run/tournaments.js:821](../src/run/tournaments.js#L821) | `${fighter.name} wins the ${round} of ${bout.name}. On to the ${next}.`, 'good' |
-| [src/run/tournaments.js:867](../src/run/tournaments.js#L867) | `Overnight, every chalk mark on your doors is washed away.`, 'warn' |
-| [src/run/tournaments.js:917](../src/run/tournaments.js#L917) | `Thumbs down: ${fighter.name} finishes ${opp}.`, 'warn' |
-| [src/run/tournaments.js:923](../src/run/tournaments.js#L923) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${out.mark}: ${marks.at(-1).desc}`, 'event' |
-| [src/run/tournaments.js:971](../src/run/tournaments.js#L971) | `The crowd roars its approval for ${fighter.name}.`, 'good' |
-| [src/run/tournaments.js:1105](../src/run/tournaments.js#L1105) | `${opp.name} will remember this, and will be waiting for you.`, 'warn' |
+| [src/run/tournaments.js:836](../src/run/tournaments.js#L836) | `${fighter.name} wins the ${round} of ${bout.name}. On to the ${next}.`, 'good' |
+| [src/run/tournaments.js:882](../src/run/tournaments.js#L882) | `Overnight, every chalk mark on your doors is washed away.`, 'warn' |
+| [src/run/tournaments.js:932](../src/run/tournaments.js#L932) | `Thumbs down: ${fighter.name} finishes ${opp}.`, 'warn' |
+| [src/run/tournaments.js:938](../src/run/tournaments.js#L938) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${out.mark}: ${marks.at(-1).desc}`, 'event' |
+| [src/run/tournaments.js:986](../src/run/tournaments.js#L986) | `The crowd roars its approval for ${fighter.name}.`, 'good' |
+| [src/run/tournaments.js:1120](../src/run/tournaments.js#L1120) | `${opp.name} will remember this, and will be waiting for you.`, 'warn' |
 
 ## 10. Tutorial and coach tips
 
@@ -552,18 +552,18 @@ The tutorial month (`GUIDE`): the steward's steps for a new Lanista, from the fi
 | [src/tutorial.js:277](../src/tutorial.js#L277) | Your old arenas still hold bouts every tournament week. Send a different fighter to each to earn Gold, XP and Renown. Only your top arena can win you Favour. Win 3 times in an arena (or beat its Boss) to become its Champion; Champions are booed if they go back, but rookies fight there freely. Opponents scout a fighter who fights in your top arena two months running (+1 Power against them), so rotate your stars. |
 | [src/tutorial.js:282](../src/tutorial.js#L282) | **Keep your stars happy** |
 | [src/tutorial.js:283](../src/tutorial.js#L283) | Winning makes fighters famous (Renown), and famous fighters expect better rooms. Their Morale drifts toward comfort minus expectations: place decor, upgrade Quarters, build an Entertainment Room. Inspired fighters fight better; Discontented ones won't train. |
-| [src/tutorial.js:324](../src/tutorial.js#L324) | **Your house has grown** |
-| [src/tutorial.js:325](../src/tutorial.js#L325) | A new Prestige level unlocks room plots and buildings. Visit the Estate: plots are limited, so choose what your house needs most. Trainer upgrades raise how far fighters can train. |
-| [src/tutorial.js:334](../src/tutorial.js#L334) | **How a round works** |
-| [src/tutorial.js:335](../src/tutorial.js#L335) | Each round: the faster fighter (Speed + a die) strikes first, Power decides the odds (the gauge shows the gap), traits pop up as coloured tags, then a roll decides the round. After that, each fighter rolls to injure the other. First to win two rounds takes the match. |
-| [src/tutorial.js:340](../src/tutorial.js#L340) | **Read your opponent** |
-| [src/tutorial.js:341](../src/tutorial.js#L341) | Before each round, pick a tactic. Press beats Feint, Feint beats Guard, Guard beats Press: guess right and you get +10% to win the round. Every fighter has a humor (temperament) that hints at what they'll do: a Choleric opponent loves to Press, so Guard against them. The ★ marks what auto-play would pick. |
-| [src/tutorial.js:346](../src/tutorial.js#L346) | **Your call between rounds** |
-| [src/tutorial.js:347](../src/tutorial.js#L347) | Fight on, or capitulate: you lose the match and the buy-in, but your fighter is guaranteed to survive. It matters most when the Death Gate is open (usually two injuries). |
-| [src/tutorial.js:352](../src/tutorial.js#L352) | **Mortal danger** |
-| [src/tutorial.js:353](../src/tutorial.js#L353) | Your fighter's Death Gate is open (usually two injuries; lions in the arena open it sooner). If they lose the next round and are wounded, they can die. Is this match worth it? |
-| [src/tutorial.js:358](../src/tutorial.js#L358) | **Why you won or lost** |
-| [src/tutorial.js:359](../src/tutorial.js#L359) | Open "Show the round-by-round math" to see every number: Power, the gap, each bonus, and the roll. Nothing is hidden. |
+| [src/tutorial.js:325](../src/tutorial.js#L325) | **Your house has grown** |
+| [src/tutorial.js:326](../src/tutorial.js#L326) | A new Prestige level unlocks room plots and buildings. Visit the Estate: plots are limited, so choose what your house needs most. Trainer upgrades raise how far fighters can train. |
+| [src/tutorial.js:335](../src/tutorial.js#L335) | **How a round works** |
+| [src/tutorial.js:336](../src/tutorial.js#L336) | Each round: the faster fighter (Speed + a die) strikes first, Power decides the odds (the gauge shows the gap), traits pop up as coloured tags, then a roll decides the round. After that, each fighter rolls to injure the other. First to win two rounds takes the match. |
+| [src/tutorial.js:341](../src/tutorial.js#L341) | **Read your opponent** |
+| [src/tutorial.js:342](../src/tutorial.js#L342) | Before each round, pick a tactic. Press beats Feint, Feint beats Guard, Guard beats Press: guess right and you get +10% to win the round. Every fighter has a humor (temperament) that hints at what they'll do: a Choleric opponent loves to Press, so Guard against them. The ★ marks what auto-play would pick. |
+| [src/tutorial.js:347](../src/tutorial.js#L347) | **Your call between rounds** |
+| [src/tutorial.js:348](../src/tutorial.js#L348) | Fight on, or capitulate: you lose the match and the buy-in, but your fighter is guaranteed to survive. It matters most when the Death Gate is open (usually two injuries). |
+| [src/tutorial.js:353](../src/tutorial.js#L353) | **Mortal danger** |
+| [src/tutorial.js:354](../src/tutorial.js#L354) | Your fighter's Death Gate is open (usually two injuries; lions in the arena open it sooner). If they lose the next round and are wounded, they can die. Is this match worth it? |
+| [src/tutorial.js:359](../src/tutorial.js#L359) | **Why you won or lost** |
+| [src/tutorial.js:360](../src/tutorial.js#L360) | Open "Show the round-by-round math" to see every number: Power, the gap, each bonus, and the roll. Nothing is hidden. |
 
 The "next step" bar (`src/hints.js`):
 
@@ -578,9 +578,9 @@ The "next step" bar (`src/hints.js`):
 | [src/hints.js:34](../src/hints.js#L34) | { text: `Optional: send a free fighter to ${open.map(arenaName).join(' or ')} for extra Gold and XP, or end the week.` } |
 | [src/hints.js:37](../src/hints.js#L37) | { text: `${injured.name} is injured: set their job to Medbay so they heal.`, tone: 'warn' } |
 | [src/hints.js:40](../src/hints.js#L40) | { text: `Save Gold: the ${due} Gold tribute is due in ${weeks} week${weeks === 1 ? '' : 's'} and you have ${run.gold}.`, tone: 'bad' } |
-| [src/hints.js:57](../src/hints.js#L57) | { text: `${restless.name} is Discontented (Morale ${restless.morale}): place decor or upgrade their quarters.`, tone: 'warn' } |
-| [src/hints.js:59](../src/hints.js#L59) | { text: `${idle.name} is resting with Stress ${idle.stress}: they could train this week.` } |
-| [src/hints.js:60](../src/hints.js#L60) | { text: 'Jobs are set. End the week (Space) or skip to the tournament (T).' } |
+| [src/hints.js:58](../src/hints.js#L58) | { text: `${restless.name} is Discontented (Morale ${restless.morale}): place decor or upgrade their quarters.`, tone: 'warn' } |
+| [src/hints.js:60](../src/hints.js#L60) | { text: `${idle.name} is resting with Stress ${idle.stress}: they could train this week.` } |
+| [src/hints.js:61](../src/hints.js#L61) | { text: 'Jobs are set. End the week (Space) or skip to the tournament (T).' } |
 
 ## 11. Codex lore
 
@@ -615,16 +615,16 @@ The hidden Rebellion section:
 
 | Where | Text |
 |---|---|
-| [src/codex.js:152](../src/codex.js#L152) | ['mark', 'The broken chain', 'The rebels\' sign, chalked on doors across the city. Copy it, and they know you have answered.'] |
-| [src/codex.js:153](../src/codex.js#L153) | ['political', 'Political prisoners', 'Some of the Liaison\'s prisoners were locked up for what they said, not what they did. Their prison records give them away to anyone who reads closely, and they always come cheap: someone pays to place them in a house.'] |
-| [src/codex.js:154](../src/codex.js#L154) | ['officer', 'The Officer', 'A former centurion. Freed, an officer arms your barracks for the rising without costing you any gear.'] |
-| [src/codex.js:155](../src/codex.js#L155) | ['scribe', 'The Scribe', 'A clerk from the palace archives. Freed, a scribe sometimes sends a forged imperial pass, good for one visit from the Praetorians.'] |
-| [src/codex.js:156](../src/codex.js#L156) | ['priest', 'The Priest', 'A priest of a forbidden god. Freed, a priest\'s blessing lifts every fighter\'s Morale each month.'] |
-| [src/codex.js:157](../src/codex.js#L157) | ['courier', 'The Courier', 'A runner who knows every alley. Freed, a courier keeps the Praetorians looking elsewhere: suspicion falls each month.'] |
-| [src/codex.js:158](../src/codex.js#L158) | ['suspicion', 'The Emperor\'s eye', 'Every favour you do the rebels draws the palace\'s attention, and so does every prisoner and every freed contact. A Praetorian taking notes, Favour slipping for no reason, a curious guest: these are the signs. Ignore them and the Praetorians come at dawn.'] |
-| [src/codex.js:159](../src/codex.js#L159) | ['freed', 'The freed', 'Everyone you free becomes a contact outside the Ludus. When the day comes, they will be in the crowd: each one a voice cheering your champion (+5% win chance, up to +20%). The armed barracks rise with them (+10%).'] |
-| [src/codex.js:160](../src/codex.js#L160) | ['usurper', 'Silbannacus', 'He took the throne with a knife and a bribed legion, and he has feared knives ever since. The rebels say a usurper can be usurped.'] |
-| [src/codex.js:161](../src/codex.js#L161) | ['coup', 'The day of the games', 'When the barracks are armed, the rebels trust you, and your champion is ready, the Emperor will come to watch the Grand Final. If your champion wins it, the empire changes hands.'] |
+| [src/codex.js:153](../src/codex.js#L153) | ['mark', 'The broken chain', 'The rebels\' sign, chalked on doors across the city. Copy it, and they know you have answered.'] |
+| [src/codex.js:154](../src/codex.js#L154) | ['political', 'Political prisoners', 'Some of the Liaison\'s prisoners were locked up for what they said, not what they did. Their prison records give them away to anyone who reads closely, and they always come cheap: someone pays to place them in a house.'] |
+| [src/codex.js:155](../src/codex.js#L155) | ['officer', 'The Officer', 'A former centurion. Freed, an officer arms your barracks for the rising without costing you any gear.'] |
+| [src/codex.js:156](../src/codex.js#L156) | ['scribe', 'The Scribe', 'A clerk from the palace archives. Freed, a scribe sometimes sends a forged imperial pass, good for one visit from the Praetorians.'] |
+| [src/codex.js:157](../src/codex.js#L157) | ['priest', 'The Priest', 'A priest of a forbidden god. Freed, a priest\'s blessing lifts every fighter\'s Morale each month.'] |
+| [src/codex.js:158](../src/codex.js#L158) | ['courier', 'The Courier', 'A runner who knows every alley. Freed, a courier keeps the Praetorians looking elsewhere: suspicion falls each month.'] |
+| [src/codex.js:159](../src/codex.js#L159) | ['suspicion', 'The Emperor\'s eye', 'Every favour you do the rebels draws the palace\'s attention, and so does every prisoner and every freed contact. A Praetorian taking notes, Favour slipping for no reason, a curious guest: these are the signs. Ignore them and the Praetorians come at dawn.'] |
+| [src/codex.js:160](../src/codex.js#L160) | ['freed', 'The freed', 'Everyone you free becomes a contact outside the Ludus. When the day comes, they will be in the crowd: each one a voice cheering your champion (+5% win chance, up to +20%). The armed barracks rise with them (+10%).'] |
+| [src/codex.js:161](../src/codex.js#L161) | ['usurper', 'Silbannacus', 'He took the throne with a knife and a bribed legion, and he has feared knives ever since. The rebels say a usurper can be usurped.'] |
+| [src/codex.js:162](../src/codex.js#L162) | ['coup', 'The day of the games', 'When the barracks are armed, the rebels trust you, and your champion is ready, the Emperor will come to watch the Grand Final. If your champion wins it, the empire changes hands.'] |
 
 ## 12. Names, flavour and descriptions (lower priority)
 
@@ -632,7 +632,7 @@ Short, everywhere. Some carry rules: keep the numbers accurate.
 
 | Where | Text |
 |---|---|
-| [src/data.js:634](../src/data.js#L634) | Fighter name pool |
+| [src/data.js:638](../src/data.js#L638) | Fighter name pool |
 | [src/data.js:154](../src/data.js#L154) | Rival houses |
 | [src/data.js:175](../src/data.js#L175) | Patrons |
 | [src/data.js:186](../src/data.js#L186) | Emperor's Decrees |
@@ -641,9 +641,9 @@ Short, everywhere. Some carry rules: keep the numbers accurate.
 | [src/data.js:307](../src/data.js#L307) | Signature moves |
 | [src/data.js:489](../src/data.js#L489) | Buildings |
 | [src/data.js:358](../src/data.js#L358) | Decor |
-| [src/data.js:572](../src/data.js#L572) | Fight items |
+| [src/data.js:576](../src/data.js#L576) | Fight items |
 | [src/data.js:451](../src/data.js#L451) | Gods' Days (festivals) |
-| [src/data.js:606](../src/data.js#L606) | Boss arena rules |
+| [src/data.js:610](../src/data.js#L610) | Boss arena rules |
 | [src/data.js:226](../src/data.js#L226) | Scars |
 
 ## 13. New in 5.2.0 and 5.3.0 (first drafts, marked PLACEHOLDER in the code)
@@ -654,7 +654,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/data.js:716](../src/data.js#L716) | Epithets: epithets: ['the Butcher', 'Bonebreaker', 'the Jackal', 'Sandreaper', 'the Grinning', 'Widowmaker', 'the Patient', 'Ironhide', 'the Mocking', 'Gravedigger', 'the Smiling Knife', 'Lionheart'], |
+| [src/data.js:720](../src/data.js#L720) | Epithets: epithets: ['the Butcher', 'Bonebreaker', 'the Jackal', 'Sandreaper', 'the Grinning', 'Widowmaker', 'the Patient', 'Ironhide', 'the Mocking', 'Gravedigger', 'the Smiling Knife', 'Lionheart'], |
 | [src/run/houses.js:336](../src/run/houses.js#L336) | `${n.name} ${n.nemesis.epithet} is back, in ${arenaName(bout.tier)}. They remember your house.`, 'warn' |
 | [src/run/houses.js:350](../src/run/houses.js#L350) | `${opp.name} will be remembered in your house as ${opp.name} ${n.nemesis.epithet}.`, 'warn' |
 | [src/run/houses.js:368](../src/run/houses.js#L368) | `Beat the house's nemesis, ${opp.name} ${opp.nemesis.epithet}${opp.nemesis.victims.length ? `, who had killed ${opp.nemesis.victims.join(' and ')}` : ''}.` |
@@ -664,11 +664,11 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/data.js:686](../src/data.js#L686) | topWin: { goal: 'Win a match in your top arena', say: 'My guests are bored, Lanista. Give them a victory in your top arena this month.' }, |
-| [src/data.js:691](../src/data.js#L691) | bloodied: { goal: 'Win a Bloodied Victory (a win with 2+ injuries)', say: 'I want to see blood on a winner. Win me a bloody victory this month.' }, |
-| [src/data.js:696](../src/data.js#L696) | kill: { goal: 'Finish a beaten opponent (thumbs down)', say: 'The crowd grows soft. Give them a death this month.' }, |
-| [src/data.js:701](../src/data.js#L701) | spare: { goal: 'Spare a beaten opponent (thumbs up)', say: 'The Senate calls me cruel. Show them my clemency: spare someone in the arena this month.' }, |
-| [src/data.js:706](../src/data.js#L706) | twoArenas: { goal: 'Win in two different arenas on fight day', say: 'Show me the depth of your house. Win in two of my arenas this month.' }, |
+| [src/data.js:690](../src/data.js#L690) | topWin: { goal: 'Win a match in your top arena', say: 'My guests are bored, Lanista. Give them a victory in your top arena this month.' }, |
+| [src/data.js:695](../src/data.js#L695) | bloodied: { goal: 'Win a Bloodied Victory (a win with 2+ injuries)', say: 'I want to see blood on a winner. Win me a bloody victory this month.' }, |
+| [src/data.js:700](../src/data.js#L700) | kill: { goal: 'Finish a beaten opponent (thumbs down)', say: 'The crowd grows soft. Give them a death this month.' }, |
+| [src/data.js:705](../src/data.js#L705) | spare: { goal: 'Spare a beaten opponent (thumbs up)', say: 'The Senate calls me cruel. Show them my clemency: spare someone in the arena this month.' }, |
+| [src/data.js:710](../src/data.js#L710) | twoArenas: { goal: 'Win in two different arenas on fight day', say: 'Show me the depth of your house. Win in two of my arenas this month.' }, |
 | [src/main.js:241](../src/main.js#L241) | scene = { id: 'demand', beat: 0, beats: [{ speaker: demandSpeaker, text: demandText }, { speaker: 'steward', text: `${sender}: ${DEMANDS[run.demand.id].goal}, by the end of this month's fight day. Meet it and the Palatine pays in Favour and Gold; miss it and they remember.` }] }; |
 | [src/run/houses.js:581](../src/run/houses.js#L581) | `${demandSender(run)} demands: ${DEMANDS[run.demand.id].goal}, by the end of this month's fight day.`, 'event' |
 
@@ -676,13 +676,13 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/data.js:663](../src/data.js#L663) | breadAndCircuses: { name: 'Bread and Circuses', cost: 3, lean: 'loyalist', desc: 'Every purse pays 25% more.' }, |
-| [src/data.js:664](../src/data.js#L664) | edictOfMercy: { name: 'Edict of Mercy', cost: 2, lean: 'reformist', desc: 'Sparing a beaten opponent earns Favour in every arena, not just your top one.' }, |
-| [src/data.js:665](../src/data.js#L665) | lowerTribute: { name: 'Lower the Tribute', cost: 4, lean: 'reformist', desc: 'This year\'s tribute is 30% lower.' }, |
-| [src/data.js:666](../src/data.js#L666) | unleashLions: { name: 'Unleash the Lions', cost: 3, lean: 'loyalist', desc: 'Bosses fight with +1 Power, but beating one pays double Prestige.' }, |
-| [src/data.js:667](../src/data.js#L667) | grainToLudus: { name: 'Grain to the Ludus', cost: 2, lean: 'neutral', desc: '+5 comfort for every fighter.' }, |
-| [src/data.js:668](../src/data.js#L668) | purgePrisons: { name: 'Purge the Prisons', cost: 2, lean: 'loyalist', desc: 'No political prisoners are offered while it lasts.' }, |
-| [src/data.js:669](../src/data.js#L669) | amnesty: { name: 'Amnesty', cost: 2, lean: 'reformist', desc: 'Political prisoners are twice as common while it lasts.' }, |
+| [src/data.js:667](../src/data.js#L667) | breadAndCircuses: { name: 'Bread and Circuses', cost: 3, lean: 'loyalist', desc: 'Every purse pays 25% more.' }, |
+| [src/data.js:668](../src/data.js#L668) | edictOfMercy: { name: 'Edict of Mercy', cost: 2, lean: 'reformist', desc: 'Sparing a beaten opponent earns Favour in every arena, not just your top one.' }, |
+| [src/data.js:669](../src/data.js#L669) | lowerTribute: { name: 'Lower the Tribute', cost: 4, lean: 'reformist', desc: 'This year\'s tribute is 30% lower.' }, |
+| [src/data.js:670](../src/data.js#L670) | unleashLions: { name: 'Unleash the Lions', cost: 3, lean: 'loyalist', desc: 'Bosses fight with +1 Power, but beating one pays double Prestige.' }, |
+| [src/data.js:671](../src/data.js#L671) | grainToLudus: { name: 'Grain to the Ludus', cost: 2, lean: 'neutral', desc: '+5 comfort for every fighter.' }, |
+| [src/data.js:672](../src/data.js#L672) | purgePrisons: { name: 'Purge the Prisons', cost: 2, lean: 'loyalist', desc: 'No political prisoners are offered while it lasts.' }, |
+| [src/data.js:673](../src/data.js#L673) | amnesty: { name: 'Amnesty', cost: 2, lean: 'reformist', desc: 'Political prisoners are twice as common while it lasts.' }, |
 | [src/run/houses.js:529](../src/run/houses.js#L529) | `Senators dine at your table${star ? ` and admire ${star.name}` : ''}. +${gain} Influence (now ${run.influence}).`, 'event' |
 | [src/run/houses.js:552](../src/run/houses.js#L552) | `The Senate passes ${p.name}: ${p.desc}`, 'event' |
 
@@ -694,9 +694,9 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/run/houses.js:466](../src/run/houses.js#L466) | `${a.name} and ${b.name} have become fast friends: each is happier while the other is in the house.`, 'good' |
 | [src/run/houses.js:501](../src/run/houses.js#L501) | `Grieved for ${f.bond.name}.` |
 | [src/run/houses.js:502](../src/run/houses.js#L502) | `${f.name} grieves for ${f.bond.name}.`, 'bad' |
-| [src/run/tournaments.js:336](../src/run/tournaments.js#L336) | `You bet ${stake} Gold on ${match.a.f.name} at ×${odds.toFixed(2)}: a win returns ${match.bet.payout} Gold (+${match.bet.payout - stake}).`, 'event' |
-| [src/run/tournaments.js:357](../src/run/tournaments.js#L357) | `The bookmakers pay out ${match.bet.payout} Gold on your ${match.bet.stake} Gold bet: +${match.bet.payout - match.bet.stake} profit.`, 'good' |
-| [src/run/tournaments.js:364](../src/run/tournaments.js#L364) | } else log(run, `The ${match.bet.stake} Gold bet is lost.`, 'bad' |
+| [src/run/tournaments.js:351](../src/run/tournaments.js#L351) | `You bet ${stake} Gold on ${match.a.f.name} at ×${odds.toFixed(2)}: a win returns ${match.bet.payout} Gold (+${match.bet.payout - stake}).`, 'event' |
+| [src/run/tournaments.js:372](../src/run/tournaments.js#L372) | `The bookmakers pay out ${match.bet.payout} Gold on your ${match.bet.stake} Gold bet: +${match.bet.payout - match.bet.stake} profit.`, 'good' |
+| [src/run/tournaments.js:379](../src/run/tournaments.js#L379) | } else log(run, `The ${match.bet.stake} Gold bet is lost.`, 'bad' |
 
 **The steward's news**
 
@@ -718,8 +718,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/data.js:279](../src/data.js#L279) | revenant: { name: 'Revenant', basePower: 5, traits: ['deathless', 'graveChill', 'cinderHeart'], exotic: true }, |
 | [src/data.js:504](../src/data.js#L504) | vulcan: { unique: true, name: 'Unnatural Temple of Vulcan', dept: 'medical', icon: 'forge', cost: [10, 16], req: [2, 3], per: [4, 12], effect: (n) => `Raises a fighter killed in the arena as a Revenant, up to ${n} weeks after their death`, extra: (lv) => (lv >= 2 ? 'Revenants come back with all their strength' : 'Revenants come back with 1 less Power') }, |
 | [src/codex.js:40](../src/codex.js#L40) | 'kind:revenant': 'A gladiator denied the quiet of Hades and carried to the Unnatural Temple of Vulcan. The smith-god\'s priests rebuild them in brass and stitched flesh. They remember every fight, and feel nothing at all.', |
-| [src/run/roster.js:994](../src/run/roster.js#L994) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
-| [src/run/roster.js:995](../src/run/roster.js#L995) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
+| [src/run/roster.js:1001](../src/run/roster.js#L1001) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
+| [src/run/roster.js:1002](../src/run/roster.js#L1002) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
 | [src/ui/views.js:1063](../src/ui/views.js#L1063) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
 | [src/ui/views.js:1064](../src/ui/views.js#L1064) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
 
@@ -866,8 +866,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/run/tournaments.js:552](../src/run/tournaments.js#L552) | log(run, `Reaching the Boss earns respect: ${refund === bout.buyIn ? `the ${refund} Prestige buy-in is` : `${refund} of the ${bout.buyIn} Prestige buy-in are`} returned.`, 'event'); |
-| [src/run/tournaments.js:1105](../src/run/tournaments.js#L1105) | log(run, beatYou ? `${opp.name} will remember this, and will be waiting for you.` : `${opp.name} never had to fight you. They will be waiting next time, stronger.`, 'warn'); |
+| [src/run/tournaments.js:567](../src/run/tournaments.js#L567) | log(run, `Reaching the Boss earns respect: ${refund === bout.buyIn ? `the ${refund} Prestige buy-in is` : `${refund} of the ${bout.buyIn} Prestige buy-in are`} returned.`, 'event'); |
+| [src/run/tournaments.js:1120](../src/run/tournaments.js#L1120) | log(run, beatYou ? `${opp.name} will remember this, and will be waiting for you.` : `${opp.name} never had to fight you. They will be waiting next time, stronger.`, 'warn'); |
 | [src/ui/views.js](../src/ui/views.js) `overtrainModal` | The steward's overtraining question: "Before you end the week: another week of training and … will be Overtrained (Stress 50+)." |
 
 **The crowd remembers its dead** (a Revenant's first fight back)
@@ -875,8 +875,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 | Where | Text |
 |---|---|
 | [src/ui/fightView.js:418](../src/ui/fightView.js#L418) | ${m.a.f.risen && !m.rounds?.length ? `<div class="sub chant">📣 The crowd remembers ${esc(m.a.f.name)}. They chant the name they buried: +${HYPE.risen} hype.</div>` : ''} |
-| [src/run/tournaments.js:617](../src/run/tournaments.js#L617) | `Fought again, back from the dead. The crowd chanted their name.` |
-| [src/run/tournaments.js:618](../src/run/tournaments.js#L618) | `The crowd chants ${fighter.name}'s name: the dead fighter walks the sand again.`, 'event' |
+| [src/run/tournaments.js:632](../src/run/tournaments.js#L632) | `Fought again, back from the dead. The crowd chanted their name.` |
+| [src/run/tournaments.js:633](../src/run/tournaments.js#L633) | `The crowd chants ${fighter.name}'s name: the dead fighter walks the sand again.`, 'event' |
 
 **Lower arenas** (5.3.0)
 
@@ -957,11 +957,11 @@ Version 6's new words. Rules text (numbers) must stay accurate; names and flavou
 | [src/data.js:368](../src/data.js#L368) | Spiky Bed: No comfort at all; shapes a Melancholic temper. A win taken with even one wound makes them Battle-Hardened (usually it takes two). |
 | [src/data.js:369](../src/data.js#L369) | Skull Rack: A little comfort; shapes a Choleric temper. A severe wound scars them Enraged, never Afeared. |
 | [src/data.js:373](../src/data.js#L373) | Wine Amphora: Plenty of comfort; shapes a Sanguine temper. The crowd warms to them: each fight starts with +5 Hype. |
-| [src/run/roster.js:629](../src/run/roster.js#L629) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
-| [src/run/roster.js:630](../src/run/roster.js#L630) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
-| [src/run/roster.js:640](../src/run/roster.js#L640) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
-| [src/run/roster.js:642](../src/run/roster.js#L642) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
-| [src/run/tournaments.js:639](../src/run/tournaments.js#L639) | Story: 'Won wounded, then slept the night on spikes, and woke Battle-Hardened.' |
+| [src/run/roster.js:636](../src/run/roster.js#L636) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
+| [src/run/roster.js:637](../src/run/roster.js#L637) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
+| [src/run/roster.js:647](../src/run/roster.js#L647) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
+| [src/run/roster.js:649](../src/run/roster.js#L649) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
+| [src/run/tournaments.js:654](../src/run/tournaments.js#L654) | Story: 'Won wounded, then slept the night on spikes, and woke Battle-Hardened.' |
 | [src/ui/views.js](../src/ui/views.js) `temperNote`, `temperLine` | "Already Choleric: keeps them so." / "Would make them … after 4 weeks as the room's main Temperament piece (2/4 so far)." / "Temper: …. Turning …: 2/4 weeks." / "Temperament tied: no piece leads, so their temper holds." |
 | [src/ui/components.js](../src/ui/components.js) `fighterCard` | The drift chip "→ 🌙 2/4" and its tooltip "Their room is changing their temper: …". |
 | [src/codex.js](../src/codex.js) `decor` | The Room decor entry's new opening (three groups, the Humour drift, the Spiky Bed). |
@@ -1320,4 +1320,19 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 | [src/narrate.js:164](../src/narrate.js#L164) | // 8.1.2: a weapon bought from the Armourer is the one in hand, so the blow is told with it (PLACEHOLDER wording). |
 | [src/narrate.js:215](../src/narrate.js#L215) | // 8.1.2: "whole" only while neither fighter carries a wound (PLACEHOLDER wording). |
 | [src/run/plotEngine.js:311](../src/run/plotEngine.js#L311) | // 8.1.2: the coup epilogue's callback to a fighter you spared. Someone spared on an earlier week "once"; if the |
-| [src/run/tournaments.js:1028](../src/run/tournaments.js#L1028) | // 8.1.2: when a new arena opens, say how strong it is next to your best fighter. A gap of 3 or more Power gets the |
+| [src/run/tournaments.js:1043](../src/run/tournaments.js#L1043) | // 8.1.2: when a new arena opens, say how strong it is next to your best fighter. A gap of 3 or more Power gets the |
+
+## 28. New in 8.1.3: the mutiny spiral (first drafts by Claude, PLACEHOLDER)
+
+A Mutinous fighter now takes one more fight before refusing, and fame expects half as much in winter. These lines explain it.
+
+| Where | Text |
+|---|---|
+| [src/run/roster.js:534](../src/run/roster.js#L534) | // 8.1.3: a Mutinous fighter will take one fight to win their way back (PLACEHOLDER text). |
+| [src/run/weekly.js:252](../src/run/weekly.js#L252) | .name} is mutinous. They will take one more fight to earn back their pride, then refuse.`, 'bad'); // PLACEHOLDER (8.1.3) |
+| [src/hints.js:51](../src/hints.js#L51) | // 8.1.3 PLACEHOLDER: a Mutinous fighter takes one more fight before refusing. |
+| [src/tutorial.js:304](../src/tutorial.js#L304) | // 8.1.3 PLACEHOLDER: one more fight before refusing. |
+| [src/codex.js:89](../src/codex.js#L89) | // 8.1.3 PLACEHOLDER: one more fight before refusing; fame expects less in winter. |
+| [src/ui/components.js:197](../src/ui/components.js#L197) | unteered == null ? 'Mutinous: one more fight, then refuses' : 'Mutinous: refuses to fight'] : f.morale < MORALE.restless ? ['restless', "Discontented: won't tra |
+| [src/ui/views.js:1132](../src/ui/views.js#L1132) | <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b> |
+| [src/ui/views.js:709](../src/ui/views.js#L709) | pects}${winter ? ' (halved in winter, with no tournaments to answer it)' : ''}.</li></ul>`; // 8.1.3 PLACEHOLDER: winter |

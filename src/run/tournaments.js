@@ -58,13 +58,14 @@ export function summonsBlocker(run, id, order) {
   if (!f) return 'Choose a fighter from your roster.';
   if (foughtThisWeek(run).includes(id)) return `${f.name} already fought this week.`;
   if (f.pendingPerks.length) return `${f.name} levelled up: choose a perk first.`;
-  if (f.morale < MORALE.mutinous) return `${f.name} is mutinous and refuses to fight.`;
+  if (refusesToFight(run, f)) return `${f.name} is mutinous and refuses to fight.`;
   return null;
 }
 
 export function answerSummons(run, id, order) {
   assertOk(summonsBlocker(run, id, order));
   const fighter = findFighter(run, id);
+  volunteerIfMutinous(run, fighter);
   const isFirstFight = !run.history.some((h) => h.fighterId === fighter.id);
   const r = run.rng.summons ??= createRng(deriveSeed(run.seed, 12));
   const bout = { tier: SUMMONS.tier, boss: false, oppPower: arenaPower(run, SUMMONS.tier, 0) };
@@ -202,6 +203,19 @@ export function refuseSummons(run) {
 
 // ---------- Starting matches, consumables, betting ----------
 
+// 8.1.3 (the mutiny spiral): with MORALE.mutinyVolunteer on, a Mutinous fighter will take one fight to win their way
+// back: one tournament (seen through to the end of its bracket) or the Emperor's summons. The mark, the week they
+// volunteered, clears once their Morale climbs out of Mutinous (src/run/weekly.js); until then they refuse. A fighter
+// who turns Mutinous mid-bracket did not volunteer and refuses as before (withdrawing is the way out, 8.0.1).
+export function refusesToFight(run, f, midBracket = false) {
+  if (f.morale >= MORALE.mutinous) return false;
+  if (!MORALE.mutinyVolunteer) return true;
+  return midBracket ? f.mutinyVolunteered !== run.week : f.mutinyVolunteered != null;
+}
+function volunteerIfMutinous(run, f) {
+  if (f.morale < MORALE.mutinous && MORALE.mutinyVolunteer) f.mutinyVolunteered ??= run.week;
+}
+
 export function fightBlocker(run, id, tier = run.topTier) {
   const blocked = activeModalOrPendingBlocker(run);
   if (blocked) return blocked;
@@ -214,7 +228,7 @@ export function fightBlocker(run, id, tier = run.topTier) {
   if (midBracket && bracket.fighterId !== id) return `${findFighter(run, bracket.fighterId)?.name ?? 'Another fighter'} is in the bracket here.`;
   if (!midBracket && foughtThisWeek(run).includes(id)) return `${f.name} already fought this week.`;
   if (f.pendingPerks.length) return `${f.name} levelled up: choose a perk first.`;
-  if (f.morale < MORALE.mutinous) return `${f.name} is mutinous and refuses to fight.`;
+  if (refusesToFight(run, f, midBracket)) return `${f.name} is mutinous and refuses to fight.`;
   if (!midBracket && run.prestige < boutFor(run, tier).buyIn) return `Needs ${boutFor(run, tier).buyIn} Prestige for the buy-in (you have ${run.prestige}).`;
   return null;
 }
@@ -243,6 +257,7 @@ export function startMatch(run, id, tier = run.topTier) {
   assertOk(fightBlocker(run, id, tier));
   const bout = boutFor(run, tier);
   const fighter = findFighter(run, id);
+  volunteerIfMutinous(run, fighter);
   const bracket = bracketFor(run, tier);
   const buyIn = bracket?.round > 0 ? bracket.buyIn : bout.buyIn;
   if (!(bracket?.round > 0)) run.prestige -= buyIn;

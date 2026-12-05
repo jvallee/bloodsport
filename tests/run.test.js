@@ -269,9 +269,12 @@ test('a Discontented fighter will not train', () => {
   assert.equal(f.power, power);
 });
 
-test('a Mutinous fighter refuses to fight', () => {
+// 8.1.3 (designer's pick): a Mutinous fighter now takes one fight first (tests/v813-mutiny.test.js), so this checks the
+// refusal once that fight is spent. The assertion is unchanged.
+test('a Mutinous fighter refuses to fight (once their one volunteered fight is spent)', () => {
   const { run, f } = atBout();
   f.morale = 10;
+  f.mutinyVolunteered = run.week - 1;
   assert.match(fightBlocker(run, f.id), /mutinous/);
 });
 
