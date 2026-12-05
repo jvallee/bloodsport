@@ -73,3 +73,73 @@ test('8.1.2: a loss in close rounds is not called "an even fight" when the fight
   assert.match(text, /close/i);
   assert.match(text, /5\d%/);
 });
+
+// Personal requests must fit what actually happened (the seed-4242 playtest).
+
+test('8.1.2: Vaelen thanks you for the Fire Brazier when that is what you placed', async () => {
+  const { createRun } = await import('../src/run.js');
+  const { checkWants } = await import('../src/run/questsEngine.js');
+  const run = createRun(4242, { companions: ['elf'] });
+  const elf = run.roster.find((f) => f.coreId === 'elf');
+  run.talk = []; run.talkLater = [];
+  elf.want = { id: 'room', coreWantId: 'elf_whetstone', label: 'x', goal: 'x', key: 'whetstone', item: 'Whetstone Rack', since: 0, until: 8 };
+  elf.decor.fireBrazier = 1;
+  checkWants(run);
+  const said = JSON.stringify([...run.talk, ...(run.talkLater ?? [])]);
+  assert.match(said, /brazier/i, 'the thanks names the brazier');
+  assert.doesNotMatch(said, /whetstone|oil-stone/i, 'and not a whetstone that was never placed');
+});
+
+test('8.1.2: Vaelen only asks about Tarek once Tarek is in the house; otherwise she asks for a clean win', async () => {
+  const { createRun, draftCompanion } = await import('../src/run.js');
+  const { coreWantText } = await import('../src/dialogueTrees.js');
+  const { CORE_WANTS } = await import('../src/dialogueTrees.js');
+  const def = CORE_WANTS.elf.find((w) => w.id === 'elf_bond_basa');
+  const run = createRun(4243, { companions: ['elf'] });
+  const elf = run.roster.find((f) => f.coreId === 'elf');
+  for (const key of ['ask', 'label', 'goal']) assert.doesNotMatch(coreWantText(def, key, run, elf), /Tarek/, `alone, the ${key} doesn't mention Tarek`);
+  assert.match(coreWantText(def, 'ask', run, elf), /scratch|clean|unmarked|uninjured/i);
+  // Without a bond, the thanks is for the clean win, not for Tarek's fish.
+  assert.doesNotMatch(coreWantText(def, 'thanks', run, elf), /Tarek handed/);
+  const both = createRun(4244, { companions: ['elf', 'basa'] });
+  const elf2 = both.roster.find((f) => f.coreId === 'elf');
+  const tarek = both.roster.find((f) => f.coreId === 'basa');
+  assert.match(coreWantText(def, 'ask', both, elf2), /Tarek/);
+  elf2.bond = { id: tarek.id, coreId: 'basa' };
+  const thanks = coreWantText(def, 'thanks', both, elf2);
+  assert.match(thanks, /Tarek/);
+  assert.doesNotMatch(thanks, /Not a scratch/, 'a friendship is not thanked as a clean win');
+  assert.ok(draftCompanion);
+});
+
+test('8.1.2: a request already met before it comes up is settled, not asked; the chain moves on', async () => {
+  const { createRun, resolveDialogueTree } = await import('../src/run.js');
+  const { checkWants } = await import('../src/run/questsEngine.js');
+  const { getHubTopics, CORE_WANTS } = await import('../src/dialogueTrees.js');
+  const run = createRun(4245, { companions: ['elf'] });
+  const elf = run.roster.find((f) => f.coreId === 'elf');
+  delete elf.want;
+  elf.dialogue.wantChain = { index: 3, completed: ['elf_whetstone', 'elf_bond_basa', 'elf_gallery_or_liaison'], refused: [] };
+  elf.titles = [{ tier: 1 }, { tier: 2 }, { tier: 3 }];
+  assert.ok(!getHubTopics(run, elf).some((t) => t.id === 'want_asked_elf_imperial_champion'), 'a triple Champion is not asked to become Champion');
+  checkWants(run);
+  assert.ok(elf.dialogue.wantChain.completed.includes('elf_imperial_champion'), 'the met request counts as done');
+  assert.ok(!elf.want);
+  assert.equal(CORE_WANTS.elf.length, 4);
+  assert.ok(resolveDialogueTree);
+});
+
+test('8.1.2: the friendship requests never talk about a companion who is not in the house', async () => {
+  const { createRun } = await import('../src/run.js');
+  const { coreWantText, CORE_WANTS } = await import('../src/dialogueTrees.js');
+  const cases = [['elf', 'elf_bond_basa', 'basa', /Tarek/], ['basa', 'basa_bond_elf', 'elf', /her cloak|marble colonnade|still holds her chin/]];
+  for (const [who, wantId, partner, absentRe] of cases) {
+    const def = CORE_WANTS[who].find((w) => w.id === wantId);
+    const alone = createRun(4246, { companions: [who] });
+    const f = alone.roster.find((x) => x.coreId === who);
+    for (const key of ['ask', 'sulk', 'thanks']) assert.doesNotMatch(coreWantText(def, key, alone, f), absentRe, `${wantId} ${key} alone`);
+    const together = createRun(4247, { companions: [who, partner] });
+    const g = together.roster.find((x) => x.coreId === who);
+    assert.notEqual(coreWantText(def, 'ask', together, g), coreWantText(def, 'ask', alone, f));
+  }
+});

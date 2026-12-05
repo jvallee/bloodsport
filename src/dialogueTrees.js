@@ -334,6 +334,15 @@ export function evaluateKeepsake(a, b) {
 
 // ---------- Predetermined 4-Stage Personal Request Chains (CORE_WANTS) — PLACEHOLDER ----------
 
+// 8.1.2: a request's words can depend on the career (who is in the house, which piece was placed). Any of
+// label, goal, ask, thanks or sulk may be a function of (run, f); coreWantText resolves it.
+const inHouse = (run, coreId) => Boolean(run?.roster?.some((x) => x.coreId === coreId));
+const bondedTo = (run, f, coreId) => Boolean(f?.bond && (f.bond.coreId === coreId || run?.roster?.some((x) => x.id === f.bond.id && x.coreId === coreId)));
+export function coreWantText(item, key, run, f) {
+  const v = item?.[key];
+  return typeof v === 'function' ? v(run, f) : v;
+}
+
 export const CORE_WANTS = {
   unit91: [
     {
@@ -418,12 +427,21 @@ export const CORE_WANTS = {
       id: 'basa_bond_elf',
       stage: 3,
       title: 'Keep the Elf Alive',
-      label: 'Bond with Vaelen (or build an Oracle)',
-      goal: 'Make Tarek friends with Vaelen, or build an Oracle on the estate',
+      label: (run) => (inHouse(run, 'elf') ? 'Bond with Vaelen (or build an Oracle)' : 'Bring in Vaelen and bond, or build an Oracle'),
+      goal: (run) => (inHouse(run, 'elf') ? 'Make Tarek friends with Vaelen, or build an Oracle on the estate' : 'Recruit Vaelen and make Tarek friends with her, or build an Oracle'),
       weeks: 12,
-      ask: 'Vaelen still holds her chin like she\'s in a marble colonnade while the wolves circle her. My mother risked our whole village to hide her in our salt-shed for four months. Pair us in the ring, or build an Oracle so we aren\'t fighting blind.',
-      thanks: 'My head feels clearer knowing she isn\'t walking out there blind. My mother risked the whole village to keep her breathing; I wasn\'t about to waste that.',
-      sulk: 'You keep us fighting blind and separate, Lanista. My family\'s salt is still on her cloak.',
+      ask: (run) => (inHouse(run, 'elf')
+        ? 'Vaelen still holds her chin like she\'s in a marble colonnade while the wolves circle her. My mother risked our whole village to hide her in our salt-shed for four months. Pair us in the ring, or build an Oracle so we aren\'t fighting blind.'
+        // 8.1.2 PLACEHOLDER: Vaelen isn't here yet.
+        : 'My mother risked our whole village to hide an Elven girl in our salt-shed for four months. Vaelen, of the house that carved up my grandfathers. She\'s in Crassinus\'s cells now, and the wolves are circling. Bring her here and put us in the ring together, or build an Oracle so we aren\'t fighting blind.'),
+      thanks: (run, f) => (bondedTo(run, f, 'elf')
+        ? 'My head feels clearer knowing she isn\'t walking out there blind. My mother risked the whole village to keep her breathing; I wasn\'t about to waste that.'
+        // 8.1.2 PLACEHOLDER: the Oracle half of the request.
+        : 'The Oracle\'s smoke tells us who is coming and what they carry. We won\'t walk out there blind. My mother would say that\'s half a debt paid. She was always generous with fractions.'),
+      sulk: (run) => (inHouse(run, 'elf')
+        ? 'You keep us fighting blind and separate, Lanista. My family\'s salt is still on her cloak.'
+        // 8.1.2 PLACEHOLDER: the sulk when Vaelen isn't here.
+        : 'Still blind, and she\'s still in the cells. My mother didn\'t risk the village so the girl could rot in Crassinus\'s keeping.'),
       test: (run, f) => Boolean(f?.bond && (f.bond.coreId === 'elf' || run?.roster?.some((x) => x.id === f.bond.id && x.coreId === 'elf'))) || Boolean(run?.buildings?.some((b) => b.type === 'oracle')),
     },
     {
@@ -554,7 +572,10 @@ export const CORE_WANTS = {
       item: 'Whetstone Rack',
       weeks: 8,
       ask: 'Prefect Crassinus put me on the sand with a borrowed iron blade and expects me dead by autumn. I\'d rather disappoint him. Put a Whetstone Rack in my cell, Lanista, or at least a proper Fire Brazier.',
-      thanks: 'A proper oil-stone. Listen to that draw along the steel. My father used to say you can tell a house\'s discipline by the sound of its whetstones before supper. Thank you.',
+      thanks: (run, f) => ((f?.decor?.whetstone ?? 0) > 0
+        ? 'A proper oil-stone. Listen to that draw along the steel. My father used to say you can tell a house\'s discipline by the sound of its whetstones before supper. Thank you.'
+        // 8.1.2 PLACEHOLDER: the brazier half of the request.
+        : 'A brazier with real coals. I can heat the edge and draw it true again, the way the smiths did in my father\'s camp. The cell smells of iron and charcoal now. Thank you.'),
       sulk: 'Notching my blade on courtyard gravel before a bout. If my grandmother could see me, she\'d die a second time. Perhaps that\'s for the best.',
       test: (run, f) => (f?.decor?.whetstone ?? 0) > 0 || (f?.decor?.fireBrazier ?? 0) > 0,
     },
@@ -562,12 +583,24 @@ export const CORE_WANTS = {
       id: 'elf_bond_basa',
       stage: 2,
       title: 'Repay the Salt-Debt',
-      label: 'Bond with Tarek (or win uninjured)',
-      goal: 'Make Vaelen friends with Tarek (or win a bout with Vaelen without taking an injury)',
+      // 8.1.2: before Tarek is in the house, she asks for the clean win alone.
+      label: (run) => (inHouse(run, 'basa') ? 'Bond with Tarek (or win uninjured)' : 'Win a bout without an injury'),
+      goal: (run) => (inHouse(run, 'basa')
+        ? 'Make Vaelen friends with Tarek (or win a bout with Vaelen without taking an injury)'
+        : 'Win a bout with Vaelen without taking an injury'),
       weeks: 12,
-      ask: 'Tarek won\'t look at me in the mess hall. His mother hid me for four months. My grandmother\'s house did what it did to his people. Neither of us knows which debt to mention first. Put us in the ring together, Lanista.',
-      thanks: 'Not a scratch taken, and afterwards Tarek handed me a strip of salted dried fish from his father\'s boats. Brine and smoke. I haven\'t tasted anything so good in five years.',
-      sulk: 'Tarek still walks to the other side of the well when I come down for water. A house divided by old ghosts won\'t survive the Silver brackets.',
+      ask: (run) => (inHouse(run, 'basa')
+        ? 'Tarek won\'t look at me in the mess hall. His mother hid me for four months. My grandmother\'s house did what it did to his people. Neither of us knows which debt to mention first. Put us in the ring together, Lanista.'
+        // 8.1.2 PLACEHOLDER: Tarek isn't here yet.
+        : 'A Basa woman on the salt coast hid me for four months, and her son is still out there somewhere. I can\'t repay her from a cell. What I can do is stop being the noble who gets carried. Let me win one clean, Lanista. Not a scratch.'),
+      // 8.1.2 PLACEHOLDER: one thanks for the friendship, one for the clean win (the old line mixed both).
+      thanks: (run, f) => (bondedTo(run, f, 'basa')
+        ? 'Tarek handed me a strip of salted dried fish from his father\'s boats after drills today. Brine and smoke. I haven\'t tasted anything so good in five years. Neither of us mentioned the debt. We didn\'t need to.'
+        : 'Not a scratch taken. I walked off the sand on my own feet and nobody had to carry me. Somewhere on the salt coast a woman would call that a start.'),
+      sulk: (run) => (inHouse(run, 'basa')
+        ? 'Tarek still walks to the other side of the well when I come down for water. A house divided by old ghosts won\'t survive the Silver brackets.'
+        // 8.1.2 PLACEHOLDER: the sulk when Tarek isn't here.
+        : 'Every bout I limp back through that gate. The salt-coast woman didn\'t hide me for four months so I could be carried.'),
       test: (run, f) => Boolean(f?.bond && (f.bond.coreId === 'basa' || run?.roster?.some((x) => x.id === f.bond.id && x.coreId === 'basa'))) || Boolean(run?.history?.some((h) => (h.week ?? 0) >= (f?.want?.since ?? 0) && h.fighterId === f?.id && h.won) && (f?.injuries?.length ?? 0) === 0),
     },
     {
@@ -1291,7 +1324,8 @@ export function getHubTopics(run, f) {
     });
   }
   const nextWant = nextCoreWant(run, f);
-  if (!f.want && nextWant) {
+  // 8.1.2: a request already met isn't asked (checkWants settles it).
+  if (!f.want && nextWant && !nextWant.test?.(run, f)) {
     const wId = nextWant.id;
     const alreadyQueued = queue.some((q) => normalizeSceneId(q?.id) === `want_asked_${wId}`);
     if (!alreadyQueued) {
@@ -2708,10 +2742,10 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
         id,
         coreId,
         fighter: f,
-        title: `Request Settled: ${item.title ?? item.label}`,
+        title: `Request Settled: ${item.title ?? coreWantText(item, 'label', run, f)}`,
         isQueued,
         leadText: `${fName} nods briefly. That old request is already settled.`,
-        fighterText: isCompleted ? item.thanks : item.sulk,
+        fighterText: coreWantText(item, isCompleted ? 'thanks' : 'sulk', run, f),
         choices: [
           {
             id: 'want_settled_ack',
@@ -2728,14 +2762,14 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
       id,
       coreId,
       fighter: f,
-      title: `Request: ${item.title ?? item.label}`,
+      title: `Request: ${item.title ?? coreWantText(item, 'label', run, f)}`,
       isQueued,
       leadText: `${fName} steps aside with you after morning roll-call.`,
-      fighterText: item.ask,
+      fighterText: coreWantText(item, 'ask', run, f),
       choices: [
         {
           id: 'accept_want',
-          label: `I'll see to it. (${item.goal})`,
+          label: `I'll see to it. (${coreWantText(item, 'goal', run, f)})`,
           effects: { trust: 5, morale: 4, acceptWant: item.id },
           responseSpeaker: 'narrator',
           responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`,
@@ -2757,10 +2791,10 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
       id,
       coreId,
       fighter: f,
-      title: `Fulfilled: ${item.title ?? item.label}`,
+      title: `Fulfilled: ${item.title ?? coreWantText(item, 'label', run, f)}`,
       isQueued,
       leadText: `${fName} seeks you out. The request has been met.`,
-      fighterText: item.thanks,
+      fighterText: coreWantText(item, 'thanks', run, f),
       choices: [
         {
           id: 'welcome_want_done',
@@ -2779,10 +2813,10 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
     id,
     coreId,
     fighter: f,
-    title: `Unfulfilled Request: ${item.title ?? item.label}`,
+    title: `Unfulfilled Request: ${item.title ?? coreWantText(item, 'label', run, f)}`,
     isQueued,
     leadText: `${fName} stands stiffly in the yard. The request went unmet.`,
-    fighterText: item.sulk,
+    fighterText: coreWantText(item, 'sulk', run, f),
     choices: [
       {
         id: 'apologise_want_refused',
@@ -4312,8 +4346,8 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
       fighter.want = {
         id: def.key ? 'room' : def.id,
         coreWantId: def.id,
-        label: def.label,
-        goal: def.goal,
+        label: coreWantText(def, 'label', run, fighter),
+        goal: coreWantText(def, 'goal', run, fighter),
         key: def.key ?? null,
         item: def.item ?? null,
         since: run?.week ?? 0,

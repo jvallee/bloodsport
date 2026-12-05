@@ -6,6 +6,7 @@ What changed from version to version, newest first. Each frozen version can stil
 
 - **The cousin in the cells is family now.** He is the same kind as the fighter who asks for him. A human's cousin used to come out of the cells as an Android with an Android's past. Once you've bought him out, the plea "There isn't much time" no longer plays afterwards.
 - **Fight numbers agree with each other.** In a fight, the Speed badge now shows this round's Speed (tactics, items, injuries and the rest), so it matches the round's sums. Before Round 1 the Power Delta gauge shows the real Power gap instead of 0. The round's chance is labelled with its round ("Round 3 chance"), and a close loss is described as close rounds, with the odds, instead of "an even fight".
+- **Personal requests fit what happened.** Vaelen thanks you for the Fire Brazier when that's what you placed, not a whetstone. She and Tarek only talk about each other once both are in the house; until then they ask for something they can actually get. A companion is no longer asked to do something they've already done (a three-time Champion asked to become Champion): the request counts as done, with the usual thanks and reward, and their next request can follow.
 - **Text client:** the career's ending scene now plays (the coup, the Grand victory, the execution, and the rest), as it does on the page. The header no longer promises tournaments after the career has ended.
 
 ## 8.1.1 (2026-12-05): fixes from the 8.1 review and playtest

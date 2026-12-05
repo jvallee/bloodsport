@@ -1,6 +1,6 @@
 # Text to rewrite in your voice
 
-Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-11-28, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
+Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-12-05, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
 
 **How to edit**
 - **Keep anything in `${...}` or `{f}`-style braces exactly as it is.** Those are filled in by the game:
@@ -458,7 +458,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 | [src/narrate.js:242](../src/narrate.js#L242) | `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.` |
 | [src/narrate.js:235](../src/narrate.js#L235) | 'You saved your fighter. Heal them in the Medbay before the next bout.' |
 | [src/narrate.js:239](../src/narrate.js#L239) | `${you} was the stronger fighter (Delta +${Math.round(avg)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
-| [src/narrate.js:243](../src/narrate.js#L243) | 'An even fight that went the other way. Small edges add up: training, decor and fighting rested.' |
+| [src/narrate.js:244](../src/narrate.js#L244) | 'An even fight that went the other way. Small edges add up: training, decor and fighting rested.' |
 
 ## 8. The crowd's verdict (thumbs up or down) and fight-screen lines
 
@@ -476,7 +476,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 | [src/ui/fightView.js:211](../src/ui/fightView.js#L211) | const kill = blood ? `+${MERCY.killRenown + MERCY.crowdRenown} Renown, +${MERCY.crowdMorale} Morale, a kill (the crowd agrees)` : `+${MERCY.killRenown + MERCY.infamyRenown} Renown (infamy), a kill${m.house ? `; ${house} will swear a feud` : ''}` |
 | [src/ui/fightView.js:344](../src/ui/fightView.js#L344) | const pre = mortalDanger(m.a) ? `⚠ MORTAL DANGER from the first round: ${esc(m.a.f.name)} enters with ${effectiveInjuries(m.a.f)} injur${effectiveInjuries(m.a.f) === 1 ? 'y' : 'ies'}. Losing Round 1: about ${Math.round(deathRisk(m) * 100)}% chance of death. Capitulating is only possible between rounds.` : '' |
 | [src/ui/fightView.js:348](../src/ui/fightView.js#L348) | const alert = danger ? `⚠ MORTAL DANGER: ${esc(m.a.f.name)} has ${effectiveInjuries(m.a.f)} injur${effectiveInjuries(m.a.f) === 1 ? 'y' : 'ies'} and can die if they lose the next round. Fighting on: about ${Math.round(deathRisk(m) * 100)}% chance of death this round${canThrowTowel(m) ? '' : ' (and the Emperor forbids capitulating)'}.` : '' |
-| [src/ui/fightView.js:420](../src/ui/fightView.js#L420) | ${last ? `Your round chance ${fmtPct(last.win.chance)}${animate ? `Steel meets steel…` : ''}${roundBanner(m, last, reveal)}` : 'The crowd roars. Three rounds; first to two wins.'} |
+| [src/ui/fightView.js:421](../src/ui/fightView.js#L421) | ${last ? `Your round chance ${fmtPct(last.win.chance)}${animate ? `Steel meets steel…` : ''}${roundBanner(m, last, reveal)}` : 'The crowd roars. Three rounds; first to two wins.'} |
 
 ## 9. The house log (read all the time)
 
@@ -485,8 +485,8 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 | Where | Text |
 |---|---|
 | [src/run/weekly.js:114](../src/run/weekly.js#L114) | `You take charge of a bottom-tier Ludus in ${arenaName(1)}.` |
-| [src/run/roster.js:397](../src/run/roster.js#L397) | `${fighter.name} joins the Ludus.` |
-| [src/run/roster.js:417](../src/run/roster.js#L417) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
+| [src/run/roster.js:402](../src/run/roster.js#L402) | `${fighter.name} joins the Ludus.` |
+| [src/run/roster.js:422](../src/run/roster.js#L422) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
 | [src/run/helpers.js:369](../src/run/helpers.js#L369) | `${f.name} leaves the Medbay fully healed.`, 'good' |
 | [src/run/weekly.js:250](../src/run/weekly.js#L250) | `${f.name} is overtrained (Stress ${f.stress}). Rest them before a fight.`, 'warn' |
 | [src/run/weekly.js:251](../src/run/weekly.js#L251) | `${f.name} is mutinous and refuses to fight.`, 'bad' |
@@ -501,9 +501,9 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 | [src/run/weekly.js:388](../src/run/weekly.js#L388) | `You can't pay the ${due} Gold tribute. The Emperor takes what you have, and remembers.`, 'bad' |
 | [src/run/helpers.js:414](../src/run/helpers.js#L414) | `Imperial Favour ${delta > 0 ? '+' : ''}${delta} (${why}): now ${run.favor}.`, delta > 0 ? 'good' : 'bad' |
 | [src/run/helpers.js:325](../src/run/helpers.js#L325) | `${f.name} reaches level ${f.level}! Choose a perk.`, 'event' |
-| [src/run/roster.js:1239](../src/run/roster.js#L1239) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
-| [src/run/roster.js:1352](../src/run/roster.js#L1352) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
-| [src/run/roster.js:1378](../src/run/roster.js#L1378) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
+| [src/run/roster.js:1244](../src/run/roster.js#L1244) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
+| [src/run/roster.js:1357](../src/run/roster.js#L1357) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
+| [src/run/roster.js:1383](../src/run/roster.js#L1383) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
 | [src/run/tournaments.js:385](../src/run/tournaments.js#L385) | `You skip ${bout.name}: +${ECONOMY.skipGold} Gold, and the roster rests.` |
 | [src/run/tournaments.js:923](../src/run/tournaments.js#L923) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${summary.mark}: ${marks.at(-1).desc}`, 'event' |
 | [src/run/tournaments.js:513](../src/run/tournaments.js#L513) | `The crowd boos ${fighter.name}, a champion of this arena picking on its newcomers.`, 'warn' |
@@ -718,8 +718,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/data.js:279](../src/data.js#L279) | revenant: { name: 'Revenant', basePower: 5, traits: ['deathless', 'graveChill', 'cinderHeart'], exotic: true }, |
 | [src/data.js:504](../src/data.js#L504) | vulcan: { unique: true, name: 'Unnatural Temple of Vulcan', dept: 'medical', icon: 'forge', cost: [10, 16], req: [2, 3], per: [4, 12], effect: (n) => `Raises a fighter killed in the arena as a Revenant, up to ${n} weeks after their death`, extra: (lv) => (lv >= 2 ? 'Revenants come back with all their strength' : 'Revenants come back with 1 less Power') }, |
 | [src/codex.js:40](../src/codex.js#L40) | 'kind:revenant': 'A gladiator denied the quiet of Hades and carried to the Unnatural Temple of Vulcan. The smith-god\'s priests rebuild them in brass and stitched flesh. They remember every fight, and feel nothing at all.', |
-| [src/run/roster.js:989](../src/run/roster.js#L989) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
-| [src/run/roster.js:990](../src/run/roster.js#L990) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
+| [src/run/roster.js:994](../src/run/roster.js#L994) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
+| [src/run/roster.js:995](../src/run/roster.js#L995) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
 | [src/ui/views.js:1053](../src/ui/views.js#L1053) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
 | [src/ui/views.js:1054](../src/ui/views.js#L1054) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
 
@@ -874,7 +874,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/ui/fightView.js:417](../src/ui/fightView.js#L417) | ${m.a.f.risen && !m.rounds?.length ? `<div class="sub chant">📣 The crowd remembers ${esc(m.a.f.name)}. They chant the name they buried: +${HYPE.risen} hype.</div>` : ''} |
+| [src/ui/fightView.js:418](../src/ui/fightView.js#L418) | ${m.a.f.risen && !m.rounds?.length ? `<div class="sub chant">📣 The crowd remembers ${esc(m.a.f.name)}. They chant the name they buried: +${HYPE.risen} hype.</div>` : ''} |
 | [src/run/tournaments.js:617](../src/run/tournaments.js#L617) | `Fought again, back from the dead. The crowd chanted their name.` |
 | [src/run/tournaments.js:618](../src/run/tournaments.js#L618) | `The crowd chants ${fighter.name}'s name: the dead fighter walks the sand again.`, 'event' |
 
@@ -957,10 +957,10 @@ Version 6's new words. Rules text (numbers) must stay accurate; names and flavou
 | [src/data.js:368](../src/data.js#L368) | Spiky Bed: No comfort at all; shapes a Melancholic temper. A win taken with even one wound makes them Battle-Hardened (usually it takes two). |
 | [src/data.js:369](../src/data.js#L369) | Skull Rack: A little comfort; shapes a Choleric temper. A severe wound scars them Enraged, never Afeared. |
 | [src/data.js:373](../src/data.js#L373) | Wine Amphora: Plenty of comfort; shapes a Sanguine temper. The crowd warms to them: each fight starts with +5 Hype. |
-| [src/run/roster.js:624](../src/run/roster.js#L624) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
-| [src/run/roster.js:625](../src/run/roster.js#L625) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
-| [src/run/roster.js:635](../src/run/roster.js#L635) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
-| [src/run/roster.js:637](../src/run/roster.js#L637) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
+| [src/run/roster.js:629](../src/run/roster.js#L629) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
+| [src/run/roster.js:630](../src/run/roster.js#L630) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
+| [src/run/roster.js:640](../src/run/roster.js#L640) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
+| [src/run/roster.js:642](../src/run/roster.js#L642) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
 | [src/run/tournaments.js:639](../src/run/tournaments.js#L639) | Story: 'Won wounded, then slept the night on spikes, and woke Battle-Hardened.' |
 | [src/ui/views.js](../src/ui/views.js) `temperNote`, `temperLine` | "Already Choleric: keeps them so." / "Would make them … after 4 weeks as the room's main Temperament piece (2/4 so far)." / "Temper: …. Turning …: 2/4 weeks." / "Temperament tied: no piece leads, so their temper holds." |
 | [src/ui/components.js](../src/ui/components.js) `fighterCard` | The drift chip "→ 🌙 2/4" and its tooltip "Their room is changing their temper: …". |
@@ -1093,78 +1093,78 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | Where | Text |
 |---|---|
 | [src/dialogueTrees.js:335](../src/dialogueTrees.js#L335) | // ---------- Predetermined 4-Stage Personal Request Chains (CORE_WANTS) — PLACEHOLDER ---------- |
-| [src/dialogueTrees.js:348](../src/dialogueTrees.js#L348) | ask: 'Lanista. The humans in the next cells shout in their sleep. I have stopped expecting otherwise. I would like a Rock Garden. It is the nearest thing here to quiet.', |
-| [src/dialogueTrees.js:360](../src/dialogueTrees.js#L360) | ask: 'The other unit, Solace-4. His Crucible spike is loud, and none of the humans here know how to read his visor. Pair us on the card or bring him into the house. He needs someone who remembers the old ways.', |
-| [src/dialogueTrees.js:372](../src/dialogueTrees.js#L372) | ask: 'Skin tears easily. Every time I take a glancing cut, someone has to stitch me like a torn grain sack. Issue me proper metal plating, armour or an augment.', |
-| [src/dialogueTrees.js:384](../src/dialogueTrees.js#L384) | ask: 'The palace smiths who broke my foster-brothers sit in the Coliseum gallery, taking notes. Put me in the Final, Lanista. Let them watch someone without a single servo beat their prize butcher.', |
-| [src/dialogueTrees.js:400](../src/dialogueTrees.js#L400) | ask: 'The dust in this yard gets behind my teeth and makes me think in high Imperial Latin. I hate thinking in Latin. Put a Bathhouse basin in my cell, Lanista. Moving water is the only thing that shuts my head up.', |
-| [src/dialogueTrees.js:412](../src/dialogueTrees.js#L412) | ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse while there\'s coin in the chest, and send relief south.', |
-| [src/dialogueTrees.js:424](../src/dialogueTrees.js#L424) | ask: 'Vaelen still holds her chin like she\'s in a marble colonnade while the wolves circle her. My mother risked our whole village to hide her in our salt-shed for four months. Pair us in the ring, or build an Oracle so we aren\'t fighting blind.', |
-| [src/dialogueTrees.js:436](../src/dialogueTrees.js#L436) | ask: 'Every patrician in the stands thinks a Basa wins by blind animal rage, and every Elven remnant thinks we only stand upright because their grandfathers carved our skulls open. Put me in the Final. Let me beat their finest duellist my own way.', |
-| [src/dialogueTrees.js:452](../src/dialogueTrees.js#L452) | ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. The crowd should know what colours to look for. So should my brothers.', |
-| [src/dialogueTrees.js:464](../src/dialogueTrees.js#L464) | ask: 'My second brother just made optio in the Third Frontier Cohort. Mother sent me a pressing of his laurel. I won\'t be the only son of Clan Varg without a title at the winter feast. Let me take the Championship.', |
-| [src/dialogueTrees.js:476](../src/dialogueTrees.js#L476) | ask: 'A son of Clan Varg doesn\'t just bleed for the Principate. We sit in its councils. Build a Patron Lounge and host the senators, Lanista. Let Senator Pollio see a proper fighter.', |
-| [src/dialogueTrees.js:488](../src/dialogueTrees.js#L488) | ask: 'The high coliseums. My grandfather took the citizenship oath on those steps when Silbannacus adopted the Rim Clans. Put me on the high sand, Lanista. Win or die, I want the court to see how a fourth son fights.', |
-| [src/dialogueTrees.js:504](../src/dialogueTrees.js#L504) | ask: 'Lanista. To make room for the Crucible spike, the palace smiths wrote over years of what I had kept. Please place a Bird in my quarters. I would like to keep something small and alive that is not trying to hurt me.', |
-| [src/dialogueTrees.js:516](../src/dialogueTrees.js#L516) | ask: 'Every time I step onto the sand, the spike in my neck offers a dozen ways to finish a beaten fighter. Let me win cleanly and spare them, Lanista. A machine does not need to obey the worst part of its own iron.', |
-| [src/dialogueTrees.js:528](../src/dialogueTrees.js#L528) | ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room, or let me stand beside Unit-91, and I will show them otherwise.', |
-| [src/dialogueTrees.js:540](../src/dialogueTrees.js#L540) | ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not enough to fool the arena inspectors, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.', |
-| [src/dialogueTrees.js:556](../src/dialogueTrees.js#L556) | ask: 'Prefect Crassinus put me on the sand with a borrowed iron blade and expects me dead by autumn. I\'d rather disappoint him. Put a Whetstone Rack in my cell, Lanista, or at least a proper Fire Brazier.', |
-| [src/dialogueTrees.js:568](../src/dialogueTrees.js#L568) | ask: 'Tarek won\'t look at me in the mess hall. His mother hid me for four months. My grandmother\'s house did what it did to his people. Neither of us knows which debt to mention first. Put us in the ring together, Lanista.', |
-| [src/dialogueTrees.js:580](../src/dialogueTrees.js#L580) | ask: 'Half the people I shared a bread-crust with in the holding cells were clerks, couriers, and deserters who asked the wrong questions. Build a Liaison or a Whispering Gallery so we can pull them out.', |
-| [src/dialogueTrees.js:592](../src/dialogueTrees.js#L592) | ask: 'When they strangled my father, Legate Vane had the name "Aethelgard" chiselled off the arch by the barracks gate. Put me in the Final, Lanista. By Imperial law, the Champion\'s full name must be carved into the winners\' marble.', |
+| [src/dialogueTrees.js:357](../src/dialogueTrees.js#L357) | ask: 'Lanista. The humans in the next cells shout in their sleep. I have stopped expecting otherwise. I would like a Rock Garden. It is the nearest thing here to quiet.', |
+| [src/dialogueTrees.js:369](../src/dialogueTrees.js#L369) | ask: 'The other unit, Solace-4. His Crucible spike is loud, and none of the humans here know how to read his visor. Pair us on the card or bring him into the house. He needs someone who remembers the old ways.', |
+| [src/dialogueTrees.js:381](../src/dialogueTrees.js#L381) | ask: 'Skin tears easily. Every time I take a glancing cut, someone has to stitch me like a torn grain sack. Issue me proper metal plating, armour or an augment.', |
+| [src/dialogueTrees.js:393](../src/dialogueTrees.js#L393) | ask: 'The palace smiths who broke my foster-brothers sit in the Coliseum gallery, taking notes. Put me in the Final, Lanista. Let them watch someone without a single servo beat their prize butcher.', |
+| [src/dialogueTrees.js:409](../src/dialogueTrees.js#L409) | ask: 'The dust in this yard gets behind my teeth and makes me think in high Imperial Latin. I hate thinking in Latin. Put a Bathhouse basin in my cell, Lanista. Moving water is the only thing that shuts my head up.', |
+| [src/dialogueTrees.js:421](../src/dialogueTrees.js#L421) | ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse while there\'s coin in the chest, and send relief south.', |
+| [src/dialogueTrees.js:434](../src/dialogueTrees.js#L434) | ask: 'Vaelen still holds her chin like she\'s in a marble colonnade while the wolves circle her. My mother risked our whole village to hide her in our salt-shed for four months. Pair us in the ring, or build an Oracle so we aren\'t fighting blind.', |
+| [src/dialogueTrees.js:454](../src/dialogueTrees.js#L454) | ask: 'Every patrician in the stands thinks a Basa wins by blind animal rage, and every Elven remnant thinks we only stand upright because their grandfathers carved our skulls open. Put me in the Final. Let me beat their finest duellist my own way.', |
+| [src/dialogueTrees.js:470](../src/dialogueTrees.js#L470) | ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. The crowd should know what colours to look for. So should my brothers.', |
+| [src/dialogueTrees.js:482](../src/dialogueTrees.js#L482) | ask: 'My second brother just made optio in the Third Frontier Cohort. Mother sent me a pressing of his laurel. I won\'t be the only son of Clan Varg without a title at the winter feast. Let me take the Championship.', |
+| [src/dialogueTrees.js:494](../src/dialogueTrees.js#L494) | ask: 'A son of Clan Varg doesn\'t just bleed for the Principate. We sit in its councils. Build a Patron Lounge and host the senators, Lanista. Let Senator Pollio see a proper fighter.', |
+| [src/dialogueTrees.js:506](../src/dialogueTrees.js#L506) | ask: 'The high coliseums. My grandfather took the citizenship oath on those steps when Silbannacus adopted the Rim Clans. Put me on the high sand, Lanista. Win or die, I want the court to see how a fourth son fights.', |
+| [src/dialogueTrees.js:522](../src/dialogueTrees.js#L522) | ask: 'Lanista. To make room for the Crucible spike, the palace smiths wrote over years of what I had kept. Please place a Bird in my quarters. I would like to keep something small and alive that is not trying to hurt me.', |
+| [src/dialogueTrees.js:534](../src/dialogueTrees.js#L534) | ask: 'Every time I step onto the sand, the spike in my neck offers a dozen ways to finish a beaten fighter. Let me win cleanly and spare them, Lanista. A machine does not need to obey the worst part of its own iron.', |
+| [src/dialogueTrees.js:546](../src/dialogueTrees.js#L546) | ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room, or let me stand beside Unit-91, and I will show them otherwise.', |
+| [src/dialogueTrees.js:558](../src/dialogueTrees.js#L558) | ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not enough to fool the arena inspectors, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.', |
+| [src/dialogueTrees.js:574](../src/dialogueTrees.js#L574) | ask: 'Prefect Crassinus put me on the sand with a borrowed iron blade and expects me dead by autumn. I\'d rather disappoint him. Put a Whetstone Rack in my cell, Lanista, or at least a proper Fire Brazier.', |
+| [src/dialogueTrees.js:593](../src/dialogueTrees.js#L593) | ask: 'Tarek won\'t look at me in the mess hall. His mother hid me for four months. My grandmother\'s house did what it did to his people. Neither of us knows which debt to mention first. Put us in the ring together, Lanista.', |
+| [src/dialogueTrees.js:613](../src/dialogueTrees.js#L613) | ask: 'Half the people I shared a bread-crust with in the holding cells were clerks, couriers, and deserters who asked the wrong questions. Build a Liaison or a Whispering Gallery so we can pull them out.', |
+| [src/dialogueTrees.js:625](../src/dialogueTrees.js#L625) | ask: 'When they strangled my father, Legate Vane had the name "Aethelgard" chiselled off the arch by the barracks gate. Put me in the Final, Lanista. By Imperial law, the Champion\'s full name must be carved into the winners\' marble.', |
 
 **`CORE_BOND_TREES` (all 10 unique Core 5 ↔ Core 5 friendship dialogues)**
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:611](../src/dialogueTrees.js#L611) | // ---------- All 10 Unique Core 5 <-> Core 5 Friendship Dialogues (CORE_BOND_TREES) — PLACEHOLDER ---------- |
-| [src/dialogueTrees.js:624](../src/dialogueTrees.js#L624) | title: 'Salt in the Soup', |
-| [src/dialogueTrees.js:655](../src/dialogueTrees.js#L655) | title: 'Children of the Ephemeral Choir', |
-| [src/dialogueTrees.js:686](../src/dialogueTrees.js#L686) | title: 'Blades Across the Divide', |
-| [src/dialogueTrees.js:710](../src/dialogueTrees.js#L710) | title: 'The Scholar and the Fourth Son', |
-| [src/dialogueTrees.js:733](../src/dialogueTrees.js#L733) | title: 'The Unwanted Gifts', |
-| [src/dialogueTrees.js:756](../src/dialogueTrees.js#L756) | title: 'The Moth', |
-| [src/dialogueTrees.js:779](../src/dialogueTrees.js#L779) | title: 'The Honest Sound', |
-| [src/dialogueTrees.js:802](../src/dialogueTrees.js#L802) | title: 'Two Exiles', |
-| [src/dialogueTrees.js:825](../src/dialogueTrees.js#L825) | title: 'Thirty Strikes', |
-| [src/dialogueTrees.js:848](../src/dialogueTrees.js#L848) | title: 'Prisoners of Two Wars', |
+| [src/dialogueTrees.js:644](../src/dialogueTrees.js#L644) | // ---------- All 10 Unique Core 5 <-> Core 5 Friendship Dialogues (CORE_BOND_TREES) — PLACEHOLDER ---------- |
+| [src/dialogueTrees.js:657](../src/dialogueTrees.js#L657) | title: 'Salt in the Soup', |
+| [src/dialogueTrees.js:688](../src/dialogueTrees.js#L688) | title: 'Children of the Ephemeral Choir', |
+| [src/dialogueTrees.js:719](../src/dialogueTrees.js#L719) | title: 'Blades Across the Divide', |
+| [src/dialogueTrees.js:743](../src/dialogueTrees.js#L743) | title: 'The Scholar and the Fourth Son', |
+| [src/dialogueTrees.js:766](../src/dialogueTrees.js#L766) | title: 'The Unwanted Gifts', |
+| [src/dialogueTrees.js:789](../src/dialogueTrees.js#L789) | title: 'The Moth', |
+| [src/dialogueTrees.js:812](../src/dialogueTrees.js#L812) | title: 'The Honest Sound', |
+| [src/dialogueTrees.js:835](../src/dialogueTrees.js#L835) | title: 'Two Exiles', |
+| [src/dialogueTrees.js:858](../src/dialogueTrees.js#L858) | title: 'Thirty Strikes', |
+| [src/dialogueTrees.js:881](../src/dialogueTrees.js#L881) | title: 'Prisoners of Two Wars', |
 
 **Per-milestone, estate-staff & hub scene builders (16 `// PLACEHOLDER` markers + sample lines)**
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:1456](../src/dialogueTrees.js#L1456) | // ---------- Per-Milestone Scene Generators — PLACEHOLDER ---------- |
-| [src/dialogueTrees.js:1458](../src/dialogueTrees.js#L1458) | // PLACEHOLDER: First fight scenes for the designer. |
-| [src/dialogueTrees.js:1468](../src/dialogueTrees.js#L1468) | lead: `In the yard basin, ${f.name} scrubs arena sand from her knuckles with cold water. She does not look up when your shadow falls across the stone.`, |
-| [src/dialogueTrees.js:1654](../src/dialogueTrees.js#L1654) | // PLACEHOLDER: Progressive 3-stage stuck-on-tier scenes for the designer. |
-| [src/dialogueTrees.js:1667](../src/dialogueTrees.js#L1667) | 1: `Months now in ${aMid}, Lanista. In the war, attacking the same wall a third time was called a fault. I don't mind. I only want to know whether you've noticed.`, |
-| [src/dialogueTrees.js:1775](../src/dialogueTrees.js#L1775) | // PLACEHOLDER: Per-tier tournament win and loss scenes for the designer. |
-| [src/dialogueTrees.js:1786](../src/dialogueTrees.js#L1786) | 1: 'Cheap iron and unwashed crowds throwing turnip rinds. At least the purse buys clean oil and suture thread.', |
-| [src/dialogueTrees.js:1920](../src/dialogueTrees.js#L1920) | // PLACEHOLDER: Crowned Champion scenes for the designer. |
-| [src/dialogueTrees.js:1927](../src/dialogueTrees.js#L1927) | unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`, |
-| [src/dialogueTrees.js:1961](../src/dialogueTrees.js#L1961) | // PLACEHOLDER: Peer Crowned scenes for the designer. |
-| [src/dialogueTrees.js:1972](../src/dialogueTrees.js#L1972) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`, |
-| [src/dialogueTrees.js:2031](../src/dialogueTrees.js#L2031) | // PLACEHOLDER: Imperial Summons scenes for the designer. |
-| [src/dialogueTrees.js:2041](../src/dialogueTrees.js#L2041) | unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.', |
-| [src/dialogueTrees.js:2206](../src/dialogueTrees.js#L2206) | // PLACEHOLDER: Three-tier palace suspicion warning scenes for the designer. |
-| [src/dialogueTrees.js:2216](../src/dialogueTrees.js#L2216) | unit91: 'The water-seller opposite our gate has changed shift three times in two days, and none of the replacements know how to carry a yoke. Someone is counting who comes and goes.', |
-| [src/dialogueTrees.js:2386](../src/dialogueTrees.js#L2386) | // PLACEHOLDER: Rebellion call, betrayal, and courtyard schism scenes for the designer. |
-| [src/dialogueTrees.js:2400](../src/dialogueTrees.js#L2400) | title: 'Clash in the Courtyard: The Eagle and the Chain', |
-| [src/dialogueTrees.js:2547](../src/dialogueTrees.js#L2547) | // PLACEHOLDER: Estate building and room decor / keepsake reaction scenes for the designer. |
-| [src/dialogueTrees.js:2558](../src/dialogueTrees.js#L2558) | unit91: 'A Temple of Hades under the flagstones. Expensive, Lanista, and far cleaner than Vulcan\'s butchers.', |
-| [src/dialogueTrees.js:2684](../src/dialogueTrees.js#L2684) | // PLACEHOLDER: Personal request ask / fulfilled / refused wrapper scenes for the designer. |
-| [src/dialogueTrees.js:2693](../src/dialogueTrees.js#L2693) | title: ctx?.label ?? f?.want?.label ?? 'A Personal Request', |
-| [src/dialogueTrees.js:2803](../src/dialogueTrees.js#L2803) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
-| [src/dialogueTrees.js:2824](../src/dialogueTrees.js#L2824) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
-| [src/dialogueTrees.js:2889](../src/dialogueTrees.js#L2889) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
-| [src/dialogueTrees.js:2904](../src/dialogueTrees.js#L2904) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
-| [src/dialogueTrees.js:2979](../src/dialogueTrees.js#L2979) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
-| [src/dialogueTrees.js:2985](../src/dialogueTrees.js#L2985) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
-| [src/dialogueTrees.js:3060](../src/dialogueTrees.js#L3060) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
-| [src/dialogueTrees.js:3075](../src/dialogueTrees.js#L3075) | title: 'Trainer Room · Post Vacant', |
-| [src/dialogueTrees.js:3621](../src/dialogueTrees.js#L3621) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
-| [src/dialogueTrees.js:3635](../src/dialogueTrees.js#L3635) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
+| [src/dialogueTrees.js:1492](../src/dialogueTrees.js#L1492) | // ---------- Per-Milestone Scene Generators — PLACEHOLDER ---------- |
+| [src/dialogueTrees.js:1494](../src/dialogueTrees.js#L1494) | // PLACEHOLDER: First fight scenes for the designer. |
+| [src/dialogueTrees.js:1504](../src/dialogueTrees.js#L1504) | lead: `In the yard basin, ${f.name} scrubs arena sand from her knuckles with cold water. She does not look up when your shadow falls across the stone.`, |
+| [src/dialogueTrees.js:1690](../src/dialogueTrees.js#L1690) | // PLACEHOLDER: Progressive 3-stage stuck-on-tier scenes for the designer. |
+| [src/dialogueTrees.js:1703](../src/dialogueTrees.js#L1703) | 1: `Months now in ${aMid}, Lanista. In the war, attacking the same wall a third time was called a fault. I don't mind. I only want to know whether you've noticed.`, |
+| [src/dialogueTrees.js:1811](../src/dialogueTrees.js#L1811) | // PLACEHOLDER: Per-tier tournament win and loss scenes for the designer. |
+| [src/dialogueTrees.js:1822](../src/dialogueTrees.js#L1822) | 1: 'Cheap iron and unwashed crowds throwing turnip rinds. At least the purse buys clean oil and suture thread.', |
+| [src/dialogueTrees.js:1956](../src/dialogueTrees.js#L1956) | // PLACEHOLDER: Crowned Champion scenes for the designer. |
+| [src/dialogueTrees.js:1963](../src/dialogueTrees.js#L1963) | unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`, |
+| [src/dialogueTrees.js:1997](../src/dialogueTrees.js#L1997) | // PLACEHOLDER: Peer Crowned scenes for the designer. |
+| [src/dialogueTrees.js:2008](../src/dialogueTrees.js#L2008) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`, |
+| [src/dialogueTrees.js:2067](../src/dialogueTrees.js#L2067) | // PLACEHOLDER: Imperial Summons scenes for the designer. |
+| [src/dialogueTrees.js:2077](../src/dialogueTrees.js#L2077) | unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.', |
+| [src/dialogueTrees.js:2242](../src/dialogueTrees.js#L2242) | // PLACEHOLDER: Three-tier palace suspicion warning scenes for the designer. |
+| [src/dialogueTrees.js:2252](../src/dialogueTrees.js#L2252) | unit91: 'The water-seller opposite our gate has changed shift three times in two days, and none of the replacements know how to carry a yoke. Someone is counting who comes and goes.', |
+| [src/dialogueTrees.js:2422](../src/dialogueTrees.js#L2422) | // PLACEHOLDER: Rebellion call, betrayal, and courtyard schism scenes for the designer. |
+| [src/dialogueTrees.js:2436](../src/dialogueTrees.js#L2436) | title: 'Clash in the Courtyard: The Eagle and the Chain', |
+| [src/dialogueTrees.js:2583](../src/dialogueTrees.js#L2583) | // PLACEHOLDER: Estate building and room decor / keepsake reaction scenes for the designer. |
+| [src/dialogueTrees.js:2594](../src/dialogueTrees.js#L2594) | unit91: 'A Temple of Hades under the flagstones. Expensive, Lanista, and far cleaner than Vulcan\'s butchers.', |
+| [src/dialogueTrees.js:2720](../src/dialogueTrees.js#L2720) | // PLACEHOLDER: Personal request ask / fulfilled / refused wrapper scenes for the designer. |
+| [src/dialogueTrees.js:2729](../src/dialogueTrees.js#L2729) | title: ctx?.label ?? f?.want?.label ?? 'A Personal Request', |
+| [src/dialogueTrees.js:2839](../src/dialogueTrees.js#L2839) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
+| [src/dialogueTrees.js:2860](../src/dialogueTrees.js#L2860) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
+| [src/dialogueTrees.js:2925](../src/dialogueTrees.js#L2925) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
+| [src/dialogueTrees.js:2940](../src/dialogueTrees.js#L2940) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
+| [src/dialogueTrees.js:3015](../src/dialogueTrees.js#L3015) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
+| [src/dialogueTrees.js:3021](../src/dialogueTrees.js#L3021) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
+| [src/dialogueTrees.js:3096](../src/dialogueTrees.js#L3096) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
+| [src/dialogueTrees.js:3111](../src/dialogueTrees.js#L3111) | title: 'Trainer Room · Post Vacant', |
+| [src/dialogueTrees.js:3657](../src/dialogueTrees.js#L3657) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
+| [src/dialogueTrees.js:3671](../src/dialogueTrees.js#L3671) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
 
 ## 22. Fighter voices, last words & Level-3 backstories (`src/voices.js`, PLACEHOLDER)
 
@@ -1243,12 +1243,12 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:1623](../src/dialogueTrees.js#L1623) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:1861](../src/dialogueTrees.js#L1861) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:3641](../src/dialogueTrees.js#L3641) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
-| [src/dialogueTrees.js:3717](../src/dialogueTrees.js#L3717) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
-| [src/dialogueTrees.js:3770](../src/dialogueTrees.js#L3770) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
-| [src/dialogueTrees.js:3825](../src/dialogueTrees.js#L3825) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:1659](../src/dialogueTrees.js#L1659) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:1897](../src/dialogueTrees.js#L1897) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:3677](../src/dialogueTrees.js#L3677) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
+| [src/dialogueTrees.js:3753](../src/dialogueTrees.js#L3753) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
+| [src/dialogueTrees.js:3806](../src/dialogueTrees.js#L3806) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
+| [src/dialogueTrees.js:3861](../src/dialogueTrees.js#L3861) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
 
 ## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
@@ -1257,43 +1257,57 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:3439](../src/dialogueTrees.js#L3439) | // 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up |
-| [src/dialogueTrees.js:3442](../src/dialogueTrees.js#L3442) | const HUB_TONE_TASTE = { |
-| [src/dialogueTrees.js:3458](../src/dialogueTrees.js#L3458) | // What they say when you ask the follow-up question: [arena, room, past]. |
-| [src/dialogueTrees.js:3517](../src/dialogueTrees.js#L3517) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
-| [src/dialogueTrees.js:3547](../src/dialogueTrees.js#L3547) | const HUB_TOPIC_REPLIES = { |
-| [src/dialogueTrees.js:3585](../src/dialogueTrees.js#L3585) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
-| [src/dialogueTrees.js:3153](../src/dialogueTrees.js#L3153) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
-| [src/dialogueTrees.js:3213](../src/dialogueTrees.js#L3213) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
-| [src/dialogueTrees.js:3316](../src/dialogueTrees.js#L3316) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
-| [src/dialogueTrees.js:3351](../src/dialogueTrees.js#L3351) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file). |
-| [src/dialogueTrees.js:3387](../src/dialogueTrees.js#L3387) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune). |
-| [src/dialogueTrees.js:3422](../src/dialogueTrees.js#L3422) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up). |
-| [src/dialogueTrees.js:1718](../src/dialogueTrees.js#L1718) | responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`, |
-| [src/dialogueTrees.js:1734](../src/dialogueTrees.js#L1734) | responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`, |
-| [src/dialogueTrees.js:1741](../src/dialogueTrees.js#L1741) | responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`, |
-| [src/dialogueTrees.js:1756](../src/dialogueTrees.js#L1756) | responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`, |
-| [src/dialogueTrees.js:1891](../src/dialogueTrees.js#L1891) | responseText: `"I'll take it." ${fName} heads for the wash-basin, already unbuckling.`, |
-| [src/dialogueTrees.js:1898](../src/dialogueTrees.js#L1898) | responseText: `${fName} wipes the grip clean. "The Boss, then. I'll be ready."`, |
-| [src/dialogueTrees.js:1913](../src/dialogueTrees.js#L1913) | responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`, |
-| [src/dialogueTrees.js:1947](../src/dialogueTrees.js#L1947) | responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`, |
-| [src/dialogueTrees.js:1954](../src/dialogueTrees.js#L1954) | responseText: `${fName} touches the wall beneath the fresh letters. "Let them come. I'd rather they came to me."`, |
-| [src/dialogueTrees.js:1997](../src/dialogueTrees.js#L1997) | label: 'Two champions under one roof. Well done, both of you.', |
-| [src/dialogueTrees.js:2000](../src/dialogueTrees.js#L2000) | responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`, |
-| [src/dialogueTrees.js:2199](../src/dialogueTrees.js#L2199) | responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`, |
-| [src/dialogueTrees.js:2329](../src/dialogueTrees.js#L2329) | responseText: `"Low lamps. Shut gate." ${fName} checks the bolt on the postern, then checks it again.`, |
-| [src/dialogueTrees.js:2602](../src/dialogueTrees.js#L2602) | responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`, |
-| [src/dialogueTrees.js:2677](../src/dialogueTrees.js#L2677) | responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`, |
-| [src/dialogueTrees.js:2719](../src/dialogueTrees.js#L2719) | responseText: `"So it is." ${fName} straightens up and steps back into line.`, |
-| [src/dialogueTrees.js:2739](../src/dialogueTrees.js#L2739) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
-| [src/dialogueTrees.js:2746](../src/dialogueTrees.js#L2746) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
-| [src/dialogueTrees.js:2768](../src/dialogueTrees.js#L2768) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
-| [src/dialogueTrees.js:2972](../src/dialogueTrees.js#L2972) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
-| [src/dialogueTrees.js:3005](../src/dialogueTrees.js#L3005) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
-| [src/dialogueTrees.js:2659](../src/dialogueTrees.js#L2659) | leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`, |
-| [src/dialogueTrees.js:2760](../src/dialogueTrees.js#L2760) | leadText: `${fName} seeks you out. The request has been met.`, |
-| [src/dialogueTrees.js:2782](../src/dialogueTrees.js#L2782) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
-| [src/dialogueTrees.js:2939](../src/dialogueTrees.js#L2939) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
-| [src/dialogueTrees.js:2940](../src/dialogueTrees.js#L2940) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
-| [src/dialogueTrees.js:3656](../src/dialogueTrees.js#L3656) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
-| [src/dialogueTrees.js:3694](../src/dialogueTrees.js#L3694) | leadText: `You ask ${fName} about the quarters.`, |
+| [src/dialogueTrees.js:3475](../src/dialogueTrees.js#L3475) | // 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up |
+| [src/dialogueTrees.js:3478](../src/dialogueTrees.js#L3478) | const HUB_TONE_TASTE = { |
+| [src/dialogueTrees.js:3494](../src/dialogueTrees.js#L3494) | // What they say when you ask the follow-up question: [arena, room, past]. |
+| [src/dialogueTrees.js:3553](../src/dialogueTrees.js#L3553) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
+| [src/dialogueTrees.js:3583](../src/dialogueTrees.js#L3583) | const HUB_TOPIC_REPLIES = { |
+| [src/dialogueTrees.js:3621](../src/dialogueTrees.js#L3621) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
+| [src/dialogueTrees.js:3189](../src/dialogueTrees.js#L3189) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
+| [src/dialogueTrees.js:3249](../src/dialogueTrees.js#L3249) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
+| [src/dialogueTrees.js:3352](../src/dialogueTrees.js#L3352) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
+| [src/dialogueTrees.js:3387](../src/dialogueTrees.js#L3387) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file). |
+| [src/dialogueTrees.js:3423](../src/dialogueTrees.js#L3423) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune). |
+| [src/dialogueTrees.js:3458](../src/dialogueTrees.js#L3458) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up). |
+| [src/dialogueTrees.js:1754](../src/dialogueTrees.js#L1754) | responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`, |
+| [src/dialogueTrees.js:1770](../src/dialogueTrees.js#L1770) | responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`, |
+| [src/dialogueTrees.js:1777](../src/dialogueTrees.js#L1777) | responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`, |
+| [src/dialogueTrees.js:1792](../src/dialogueTrees.js#L1792) | responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`, |
+| [src/dialogueTrees.js:1927](../src/dialogueTrees.js#L1927) | responseText: `"I'll take it." ${fName} heads for the wash-basin, already unbuckling.`, |
+| [src/dialogueTrees.js:1934](../src/dialogueTrees.js#L1934) | responseText: `${fName} wipes the grip clean. "The Boss, then. I'll be ready."`, |
+| [src/dialogueTrees.js:1949](../src/dialogueTrees.js#L1949) | responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`, |
+| [src/dialogueTrees.js:1983](../src/dialogueTrees.js#L1983) | responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`, |
+| [src/dialogueTrees.js:1990](../src/dialogueTrees.js#L1990) | responseText: `${fName} touches the wall beneath the fresh letters. "Let them come. I'd rather they came to me."`, |
+| [src/dialogueTrees.js:2033](../src/dialogueTrees.js#L2033) | label: 'Two champions under one roof. Well done, both of you.', |
+| [src/dialogueTrees.js:2036](../src/dialogueTrees.js#L2036) | responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`, |
+| [src/dialogueTrees.js:2235](../src/dialogueTrees.js#L2235) | responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`, |
+| [src/dialogueTrees.js:2365](../src/dialogueTrees.js#L2365) | responseText: `"Low lamps. Shut gate." ${fName} checks the bolt on the postern, then checks it again.`, |
+| [src/dialogueTrees.js:2638](../src/dialogueTrees.js#L2638) | responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`, |
+| [src/dialogueTrees.js:2713](../src/dialogueTrees.js#L2713) | responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`, |
+| [src/dialogueTrees.js:2755](../src/dialogueTrees.js#L2755) | responseText: `"So it is." ${fName} straightens up and steps back into line.`, |
+| [src/dialogueTrees.js:2775](../src/dialogueTrees.js#L2775) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
+| [src/dialogueTrees.js:2782](../src/dialogueTrees.js#L2782) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
+| [src/dialogueTrees.js:2804](../src/dialogueTrees.js#L2804) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
+| [src/dialogueTrees.js:3008](../src/dialogueTrees.js#L3008) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
+| [src/dialogueTrees.js:3041](../src/dialogueTrees.js#L3041) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
+| [src/dialogueTrees.js:2695](../src/dialogueTrees.js#L2695) | leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`, |
+| [src/dialogueTrees.js:2796](../src/dialogueTrees.js#L2796) | leadText: `${fName} seeks you out. The request has been met.`, |
+| [src/dialogueTrees.js:2818](../src/dialogueTrees.js#L2818) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
+| [src/dialogueTrees.js:2975](../src/dialogueTrees.js#L2975) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
+| [src/dialogueTrees.js:2976](../src/dialogueTrees.js#L2976) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
+| [src/dialogueTrees.js:3692](../src/dialogueTrees.js#L3692) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
+| [src/dialogueTrees.js:3730](../src/dialogueTrees.js#L3730) | leadText: `You ask ${fName} about the quarters.`, |
+
+## 26. New in 8.1.2: requests that fit the house (first drafts by Claude, PLACEHOLDER)
+
+Vaelen's and Tarek's personal requests now have a second wording for when the other isn't in the house, and Vaelen's thanks names whichever piece you placed. They are in `CORE_WANTS` (`elf_whetstone`, `elf_bond_basa`, `basa_bond_elf`).
+
+| Where | Text |
+|---|---|
+| [src/dialogueTrees.js:435](../src/dialogueTrees.js#L435) | // 8.1.2 PLACEHOLDER: Vaelen isn't here yet. |
+| [src/dialogueTrees.js:439](../src/dialogueTrees.js#L439) | // 8.1.2 PLACEHOLDER: the Oracle half of the request. |
+| [src/dialogueTrees.js:443](../src/dialogueTrees.js#L443) | // 8.1.2 PLACEHOLDER: the sulk when Vaelen isn't here. |
+| [src/dialogueTrees.js:577](../src/dialogueTrees.js#L577) | // 8.1.2 PLACEHOLDER: the brazier half of the request. |
+| [src/dialogueTrees.js:594](../src/dialogueTrees.js#L594) | // 8.1.2 PLACEHOLDER: Tarek isn't here yet. |
+| [src/dialogueTrees.js:596](../src/dialogueTrees.js#L596) | // 8.1.2 PLACEHOLDER: one thanks for the friendship, one for the clean win (the old line mixed both). |
+| [src/dialogueTrees.js:602](../src/dialogueTrees.js#L602) | // 8.1.2 PLACEHOLDER: the sulk when Tarek isn't here. |

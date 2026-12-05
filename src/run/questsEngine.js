@@ -3,7 +3,7 @@
 import { createRng, deriveSeed, next, pick } from '../rng.js';
 import { CIRCUITS, DECOR, PLOT, LOUNGE, QUESTS, FIGHTER_WANTS, REBEL_QUEST } from '../data.js';
 import { STEWARD_TASKS, STEWARD_INTRO, stewardDone, stewardGrandDone, stewardAlready, WANTS, REBEL_QUESTS } from '../quests.js';
-import { CORE_WANTS, nextCoreWant, createDialogueState } from '../dialogueTrees.js';
+import { CORE_WANTS, nextCoreWant, createDialogueState, coreWantText } from '../dialogueTrees.js';
 import { MOOD_WEEKS } from '../events.js';
 import { maxLevel } from '../ludus.js';
 import {
@@ -151,19 +151,21 @@ export function wantsMonth(run) {
   const picked = pick(r, options);
   if (picked.coreWant) {
     const { f, coreWant: cw } = picked;
+    const label = coreWantText(cw, 'label', run, f);
+    const goal = coreWantText(cw, 'goal', run, f);
     f.want = {
       id: cw.key ? 'room' : cw.id,
       coreWantId: cw.id,
-      label: cw.label,
-      goal: cw.goal,
+      label,
+      goal,
       key: cw.key ?? null,
       item: cw.item ?? null,
       since: run.week,
       until: cw.weeks ? run.week + cw.weeks : null,
     };
-    queueMilestone(run, f, { id: `want_asked_${cw.id}`, priority: 65, ctx: { wantId: cw.id, label: cw.label, goal: cw.goal } });
-    log(run, `${f.name} wants something: ${cw.label}.`, 'event');
-    talk(run, `want-${f.id}-${run.week}`, [{ speaker: 'fighter', fighterId: f.id, text: cw.ask }]);
+    queueMilestone(run, f, { id: `want_asked_${cw.id}`, priority: 65, ctx: { wantId: cw.id, label, goal } });
+    log(run, `${f.name} wants something: ${label}.`, 'event');
+    talk(run, `want-${f.id}-${run.week}`, [{ speaker: 'fighter', fighterId: f.id, text: coreWantText(cw, 'ask', run, f) }]);
     return;
   }
   const { f, id, w } = picked;
@@ -194,8 +196,8 @@ export function wantDone(run, f) {
   const w = f.want;
   const cw = coreWantDef(f, w);
   const def = WANTS[w.id];
-  const label = cw ? cw.label : def?.label(w) ?? wantLabel(w);
-  const thanks = cw ? cw.thanks : def?.thanks(w) ?? 'Thank you, Lanista.';
+  const label = cw ? w.label ?? coreWantText(cw, 'label', run, f) : def?.label(w) ?? wantLabel(w);
+  const thanks = cw ? coreWantText(cw, 'thanks', run, f) : def?.thanks(w) ?? 'Thank you, Lanista.';
   moodShift(f, FIGHTER_WANTS.metMorale);
   f.renown += FIGHTER_WANTS.metRenown;
   gainXp(run, f, FIGHTER_WANTS.metXp);
@@ -206,7 +208,7 @@ export function wantDone(run, f) {
     if (!f.dialogue.wantChain.completed.includes(cw.id)) f.dialogue.wantChain.completed.push(cw.id);
     const idx = (CORE_WANTS[f.coreId] ?? []).findIndex((x) => x.id === cw.id);
     if (idx >= 0 && f.dialogue.wantChain.index <= idx) f.dialogue.wantChain.index = idx + 1;
-    queueMilestone(run, f, { id: `want_fulfilled_${cw.id}`, priority: 72, ctx: { wantId: cw.id, label: cw.label, goal: cw.goal } });
+    queueMilestone(run, f, { id: `want_fulfilled_${cw.id}`, priority: 72, ctx: { wantId: cw.id, label, goal: w.goal ?? coreWantText(cw, 'goal', run, f) } });
   }
   log(run, `${f.name} got what they wanted: ${label}. +${FIGHTER_WANTS.metRenown} Renown, +${FIGHTER_WANTS.metXp} XP, and their spirits lift.`, 'good');
   chronicle(run, f, `Got what they wanted: ${label}.`);
@@ -214,16 +216,33 @@ export function wantDone(run, f) {
   delete f.want;
 }
 
+// 8.1.2: a companion's next request that is already met when it comes up (Vaelen holding three titles when
+// "Become Champion" is next) is settled as done, with the usual thanks and reward, instead of being asked.
+// Before, it was offered anyway, or sat unasked and stopped the rest of the chain.
+function settleMetCoreWants(run, f) {
+  for (let guard = 0; guard < 8 && !f.want; guard++) {
+    const cw = nextCoreWant(run, f);
+    if (!cw?.test?.(run, f)) return;
+    f.want = {
+      id: cw.key ? 'room' : cw.id, coreWantId: cw.id,
+      label: coreWantText(cw, 'label', run, f), goal: coreWantText(cw, 'goal', run, f),
+      key: cw.key ?? null, item: cw.item ?? null, since: run.week, until: null,
+    };
+    wantDone(run, f);
+  }
+}
+
 export function checkWants(run) {
   for (const f of run.roster) {
+    if (!f.want && f.coreId && CORE_WANTS[f.coreId] && f.status !== 'dead') settleMetCoreWants(run, f);
     const w = f.want;
     if (!w) continue;
     if (wantMet(run, f, w)) wantDone(run, f);
     else if (wantImpossible(run, f, w)) delete f.want;
     else if (w.until !== null && run.week > w.until) {
       const cw = coreWantDef(f, w);
-      const label = cw ? cw.label : WANTS[w.id]?.label(w) ?? wantLabel(w);
-      const sulk = cw ? cw.sulk : WANTS[w.id]?.sulk(w) ?? '';
+      const label = cw ? w.label ?? coreWantText(cw, 'label', run, f) : WANTS[w.id]?.label(w) ?? wantLabel(w);
+      const sulk = cw ? coreWantText(cw, 'sulk', run, f) : WANTS[w.id]?.sulk(w) ?? '';
       moodShift(f, FIGHTER_WANTS.missMorale);
       if (cw) {
         f.dialogue ??= createDialogueState(f.coreId);
@@ -232,7 +251,7 @@ export function checkWants(run) {
         if (!f.dialogue.wantChain.refused.includes(cw.id)) f.dialogue.wantChain.refused.push(cw.id);
         const idx = (CORE_WANTS[f.coreId] ?? []).findIndex((x) => x.id === cw.id);
         if (idx >= 0 && f.dialogue.wantChain.index <= idx) f.dialogue.wantChain.index = idx + 1;
-        queueMilestone(run, f, { id: `want_refused_${cw.id}`, priority: 65, ctx: { wantId: cw.id, label: cw.label, goal: cw.goal } });
+        queueMilestone(run, f, { id: `want_refused_${cw.id}`, priority: 65, ctx: { wantId: cw.id, label, goal: w.goal } });
       }
       log(run, `${f.name} gives up on what they wanted (${label}).`, 'bad');
       if (sulk) talk(run, `want-lapsed-${f.id}-${w.since}`, [{ speaker: 'fighter', fighterId: f.id, text: sulk }]);
