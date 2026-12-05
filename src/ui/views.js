@@ -130,11 +130,11 @@ export function topbar(run, tab, codexNew = 0, sound = true) {
           </div>
         </div>
         <div class="stats-strip">
-          <div class="stat gold" title="Gold: pays for fighters, training, buildings, gear and tribute.">${ICON.gold}<b>${run.gold}</b></div>
+          <div class="stat gold" title="Gold: pays for fighters, training, buildings, gear and tribute.">${ICON.gold}<b>${run.gold}</b><small class="cap">Gold</small></div>
           <div class="stat prestige" title="${esc(prestigeTip(run))}">${ICON.prestige}<b>${run.prestige}</b>
-            <span class="lvl">Lv ${run.prestigeLevel}${next ? `<span class="lvlbar"><span style="width:${progress}%"></span></span><small class="lvl-to">${Math.max(0, next.at - run.prestige)} to Lv ${next.level}</small>` : ''}</span></div>
+            <span class="lvl">Lv ${run.prestigeLevel}${next ? `<span class="lvlbar"><span style="width:${progress}%"></span></span><small class="lvl-to">${Math.max(0, next.at - run.prestige)} to Lv ${next.level}</small>` : ''}</span><small class="cap">Prestige</small></div>
           <div class="favor${low ? ' low' : ''}" title="Imperial Favour: the Emperor's opinion of you. At 0 you are executed. Lost by Boss losses and forfeits in your top arena, capitulating there, crushing weak opponents, and unpaid tribute.">
-            <span class="favor-lbl">Favour</span><span class="favorbar"><span style="width:${run.favor}%"></span></span><b>${run.favor}</b></div>
+            <span class="favor-lbl">Favour</span><span class="favorbar"><span style="width:${run.favor}%"></span></span><b>${run.favor}</b><small class="cap">Favour</small></div>
           ${run.unrest > 0 ? `<div class="stat unrest${run.unrest >= UNREST.warn ? ' high' : ''}" title="Unrest in the barracks: every Mutinous fighter adds to it each week, and it cools while nobody is Mutinous. At ${UNREST.warn} you are warned; at ${UNREST.threshold} the chains break and the house revolts.">⛓ <span>Unrest</span> <b>${run.unrest}/${UNREST.threshold}</b></div>` : ''}
           ${tributeStat(run)}
           <div class="track" title="Arena tiers">${tiers}</div>
@@ -165,9 +165,9 @@ function festivalNote(run) {
 function tributeStat(run) {
   const due = tributeDue(run);
   const weeks = weeksUntilWinter(run.week);
-  if (tributePaid(run)) return '<div class="stat due paid" title="This year\'s tribute is already paid. The next one is due next winter.">⚖ <b>Tribute paid</b></div>';
+  if (tributePaid(run)) return '<div class="stat due paid" title="This year\'s tribute is already paid. The next one is due next winter.">⚖ <b>Tribute paid</b><small class="cap">Tribute</small></div>';
   const short = run.gold < due && weeks <= 4;
-  return `<div class="stat due${short ? ' short' : ''}" title="The Emperor's tribute: ${due} Gold, collected at the start of winter. You can pay early from the week panel. If you can't pay, he takes all your Gold and ${-FAVOR.unpaidTribute} Favour (it only ends the career if Favour hits 0).">⚖ <b>${due}</b> <small>in ${weeks} wk${weeks === 1 ? '' : 's'}</small></div>`;
+  return `<div class="stat due${short ? ' short' : ''}" title="The Emperor's tribute: ${due} Gold, collected at the start of winter. You can pay early from the week panel. If you can't pay, he takes all your Gold and ${-FAVOR.unpaidTribute} Favour (it only ends the career if Favour hits 0).">⚖ <b>${due}</b> <small>in ${weeks} wk${weeks === 1 ? '' : 's'}</small><small class="cap">Tribute</small></div>`;
 }
 
 // ---------- Banners ----------
@@ -816,6 +816,13 @@ function rosterPanel(run) {
     </section>`;
 }
 
+// 8.1.2: when the odds say Death is High, the Send button turns red, says so, and asks before sending (src/main.js).
+export function sendButton(run, f, tier, bout, odds) {
+  const label = bracketOf(run, tier)?.fighterId === f.id && bracketOf(run, tier).round > 0 ? `Fight the ${bracketRound(run, tier)}` : `Send (−${bout.buyIn} Prestige)`;
+  const risky = odds.death === 'High';
+  return buttonWhy(risky ? `${label} · ☠ risky` : label, 'fight', risky ? { id: f.id, tier, risk: 'death' } : { id: f.id, tier }, fightBlocker(run, f.id, tier), risky ? 'btn danger small' : 'btn primary small');
+}
+
 function oddsRow(run, f, tier, oddsFor) {
   const bout = boutFor(run, tier);
   const opp = opponentFor(run, tier);
@@ -831,7 +838,7 @@ function oddsRow(run, f, tier, oddsFor) {
     <div class="o" title="Round 1 Power and Speed with everything that applies before tactics: scouting, the Challenger bonus, feuds, festivals, decor and gear">Power ${fp.mine} vs ${fp.theirs} · Speed ${effectiveSpeed(f)} vs ${effectiveSpeed(opp)}</div>
     <div class="o" title="Chance of picking up at least one injury">Injury: ${odds.injury}${pct(odds.injuryPct)}</div>
     <div class="o ${odds.death === 'None' || odds.death === 'Low' ? '' : 'bad'}" title="Chance of dying if you never capitulate">Death: ${odds.death}${pct(odds.deathPct)}</div>
-    ${run.bouts?.[tier] === 'open' ? buttonWhy(bracketOf(run, tier)?.fighterId === f.id && bracketOf(run, tier).round > 0 ? `Fight the ${bracketRound(run, tier)}` : `Send (−${bout.buyIn} Prestige)`, 'fight', { id: f.id, tier }, fightBlocker(run, f.id, tier), 'btn primary small') : ''}
+    ${run.bouts?.[tier] === 'open' ? sendButton(run, f, tier, bout, odds) : ''}
   </div>`;
 }
 

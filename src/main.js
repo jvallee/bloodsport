@@ -890,6 +890,13 @@ const before = {
   },
   retire: () => confirm('Retire this fighter to the Hall of Champions? They leave your roster for good.'),
   forfeit: () => confirm('Forfeit the Boss? It costs more Imperial Favour than losing the fight.'),
+  // 8.1.2: a fighter the odds give a High chance of dying is sent only after a yes. The flag isn't part of the action.
+  fight: (data) => {
+    if (data.risk !== 'death') return true;
+    delete data.risk;
+    const f = run.roster.find((x) => x.id === data.id);
+    return confirm(`${f?.name ?? 'This fighter'} has a high chance of dying in this fight. You can still capitulate between rounds. Send them anyway?`);
+  },
   withdraw: () => confirm('Withdraw from the tournament? It counts as capitulating; your fighter is safe.'),
   'unequip-all': () => {
     const worn = run.roster.filter((f) => f.gear.weapon || f.gear.armor);

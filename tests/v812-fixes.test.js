@@ -220,3 +220,36 @@ test('8.1.2: the Week 0 companion cards are slimmer: story folded, one Draft but
   const cards = html.split('✦ Core Companion').slice(1);
   for (const c of cards) assert.equal((c.match(/class="btn[^"]*primary[^"]*"[^>]*data-action="draft-companion"|data-action="draft-companion"[^>]*class="btn[^"]*primary/g) ?? []).length <= 1, true);
 });
+
+test('8.1.2: a new arena says how strong it is beside your best fighter, and the steward warns of a big gap', async () => {
+  const { createRun } = await import('../src/run.js');
+  const { newArenaHeadsUp } = await import('../src/run/tournaments.js');
+  const { arenaPower } = await import('../src/run/houses.js');
+  const run = createRun(4251, { companions: ['orc'] });
+  const orc = run.roster.find((f) => f.coreId === 'orc');
+  const close = newArenaHeadsUp(run, 2);
+  assert.match(close.log, new RegExp(`Power ${arenaPower(run, 2, 0)}`));
+  assert.match(close.log, /Your strongest, Varok/);
+  orc.power = arenaPower(run, 2, 0) - 6;
+  const far = newArenaHeadsUp(run, 2);
+  assert.ok(far.steward, 'a big gap gets the steward\'s warning');
+  assert.doesNotMatch(far.steward, /!|—/);
+  orc.power = arenaPower(run, 2, 0) + 2;
+  assert.equal(newArenaHeadsUp(run, 2).steward, null);
+});
+
+test('8.1.2: Send turns red and asks first when the odds give a High chance of death', async () => {
+  const { createRun, boutFor } = await import('../src/run.js');
+  const { sendButton } = await import('../src/ui/views.js');
+  const run = createRun(4252, { companions: ['orc'] });
+  const orc = run.roster.find((f) => f.coreId === 'orc');
+  run.bouts = { 1: 'open' };
+  const bout = boutFor(run, 1);
+  const safe = sendButton(run, orc, 1, bout, { death: 'Low' });
+  assert.match(safe, /btn primary small/);
+  assert.doesNotMatch(safe, /data-risk/);
+  const risky = sendButton(run, orc, 1, bout, { death: 'High' });
+  assert.match(risky, /btn danger small/);
+  assert.match(risky, /data-risk="death"/);
+  assert.match(risky, /risky/);
+});

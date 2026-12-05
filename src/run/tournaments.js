@@ -1025,6 +1025,20 @@ export function checkStuckMilestones(run) {
   }
 }
 
+// 8.1.2: when a new arena opens, say how strong it is next to your best fighter. A gap of 3 or more Power gets the
+// steward's warning too (PLACEHOLDER wording). Pure text; no dice.
+export function newArenaHeadsUp(run, tier) {
+  const first = arenaPower(run, tier, 0);
+  const boss = arenaPower(run, tier, 2);
+  const best = [...(run.roster ?? [])].sort((a, b) => effectivePower(b) - effectivePower(a))[0];
+  const mine = best ? effectivePower(best) : 0;
+  const text = `${arenaName(tier)} opens its gates to you. Its fighters start around Power ${first}, and its Boss is about Power ${boss}.${best ? ` Your strongest, ${best.name}, has Power ${mine}.` : ''} Your old arenas still hold bouts every month.`;
+  const steward = best && first - mine >= 3
+    ? `A word before you get excited, Lanista. The first fighters in ${arenaName(tier)} are around Power ${first}. ${best.name} is our best at ${mine}. Train, or keep taking purses in the old arenas until we can stand there without dying.`
+    : null;
+  return { log: text, steward };
+}
+
 export function withdrawBlocker(run, tier) {
   const blocked = activeModalOrPendingBlocker(run);
   if (blocked) return blocked;
@@ -1076,7 +1090,12 @@ export function advanceArena(run, tier, won, opp, beatYou = true) {
         pruneFighterDialogue(run, f);
       }
       openArena(run, nextTier);
-      log(run, nextTier === GRAND_TIER ? 'The Grand Tournament awaits.' : `${arenaName(nextTier)} opens its gates to you. Your old arenas still hold bouts every month.`, 'event');
+      if (nextTier === GRAND_TIER) log(run, 'The Grand Tournament awaits.', 'event');
+      else {
+        const heads = newArenaHeadsUp(run, nextTier);
+        log(run, heads.log, heads.steward ? 'warn' : 'event');
+        if (heads.steward) talk(run, `arena-heads-up-${nextTier}`, [{ speaker: 'steward', text: heads.steward }]);
+      }
     }
     restartCircuit(run, tier);
   } else {

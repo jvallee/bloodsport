@@ -266,7 +266,7 @@ End-screen titles and closing lines:
 
 | Where | Text |
 |---|---|
-| [src/run/tournaments.js:1051](../src/run/tournaments.js#L1051) | 'You won the Grand Tournament. The Emperor names you Master of the Games.' |
+| [src/run/tournaments.js:1065](../src/run/tournaments.js#L1065) | 'You won the Grand Tournament. The Emperor names you Master of the Games.' |
 | [src/run/helpers.js:424](../src/run/helpers.js#L424) | `The Emperor's Favour is gone. You are executed in ${formatDate(run.week)}.` |
 | [src/run/unrest.js:160](../src/run/unrest.js#L160) | 'Killed in a gladiator revolt.' |
 | [src/run/helpers.js:431](../src/run/helpers.js#L431) | 'No fighters left and not enough Gold to buy one. Your house falls.' |
@@ -464,7 +464,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:1256](../src/ui/views.js#L1256) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
+| [src/ui/views.js:1270](../src/ui/views.js#L1270) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
 | Where | Text |
 |---|---|
 | [src/ui/fightView.js:41](../src/ui/fightView.js#L41) | const SUSPENSE = 1; // the pause ("Steel meets steel…") before the round's winner is announced |
@@ -517,7 +517,7 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 | [src/run/tournaments.js:917](../src/run/tournaments.js#L917) | `Thumbs down: ${fighter.name} finishes ${opp}.`, 'warn' |
 | [src/run/tournaments.js:923](../src/run/tournaments.js#L923) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${out.mark}: ${marks.at(-1).desc}`, 'event' |
 | [src/run/tournaments.js:971](../src/run/tournaments.js#L971) | `The crowd roars its approval for ${fighter.name}.`, 'good' |
-| [src/run/tournaments.js:1086](../src/run/tournaments.js#L1086) | `${opp.name} will remember this, and will be waiting for you.`, 'warn' |
+| [src/run/tournaments.js:1105](../src/run/tournaments.js#L1105) | `${opp.name} will remember this, and will be waiting for you.`, 'warn' |
 
 ## 10. Tutorial and coach tips
 
@@ -525,45 +525,45 @@ The tutorial month (`GUIDE`): the steward's steps for a new Lanista, from the fi
 
 | Where | Text |
 |---|---|
-| [src/tutorial.js:56](../src/tutorial.js#L56) | Tutorial month, step 1: Let's start with a gladiator. In the Market, you may draft up to two Core Companions for free in Week 0, or recruit from the general rail. Look at each fighter's Power (the sword: wins rounds) and Speed (the arrow: strikes first). Higher is better, and dearer. |
-| [src/tutorial.js:65](../src/tutorial.js#L65) | Tutorial month, step 2: Now the Ludus. Every fighter does one job a week. Give your strongest fighter +${trainGain(r, 'power')} Power: training costs a little Gold and adds ${STRESS.train} Stress. Anyone else can Rest for now; one Trainer Room trains one fighter at a time. |
-| [src/tutorial.js:75](../src/tutorial.js#L75) | Tutorial month, step 3: Jobs are set. Make sure at least one fighter is training: only a fighter on Train Power (+${trainGain(r, 'power')} Power) or Train Speed (+${trainGain(r, 'speed')} Speed) gets stronger, and an untrained house falls behind fast. Then press End week and the week plays out: training, rest and healing all happen at once. |
-| [src/tutorial.js:84](../src/tutorial.js#L84) | Tutorial month, step 4: The last week of every month is fight day. Keep training, and rest a fighter whose Stress passes ${STRESS.overtrained - STRESS.train}: at ${STRESS.overtrained} they're overtrained and fight worse. When you're ready, ⚔ To fight day takes you straight there. |
-| [src/tutorial.js:93](../src/tutorial.js#L93) | Tutorial month, step 5: Fight day. Each fighter's line shows their odds (Favoured, Even fight, Underdog), the risk of injury and death, and the Power both sides bring. Sending one costs a little Prestige; winning pays it back with more. Pick your best and press Send. You'll watch from the box and choose a tactic each round. |
-| [src/tutorial.js:102](../src/tutorial.js#L102) | Tutorial month, step 6: Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to Medbay: wounds stay until they heal. Then End week: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new. |
-| [src/tutorial.js:117](../src/tutorial.js#L117) | Guided to the first Boss, a house event card: A card has come in from the house. Each choice says what it costs and what it gives, in plain numbers. Choose one. The week waits until you do. |
-| [src/tutorial.js:128](../src/tutorial.js#L128) | Guided to the first Boss, a Fortune hand: The month turns, and Fortune deals a hand. Take one card, spin again up to three times for rising Gold, or pass for a little coin. The week waits until you decide. |
-| [src/tutorial.js:138](../src/tutorial.js#L138) | Guided to the first Boss, a level-up: One of ours has levelled up. Pick a perk on their card before the week can proceed. Several stronger perks expect both Power and Speed, which is my quiet argument for balance. |
-| [src/tutorial.js:147](../src/tutorial.js#L147) | Guided to the first Boss, Boss prep: Next on the Dirt Pits card is the Boss Tournament. Bosses cannot be skipped, and a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Mend any wounds, rest anyone nearing ${STRESS.overtrained} Stress, and advance to fight day when you are ready. |
-| [src/tutorial.js:156](../src/tutorial.js#L156) | Guided to the first Boss, Boss day: Boss day in the Dirt Pits. Read the odds before you commit: a win earns a Title (+1 Power) and opens the Bronze Arena, while a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Send your steadier hand. |
-| [src/tutorial.js:237](../src/tutorial.js#L237) | **The Trainer cap** |
-| [src/tutorial.js:238](../src/tutorial.js#L238) | A fighter has learned everything this Trainer Room can teach. Upgrade the Trainer Room in the Estate to raise the cap (3 → 5 → 8 → 13 → 21 points per fighter). Each level also raises the weekly fee by 1 Gold per trainee, so plan your Gold. |
-| [src/tutorial.js:243](../src/tutorial.js#L243) | **Watch the Stress bar** |
-| [src/tutorial.js:244](../src/tutorial.js#L244) | Training stacks Stress. At 50+ a fighter is overtrained: they can't train, and in the arena they fight at −1 Power with one ability lost. Train, train, rest keeps them sharp. |
-| [src/tutorial.js:249](../src/tutorial.js#L249) | **The house remembers** |
-| [src/tutorial.js:250](../src/tutorial.js#L250) | The house log on the left keeps everything that happens, Word in the city tracks what the street is saying about you, and each fighter's Story keeps their own chapters. I read all three. Someone should. |
-| [src/tutorial.js:255](../src/tutorial.js#L255) | **Injuries and the Death Gate** |
-| [src/tutorial.js:256](../src/tutorial.js#L256) | An injured fighter shows red chips and filled Death Gate dots. At two dots the gate is open: losing a round can kill them. Heal them in the Medbay, or pay the Emergency Surgeon if you need them right away. |
-| [src/tutorial.js:261](../src/tutorial.js#L261) | **A Boss fight** |
-| [src/tutorial.js:262](../src/tutorial.js#L262) | Bosses are stronger and fight under a special arena rule (shown in red). They can't be skipped. Beat your top arena's Boss and your fighter earns a Title (+1 Power), you gain Favour and a new arena opens. Lose and you lose Favour (more in higher tiers), and that Boss will be waiting for you, stronger. Remember: a "Strong favourite" still loses about one match in four. |
-| [src/tutorial.js:267](../src/tutorial.js#L267) | **Level up!** |
-| [src/tutorial.js:268](../src/tutorial.js#L268) | Every match earns XP. When a fighter levels up, pick one of three perks on their card. Some perks need both Power and Speed, which is a reason to build balanced fighters. |
-| [src/tutorial.js:273](../src/tutorial.js#L273) | **More arenas, more fights** |
-| [src/tutorial.js:274](../src/tutorial.js#L274) | Your old arenas still hold bouts every tournament week. Send a different fighter to each to earn Gold, XP and Renown. Only your top arena can win you Favour. Win 3 times in an arena (or beat its Boss) to become its Champion; Champions are booed if they go back, but rookies fight there freely. Opponents scout a fighter who fights in your top arena two months running (+1 Power against them), so rotate your stars. |
-| [src/tutorial.js:279](../src/tutorial.js#L279) | **Keep your stars happy** |
-| [src/tutorial.js:280](../src/tutorial.js#L280) | Winning makes fighters famous (Renown), and famous fighters expect better rooms. Their Morale drifts toward comfort minus expectations: place decor, upgrade Quarters, build an Entertainment Room. Inspired fighters fight better; Discontented ones won't train. |
-| [src/tutorial.js:321](../src/tutorial.js#L321) | **Your house has grown** |
-| [src/tutorial.js:322](../src/tutorial.js#L322) | A new Prestige level unlocks room plots and buildings. Visit the Estate: plots are limited, so choose what your house needs most. Trainer upgrades raise how far fighters can train. |
-| [src/tutorial.js:331](../src/tutorial.js#L331) | **How a round works** |
-| [src/tutorial.js:332](../src/tutorial.js#L332) | Each round: the faster fighter (Speed + a die) strikes first, Power decides the odds (the gauge shows the gap), traits pop up as coloured tags, then a roll decides the round. After that, each fighter rolls to injure the other. First to win two rounds takes the match. |
-| [src/tutorial.js:337](../src/tutorial.js#L337) | **Read your opponent** |
-| [src/tutorial.js:338](../src/tutorial.js#L338) | Before each round, pick a tactic. Press beats Feint, Feint beats Guard, Guard beats Press: guess right and you get +10% to win the round. Every fighter has a humor (temperament) that hints at what they'll do: a Choleric opponent loves to Press, so Guard against them. The ★ marks what auto-play would pick. |
-| [src/tutorial.js:343](../src/tutorial.js#L343) | **Your call between rounds** |
-| [src/tutorial.js:344](../src/tutorial.js#L344) | Fight on, or capitulate: you lose the match and the buy-in, but your fighter is guaranteed to survive. It matters most when the Death Gate is open (usually two injuries). |
-| [src/tutorial.js:349](../src/tutorial.js#L349) | **Mortal danger** |
-| [src/tutorial.js:350](../src/tutorial.js#L350) | Your fighter's Death Gate is open (usually two injuries; lions in the arena open it sooner). If they lose the next round and are wounded, they can die. Is this match worth it? |
-| [src/tutorial.js:355](../src/tutorial.js#L355) | **Why you won or lost** |
-| [src/tutorial.js:356](../src/tutorial.js#L356) | Open "Show the round-by-round math" to see every number: Power, the gap, each bonus, and the roll. Nothing is hidden. |
+| [src/tutorial.js:59](../src/tutorial.js#L59) | Tutorial month, step 1: Let's start with a gladiator. In the Market, you may draft up to two Core Companions for free in Week 0, or recruit from the general rail. Look at each fighter's Power (the sword: wins rounds) and Speed (the arrow: strikes first). Higher is better, and dearer. |
+| [src/tutorial.js:68](../src/tutorial.js#L68) | Tutorial month, step 2: Now the Ludus. Every fighter does one job a week. Give your strongest fighter +${trainGain(r, 'power')} Power: training costs a little Gold and adds ${STRESS.train} Stress. Anyone else can Rest for now; one Trainer Room trains one fighter at a time. |
+| [src/tutorial.js:78](../src/tutorial.js#L78) | Tutorial month, step 3: Jobs are set. Make sure at least one fighter is training: only a fighter on Train Power (+${trainGain(r, 'power')} Power) or Train Speed (+${trainGain(r, 'speed')} Speed) gets stronger, and an untrained house falls behind fast. Then press End week and the week plays out: training, rest and healing all happen at once. |
+| [src/tutorial.js:87](../src/tutorial.js#L87) | Tutorial month, step 4: The last week of every month is fight day. Keep training, and rest a fighter whose Stress passes ${STRESS.overtrained - STRESS.train}: at ${STRESS.overtrained} they're overtrained and fight worse. When you're ready, ⚔ To fight day takes you straight there. |
+| [src/tutorial.js:96](../src/tutorial.js#L96) | Tutorial month, step 5: Fight day. Each fighter's line shows their odds (Favoured, Even fight, Underdog), the risk of injury and death, and the Power both sides bring. Sending one costs a little Prestige; winning pays it back with more. Pick your best and press Send. You'll watch from the box and choose a tactic each round. |
+| [src/tutorial.js:105](../src/tutorial.js#L105) | Tutorial month, step 6: Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to Medbay: wounds stay until they heal. Then End week: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new. |
+| [src/tutorial.js:120](../src/tutorial.js#L120) | Guided to the first Boss, a house event card: A card has come in from the house. Each choice says what it costs and what it gives, in plain numbers. Choose one. The week waits until you do. |
+| [src/tutorial.js:131](../src/tutorial.js#L131) | Guided to the first Boss, a Fortune hand: The month turns, and Fortune deals a hand. Take one card, spin again up to three times for rising Gold, or pass for a little coin. The week waits until you decide. |
+| [src/tutorial.js:141](../src/tutorial.js#L141) | Guided to the first Boss, a level-up: One of ours has levelled up. Pick a perk on their card before the week can proceed. Several stronger perks expect both Power and Speed, which is my quiet argument for balance. |
+| [src/tutorial.js:150](../src/tutorial.js#L150) | Guided to the first Boss, Boss prep: Next on the Dirt Pits card is the Boss Tournament. Bosses cannot be skipped, and a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Mend any wounds, rest anyone nearing ${STRESS.overtrained} Stress, and advance to fight day when you are ready. |
+| [src/tutorial.js:159](../src/tutorial.js#L159) | Guided to the first Boss, Boss day: Boss day in the Dirt Pits. Read the odds before you commit: a win earns a Title (+1 Power) and opens the Bronze Arena, while a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Send your steadier hand. |
+| [src/tutorial.js:240](../src/tutorial.js#L240) | **The Trainer cap** |
+| [src/tutorial.js:241](../src/tutorial.js#L241) | A fighter has learned everything this Trainer Room can teach. Upgrade the Trainer Room in the Estate to raise the cap (3 → 5 → 8 → 13 → 21 points per fighter). Each level also raises the weekly fee by 1 Gold per trainee, so plan your Gold. |
+| [src/tutorial.js:246](../src/tutorial.js#L246) | **Watch the Stress bar** |
+| [src/tutorial.js:247](../src/tutorial.js#L247) | Training stacks Stress. At 50+ a fighter is overtrained: they can't train, and in the arena they fight at −1 Power with one ability lost. Train, train, rest keeps them sharp. |
+| [src/tutorial.js:252](../src/tutorial.js#L252) | **The house remembers** |
+| [src/tutorial.js:253](../src/tutorial.js#L253) | The house log on the left keeps everything that happens, Word in the city tracks what the street is saying about you, and each fighter's Story keeps their own chapters. I read all three. Someone should. |
+| [src/tutorial.js:258](../src/tutorial.js#L258) | **Injuries and the Death Gate** |
+| [src/tutorial.js:259](../src/tutorial.js#L259) | An injured fighter shows red chips and filled Death Gate dots. At two dots the gate is open: losing a round can kill them. Heal them in the Medbay, or pay the Emergency Surgeon if you need them right away. |
+| [src/tutorial.js:264](../src/tutorial.js#L264) | **A Boss fight** |
+| [src/tutorial.js:265](../src/tutorial.js#L265) | Bosses are stronger and fight under a special arena rule (shown in red). They can't be skipped. Beat your top arena's Boss and your fighter earns a Title (+1 Power), you gain Favour and a new arena opens. Lose and you lose Favour (more in higher tiers), and that Boss will be waiting for you, stronger. Remember: a "Strong favourite" still loses about one match in four. |
+| [src/tutorial.js:270](../src/tutorial.js#L270) | **Level up!** |
+| [src/tutorial.js:271](../src/tutorial.js#L271) | Every match earns XP. When a fighter levels up, pick one of three perks on their card. Some perks need both Power and Speed, which is a reason to build balanced fighters. |
+| [src/tutorial.js:276](../src/tutorial.js#L276) | **More arenas, more fights** |
+| [src/tutorial.js:277](../src/tutorial.js#L277) | Your old arenas still hold bouts every tournament week. Send a different fighter to each to earn Gold, XP and Renown. Only your top arena can win you Favour. Win 3 times in an arena (or beat its Boss) to become its Champion; Champions are booed if they go back, but rookies fight there freely. Opponents scout a fighter who fights in your top arena two months running (+1 Power against them), so rotate your stars. |
+| [src/tutorial.js:282](../src/tutorial.js#L282) | **Keep your stars happy** |
+| [src/tutorial.js:283](../src/tutorial.js#L283) | Winning makes fighters famous (Renown), and famous fighters expect better rooms. Their Morale drifts toward comfort minus expectations: place decor, upgrade Quarters, build an Entertainment Room. Inspired fighters fight better; Discontented ones won't train. |
+| [src/tutorial.js:324](../src/tutorial.js#L324) | **Your house has grown** |
+| [src/tutorial.js:325](../src/tutorial.js#L325) | A new Prestige level unlocks room plots and buildings. Visit the Estate: plots are limited, so choose what your house needs most. Trainer upgrades raise how far fighters can train. |
+| [src/tutorial.js:334](../src/tutorial.js#L334) | **How a round works** |
+| [src/tutorial.js:335](../src/tutorial.js#L335) | Each round: the faster fighter (Speed + a die) strikes first, Power decides the odds (the gauge shows the gap), traits pop up as coloured tags, then a roll decides the round. After that, each fighter rolls to injure the other. First to win two rounds takes the match. |
+| [src/tutorial.js:340](../src/tutorial.js#L340) | **Read your opponent** |
+| [src/tutorial.js:341](../src/tutorial.js#L341) | Before each round, pick a tactic. Press beats Feint, Feint beats Guard, Guard beats Press: guess right and you get +10% to win the round. Every fighter has a humor (temperament) that hints at what they'll do: a Choleric opponent loves to Press, so Guard against them. The ★ marks what auto-play would pick. |
+| [src/tutorial.js:346](../src/tutorial.js#L346) | **Your call between rounds** |
+| [src/tutorial.js:347](../src/tutorial.js#L347) | Fight on, or capitulate: you lose the match and the buy-in, but your fighter is guaranteed to survive. It matters most when the Death Gate is open (usually two injuries). |
+| [src/tutorial.js:352](../src/tutorial.js#L352) | **Mortal danger** |
+| [src/tutorial.js:353](../src/tutorial.js#L353) | Your fighter's Death Gate is open (usually two injuries; lions in the arena open it sooner). If they lose the next round and are wounded, they can die. Is this match worth it? |
+| [src/tutorial.js:358](../src/tutorial.js#L358) | **Why you won or lost** |
+| [src/tutorial.js:359](../src/tutorial.js#L359) | Open "Show the round-by-round math" to see every number: Power, the gap, each bonus, and the roll. Nothing is hidden. |
 
 The "next step" bar (`src/hints.js`):
 
@@ -669,7 +669,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/data.js:696](../src/data.js#L696) | kill: { goal: 'Finish a beaten opponent (thumbs down)', say: 'The crowd grows soft. Give them a death this month.' }, |
 | [src/data.js:701](../src/data.js#L701) | spare: { goal: 'Spare a beaten opponent (thumbs up)', say: 'The Senate calls me cruel. Show them my clemency: spare someone in the arena this month.' }, |
 | [src/data.js:706](../src/data.js#L706) | twoArenas: { goal: 'Win in two different arenas on fight day', say: 'Show me the depth of your house. Win in two of my arenas this month.' }, |
-| [src/main.js:240](../src/main.js#L240) | scene = { id: 'demand', beat: 0, beats: [{ speaker: demandSpeaker, text: demandText }, { speaker: 'steward', text: `${sender}: ${DEMANDS[run.demand.id].goal}, by the end of this month's fight day. Meet it and the Palatine pays in Favour and Gold; miss it and they remember.` }] }; |
+| [src/main.js:241](../src/main.js#L241) | scene = { id: 'demand', beat: 0, beats: [{ speaker: demandSpeaker, text: demandText }, { speaker: 'steward', text: `${sender}: ${DEMANDS[run.demand.id].goal}, by the end of this month's fight day. Meet it and the Palatine pays in Favour and Gold; miss it and they remember.` }] }; |
 | [src/run/houses.js:581](../src/run/houses.js#L581) | `${demandSender(run)} demands: ${DEMANDS[run.demand.id].goal}, by the end of this month's fight day.`, 'event' |
 
 **The Patron Lounge** (policy names, and their rules text)
@@ -720,8 +720,8 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/codex.js:40](../src/codex.js#L40) | 'kind:revenant': 'A gladiator denied the quiet of Hades and carried to the Unnatural Temple of Vulcan. The smith-god\'s priests rebuild them in brass and stitched flesh. They remember every fight, and feel nothing at all.', |
 | [src/run/roster.js:994](../src/run/roster.js#L994) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
 | [src/run/roster.js:995](../src/run/roster.js#L995) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
-| [src/ui/views.js:1053](../src/ui/views.js#L1053) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
-| [src/ui/views.js:1054](../src/ui/views.js#L1054) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
+| [src/ui/views.js:1063](../src/ui/views.js#L1063) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
+| [src/ui/views.js:1064](../src/ui/views.js#L1064) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
 
 **The rebel's confession** (5.3.0, src/dialogue.js `rebelScene`: the first political prisoner tells you about the rising; what they've heard depends on your record)
 
@@ -867,7 +867,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 | Where | Text |
 |---|---|
 | [src/run/tournaments.js:552](../src/run/tournaments.js#L552) | log(run, `Reaching the Boss earns respect: ${refund === bout.buyIn ? `the ${refund} Prestige buy-in is` : `${refund} of the ${bout.buyIn} Prestige buy-in are`} returned.`, 'event'); |
-| [src/run/tournaments.js:1086](../src/run/tournaments.js#L1086) | log(run, beatYou ? `${opp.name} will remember this, and will be waiting for you.` : `${opp.name} never had to fight you. They will be waiting next time, stronger.`, 'warn'); |
+| [src/run/tournaments.js:1105](../src/run/tournaments.js#L1105) | log(run, beatYou ? `${opp.name} will remember this, and will be waiting for you.` : `${opp.name} never had to fight you. They will be waiting next time, stronger.`, 'warn'); |
 | [src/ui/views.js](../src/ui/views.js) `overtrainModal` | The steward's overtraining question: "Before you end the week: another week of training and … will be Overtrained (Stress 50+)." |
 
 **The crowd remembers its dead** (a Revenant's first fight back)
@@ -882,7 +882,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:882](../src/ui/views.js#L882) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
+| [src/ui/views.js:889](../src/ui/views.js#L889) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
 
 ## 14. New in version 6 (first drafts, PLACEHOLDER)
 
@@ -1319,3 +1319,4 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 | [src/narrate.js:164](../src/narrate.js#L164) | // 8.1.2: a weapon bought from the Armourer is the one in hand, so the blow is told with it (PLACEHOLDER wording). |
 | [src/narrate.js:215](../src/narrate.js#L215) | // 8.1.2: "whole" only while neither fighter carries a wound (PLACEHOLDER wording). |
 | [src/run/plotEngine.js:311](../src/run/plotEngine.js#L311) | // 8.1.2: the coup epilogue's callback to a fighter you spared. Someone spared on an earlier week "once"; if the |
+| [src/run/tournaments.js:1028](../src/run/tournaments.js#L1028) | // 8.1.2: when a new arena opens, say how strong it is next to your best fighter. A gap of 3 or more Power gets the |
