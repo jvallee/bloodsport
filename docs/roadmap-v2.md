@@ -395,3 +395,9 @@ loyalist, the speed split and tactics sims) hashes identically on 8.0.1 and 8.1.
 `npm run check` (300 careers), in the cloud session: **24/24**. Apart from the progress lines, the report is identical
 to 8.0.1's line for line: first career 27%, Full Legacy 44%, Long Road 25%, Boss win per attempt 89 · 62 · 33 · 40 · 15.
 The new dialogue numbers (tone tastes, rewards and costs) are in `docs/fight-rules.md`, "8.1.0".
+
+
+### v8.1.1 (fixes from the 8.1 review and playtest)
+
+No number changes. The bot fingerprint hashes identically to 8.1.0. `npm run check` (300 careers, cloud session): **24/24**,
+and the report is identical to 8.1.0's line for line.

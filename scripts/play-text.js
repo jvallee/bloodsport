@@ -903,7 +903,7 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
         const res = applyDialogueChoice(run, actor.id, scene, choice);
         const reply = res?.responseText ?? 'Spoken.';
         const speakerLine = res?.replySpeaker === 'narrator' ? reply : `${actor.name}: ${reply}`;
-        const landed = reactionLine(actor.name, picked?.effects ?? {});
+        const landed = reactionLine(actor.name, res?.feel ?? {}, { onCooldown: res?.onCooldown });
         return `${speakerLine}\n(${landed})\n\n${look()}`;
       }
       const tree = resolveDialogueTree(run, actor, scene || null);

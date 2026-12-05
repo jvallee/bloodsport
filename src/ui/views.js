@@ -1374,7 +1374,8 @@ function resolveReplySpeakerName(replySpeaker, fallbackName) {
 // 8.1 (the designer: you shouldn't know how much someone will like a reply until you've said it): before you choose, a
 // reply shows only what it costs or commits you to (Gold, Favour, an order, a warning). How they take it, and what it does to
 // Trust, Morale, Stress, XP, Renown, the cause and the palace's suspicion, shows after you speak (reveal: true).
-const FEELING_KEYS = ['morale', 'stress', 'trust', 'xp', 'renown', 'plotTrust', 'suspicion', 'staffTraineeMorale', 'staffTraineeStress',
+// 8.1: feelings are learnt by speaking. Suspicion is a risk to the house, not a feeling, so it always shows (8.1.1).
+const FEELING_KEYS = ['morale', 'stress', 'trust', 'xp', 'renown', 'plotTrust', 'staffTraineeMorale', 'staffTraineeStress',
   'staffMedbayMorale', 'staffMedbayStress', 'staffRosterMorale', 'byCoreId'];
 export function formatChoiceEffects(rawEff = {}, { reveal = false, wrap = true } = {}) {
   const eff = reveal ? rawEff : Object.fromEntries(Object.entries(rawEff).filter(([k]) => !FEELING_KEYS.includes(k)));
@@ -1459,7 +1460,10 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
   const firstUnlockedIdx = choices.findIndex((c) => !c.locked);
   const focusFirstTopic = !response && firstUnlockedIdx < 0;
 
-  const topicPills = (liveTree.topics ?? []).map((t, idx) => `<button class="chip talk-topic${t.scene === tree.id ? ' on' : ''}${t.queued ? ' queued' : ''}" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="${esc(t.scene)}"${focusFirstTopic && idx === 0 ? ' autofocus' : ''}>${esc(t.label)}</button>`).join('');
+  // 8.1.1: a topic that is already one of the replies below (the greeting's "Ask about ...") isn't repeated as a chip.
+  const replyIds = new Set((tree.choices ?? []).map((c) => c.id));
+  const recentByScene = Object.fromEntries((liveTree.topics ?? []).filter((t) => t.recent).map((t) => [t.scene, t.recent]));
+  const topicPills = (liveTree.topics ?? []).filter((t) => response || !replyIds.has(t.scene)).map((t, idx) => `<button class="chip talk-topic${t.scene === tree.id ? ' on' : ''}${t.queued ? ' queued' : ''}" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="${esc(t.scene)}"${focusFirstTopic && idx === 0 ? ' autofocus' : ''}>${esc(t.label)}${t.recent ? ` <small class="talk-recent">· ${esc(t.recent)}</small>` : ''}</button>`).join('');
 
   const beatLines = (tree.beats ?? []).map((b) => {
     const isNarrator = b.speaker === 'narrator';
@@ -1482,13 +1486,13 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
       : (rawSpeaker ? resolveReplySpeakerName(rawSpeaker, response.speakerName || f.name) : (response.speakerName || f.name));
     const replyActions = trainerDismissed
       ? '<button class="btn primary talk-continue" data-action="talk-close" autofocus>Return to the Ludus</button>'
-      : `<button class="btn primary talk-continue" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="" autofocus>Continue speaking</button>
+      : `<button class="btn primary talk-continue" data-action="talk-topic" data-id="${esc(f.id)}" data-scene="" autofocus>Talk about something else</button>
           <button class="btn" data-action="talk-close">Return to the Ludus</button>`;
     const revealed = response.effects ? formatChoiceEffects(response.effects, { reveal: true, wrap: false }) : [];
     replyBlock = `<div class="talk-response${isNarratorReply ? ' narrator' : ''}">
         ${replyWhoName ? `<div class="dialogue-who">${esc(replyWhoName)}</div>` : ''}
         <p class="dialogue-text">${esc(response.text)}</p>
-        ${response.effects ? `<div class="talk-reaction"><span>${esc(reactionLine(f.name, response.feel ?? response.effects))}</span>${revealed.length ? `<span class="talk-reaction-chips">${revealed.map((t) => `<span class="chip small">${esc(t)}</span>`).join('')}</span>` : ''}</div>` : ''}
+        ${response.effects ? `<div class="talk-reaction"><span>${esc(reactionLine(f.name, response.feel ?? response.effects, { onCooldown: response.onCooldown }))}</span>${revealed.length ? `<span class="talk-reaction-chips">${revealed.map((t) => `<span class="chip small">${esc(t)}</span>`).join('')}</span>` : ''}</div>` : ''}
         <div class="row">
           ${replyActions}
         </div>
@@ -1504,7 +1508,7 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
           const full = c.path ?? c.id;
           // A reply that leads on to more of the conversation only moves the exchange along (talk-step); the last one is the game action.
           const act = c.followUp ? `data-action="talk-step" data-path="${esc(full)}"` : `data-action="talk-choice" data-choice="${esc(full)}"`;
-          return `<button class="btn talk-choice talk-choice-btn" ${act} data-id="${esc(f.id)}" data-scene="${esc(tree.id)}"${auto}>${esc(c.label)}${formatChoiceEffects(c.effects)}</button>`;
+          return `<button class="btn talk-choice talk-choice-btn" ${act} data-id="${esc(f.id)}" data-scene="${esc(tree.id)}"${auto}>${esc(c.label)}${!path && recentByScene[c.id] ? ` <small class="talk-recent">· ${esc(recentByScene[c.id])}</small>` : ''}${formatChoiceEffects(c.effects)}</button>`;
         }).join('')}
       </div>`;
   }

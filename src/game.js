@@ -7,7 +7,7 @@ import {
   boutFor, recruit, release, setJob, advanceWeek, advanceToTournament, buyDecor, surgeon, choosePerk, buildRoom, upgradeRoom, pray, reanimate, exhibition, host, enact, investigate, covertOp,
   assignDecor, buyAndAssignDecor, moveDecorAnchor, removeDecor, buyGear, equip, unequip, unequipAll, startMatch, finishMatch, skipBout, forfeitBout,
   recordMatchProgress, buyItem, useItem, placeBet, payTribute, sellGear, chooseEvent, houseOf, augment, retire, treatFirst, withdraw, resolveMercy, checkQuests,
-  answerSummons, refuseSummons, rite, stewardPlan, chooseFortune, rerollFortune, passFortune, rename,
+  fightBlocker, answerSummons, refuseSummons, rite, stewardPlan, chooseFortune, rerollFortune, passFortune, rename,
   draftCompanion, recruitCompanion, retuneClass, retuneTrait, retuneHumor, setPerkFocus, respecPerk,
   reviveHades, restoreRevenant, borrowFavor, payFavorDebt, borrowHouse, payHouseDebt, applyDialogueChoice,
 } from './run.js';
@@ -109,6 +109,9 @@ export const GAME_ACTIONS = {
   fight: (state, d) => {
     const { run } = state;
     const tier = Number(d.tier) || run.topTier;
+    // 8.1.1: check the rules before reading the arena, so a closed arena is a refusal, not a crash.
+    const why = fightBlocker(run, d.id, tier);
+    if (why) throw new Refused(why);
     const bout = boutFor(run, tier); // snapshot before the match changes the arena
     state.match = startMatch(run, d.id, tier);
     state.match.bout = bout;

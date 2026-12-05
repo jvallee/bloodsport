@@ -1331,3 +1331,10 @@ Each is a fix to a rule that did not work as written; no balance number moved.
 - Reply buttons hide Morale, Stress, Trust, XP, Renown and the plot's trust and suspicion until the reply is given. Gold, items and other costs still show.
 - Staff routine topics (Kaeso: the yard and the drills; Lyra: the wounded; Galen-VII: the files, the tune and the ledger) each gain a follow-up question. The considerate reply pays about the topic's old reward (+4 or +5 Trust, plus the same roster, trainee or medbay effects). The careless reply costs 2 Trust. Asking Galen-VII about your own file earns +1 Trust by itself. The staff cooldowns are unchanged (4 weeks per topic).
 - The bots never talk, so the balance gates are unaffected.
+
+## 8.1.1: fixes from the 8.1 review
+
+- A dialogue reply that leads on to a follow-up cannot be applied as a final choice (refused: finish the exchange). Only complete paths (`question>reply`) are applied.
+- On a topic's cooldown, `applyDialogueChoice` reports `feel: {}` and `onCooldown: true`, and the reply says nothing changes this month. The reaction line reads only what was actually applied.
+- Reply buttons hide these until the reply is given: Morale, Stress, Trust, XP, Renown, the rebels' trust (`plotTrust`), other fighters' feelings (`byCoreId`), and the staff's effects on the roster, trainees and the medbay. Suspicion is shown (it was hidden in 8.1.0).
+- No number changes.

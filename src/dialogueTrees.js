@@ -1305,10 +1305,12 @@ export function getHubTopics(run, f) {
       });
     }
   }
+  // 8.1.1: an everyday topic already talked over this month (the past: already told) is marked, so you know it changes nothing.
+  const recent = (key) => (isHubTopicRewardReady(run, d, key) ? {} : { recent: key === 'ask_past' ? 'already told you' : 'talked this month' });
   topics.push(
-    { id: 'ask_arena', topic: 'ask_arena', scene: 'ask_arena', label: `Ask about ${arenaLabelMid(topTier)}`, priority: 20, queued: false },
-    { id: 'ask_room', topic: 'ask_room', scene: 'ask_room', label: 'Ask about their quarters', priority: 18, queued: false },
-    { id: 'ask_past', topic: 'ask_past', scene: 'ask_past', label: 'Ask about their past', priority: 15, queued: false },
+    { id: 'ask_arena', topic: 'ask_arena', scene: 'ask_arena', label: `Ask about ${arenaLabelMid(topTier)}`, priority: 20, queued: false, ...recent('ask_arena') },
+    { id: 'ask_room', topic: 'ask_room', scene: 'ask_room', label: 'Ask about their quarters', priority: 18, queued: false, ...recent('ask_room') },
+    { id: 'ask_past', topic: 'ask_past', scene: 'ask_past', label: 'Ask about their past', priority: 15, queued: false, ...recent('ask_past') },
   );
   return topics;
 }
@@ -3583,7 +3585,8 @@ function hubToneEffects(voice, tone, topicId) {
 }
 
 /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */
-export function reactionLine(name, eff = {}) {
+export function reactionLine(name, eff = {}, opts = {}) {
+  if (opts.onCooldown) return `${name} has heard this from you recently. Nothing changes this month.`;
   const score = (typeof eff.trust === 'number' ? eff.trust : 0) + (typeof eff.morale === 'number' ? eff.morale / 2 : 0);
   if (score >= 4) return `${name} is clearly glad you said that.`;
   if (score >= 1.5) return `${name} seems to appreciate that.`;
@@ -4044,6 +4047,8 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
     const tree = resolveDialogueTree(run, staff, cleanStaffScene);
     const chosen = resolveChoicePath(tree, choiceId);
     if (!chosen) refuse('Unknown dialogue choice.');
+    if (chosen.followUp) refuse('Finish the exchange first: choose what you say next.');
+  if (chosen.followUp) refuse('Finish the exchange first: choose what you say next.');
     if (chosen.locked) refuse(chosen.lockReason || 'That dialogue choice is locked.');
 
     // Validation passed: safe to initialize and mutate staff dialogue state.
@@ -4124,6 +4129,9 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
       choiceId: chosen.id,
       choice: chosen,
       effects: eff,
+      // 8.1.1: how they took it, only when it counted (on a topic's cooldown nothing changes, so nothing is felt).
+      feel: rewardReady ? (chosen.effects ?? {}) : {},
+      onCooldown: !rewardReady,
       responseText: chosen.responseText ?? '',
       replySpeaker,
       nextNode: chosen.next ? tree.nodes[chosen.next] : null,
@@ -4168,6 +4176,7 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
   const tree = resolveDialogueTree(run, fighter, cleanId);
   const chosen = resolveChoicePath(tree, choiceId);
   if (!chosen) refuse('Unknown dialogue choice.');
+  if (chosen.followUp) refuse('Finish the exchange first: choose what you say next.');
   if (chosen.locked) refuse(chosen.lockReason || 'That dialogue choice is locked.');
 
   // All validations passed: safe to prune and ensure fighter.dialogue.
@@ -4323,6 +4332,8 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
     choiceId: chosen.id,
     choice: chosen,
     effects: eff,
+    feel: allowNumericRewards ? (chosen.effects ?? {}) : {},
+    onCooldown: !allowNumericRewards,
     responseText: chosen.responseText ?? '',
     replySpeaker,
     nextNode: chosen.next ? tree.nodes[chosen.next] : null,

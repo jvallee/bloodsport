@@ -1163,8 +1163,8 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | [src/dialogueTrees.js:2985](../src/dialogueTrees.js#L2985) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
 | [src/dialogueTrees.js:3060](../src/dialogueTrees.js#L3060) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
 | [src/dialogueTrees.js:3075](../src/dialogueTrees.js#L3075) | title: 'Trainer Room · Post Vacant', |
-| [src/dialogueTrees.js:3620](../src/dialogueTrees.js#L3620) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
-| [src/dialogueTrees.js:3634](../src/dialogueTrees.js#L3634) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
+| [src/dialogueTrees.js:3621](../src/dialogueTrees.js#L3621) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
+| [src/dialogueTrees.js:3635](../src/dialogueTrees.js#L3635) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
 
 ## 22. Fighter voices, last words & Level-3 backstories (`src/voices.js`, PLACEHOLDER)
 
@@ -1245,10 +1245,10 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 |---|---|
 | [src/dialogueTrees.js:1623](../src/dialogueTrees.js#L1623) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/dialogueTrees.js:1861](../src/dialogueTrees.js#L1861) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:3640](../src/dialogueTrees.js#L3640) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
-| [src/dialogueTrees.js:3716](../src/dialogueTrees.js#L3716) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
-| [src/dialogueTrees.js:3769](../src/dialogueTrees.js#L3769) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
-| [src/dialogueTrees.js:3824](../src/dialogueTrees.js#L3824) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:3641](../src/dialogueTrees.js#L3641) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
+| [src/dialogueTrees.js:3717](../src/dialogueTrees.js#L3717) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
+| [src/dialogueTrees.js:3770](../src/dialogueTrees.js#L3770) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
+| [src/dialogueTrees.js:3825](../src/dialogueTrees.js#L3825) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
 
 ## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
@@ -1295,5 +1295,5 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 | [src/dialogueTrees.js:2782](../src/dialogueTrees.js#L2782) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
 | [src/dialogueTrees.js:2939](../src/dialogueTrees.js#L2939) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
 | [src/dialogueTrees.js:2940](../src/dialogueTrees.js#L2940) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
-| [src/dialogueTrees.js:3655](../src/dialogueTrees.js#L3655) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
-| [src/dialogueTrees.js:3693](../src/dialogueTrees.js#L3693) | leadText: `You ask ${fName} about the quarters.`, |
+| [src/dialogueTrees.js:3656](../src/dialogueTrees.js#L3656) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
+| [src/dialogueTrees.js:3694](../src/dialogueTrees.js#L3694) | leadText: `You ask ${fName} about the quarters.`, |

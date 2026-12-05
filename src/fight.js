@@ -833,7 +833,7 @@ export function hypeOf(m) {
 export const mortalDanger = (c) => c.f.alive && effectiveInjuries(c.f) >= deathGateAt(c.f, c.arena, c.disabled);
 
 export function throwTowel(m) {
-  if (!canThrowTowel(m)) throw new Error('You can only capitulate between rounds.');
+  if (!canThrowTowel(m)) throw new Refused('You can only capitulate between rounds.');
   m.over = true;
   m.result = { winner: 'B', reason: 'towel' };
 }
