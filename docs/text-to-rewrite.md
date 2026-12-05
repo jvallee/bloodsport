@@ -1155,16 +1155,16 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | [src/dialogueTrees.js:2594](../src/dialogueTrees.js#L2594) | unit91: 'A Temple of Hades under the flagstones. Expensive, Lanista, and far cleaner than Vulcan\'s butchers.', |
 | [src/dialogueTrees.js:2720](../src/dialogueTrees.js#L2720) | // PLACEHOLDER: Personal request ask / fulfilled / refused wrapper scenes for the designer. |
 | [src/dialogueTrees.js:2729](../src/dialogueTrees.js#L2729) | title: ctx?.label ?? f?.want?.label ?? 'A Personal Request', |
-| [src/dialogueTrees.js:2839](../src/dialogueTrees.js#L2839) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
-| [src/dialogueTrees.js:2860](../src/dialogueTrees.js#L2860) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
-| [src/dialogueTrees.js:2925](../src/dialogueTrees.js#L2925) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
-| [src/dialogueTrees.js:2940](../src/dialogueTrees.js#L2940) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
-| [src/dialogueTrees.js:3015](../src/dialogueTrees.js#L3015) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
-| [src/dialogueTrees.js:3021](../src/dialogueTrees.js#L3021) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
-| [src/dialogueTrees.js:3096](../src/dialogueTrees.js#L3096) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
-| [src/dialogueTrees.js:3111](../src/dialogueTrees.js#L3111) | title: 'Trainer Room · Post Vacant', |
-| [src/dialogueTrees.js:3657](../src/dialogueTrees.js#L3657) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
-| [src/dialogueTrees.js:3671](../src/dialogueTrees.js#L3671) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
+| [src/dialogueTrees.js:2862](../src/dialogueTrees.js#L2862) | // PLACEHOLDER: Bond formed and grief wrapper scenes for the designer. |
+| [src/dialogueTrees.js:2883](../src/dialogueTrees.js#L2883) | fighterText: lastBeat?.text ?? 'We stand together on the sand now.', |
+| [src/dialogueTrees.js:2948](../src/dialogueTrees.js#L2948) | // PLACEHOLDER: Mercy vs. execution post-bout scenes for the designer. |
+| [src/dialogueTrees.js:2963](../src/dialogueTrees.js#L2963) | unit91: 'They were already beaten. Killing them changed nothing but the noise. Humans like the noise. I did as you ordered, Lanista. Do not ask me to cheer.', |
+| [src/dialogueTrees.js:3038](../src/dialogueTrees.js#L3038) | // PLACEHOLDER: Hades revival and Vulcan Revenant death-and-return scenes for the designer. |
+| [src/dialogueTrees.js:3044](../src/dialogueTrees.js#L3044) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
+| [src/dialogueTrees.js:3119](../src/dialogueTrees.js#L3119) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
+| [src/dialogueTrees.js:3134](../src/dialogueTrees.js#L3134) | title: 'Trainer Room · Post Vacant', |
+| [src/dialogueTrees.js:3680](../src/dialogueTrees.js#L3680) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
+| [src/dialogueTrees.js:3694](../src/dialogueTrees.js#L3694) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
 
 ## 22. Fighter voices, last words & Level-3 backstories (`src/voices.js`, PLACEHOLDER)
 
@@ -1245,10 +1245,10 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 |---|---|
 | [src/dialogueTrees.js:1659](../src/dialogueTrees.js#L1659) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/dialogueTrees.js:1897](../src/dialogueTrees.js#L1897) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:3677](../src/dialogueTrees.js#L3677) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
-| [src/dialogueTrees.js:3753](../src/dialogueTrees.js#L3753) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
-| [src/dialogueTrees.js:3806](../src/dialogueTrees.js#L3806) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
-| [src/dialogueTrees.js:3861](../src/dialogueTrees.js#L3861) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:3700](../src/dialogueTrees.js#L3700) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
+| [src/dialogueTrees.js:3776](../src/dialogueTrees.js#L3776) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
+| [src/dialogueTrees.js:3829](../src/dialogueTrees.js#L3829) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
+| [src/dialogueTrees.js:3884](../src/dialogueTrees.js#L3884) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
 
 ## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
@@ -1257,18 +1257,18 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 
 | Where | Text |
 |---|---|
-| [src/dialogueTrees.js:3475](../src/dialogueTrees.js#L3475) | // 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up |
-| [src/dialogueTrees.js:3478](../src/dialogueTrees.js#L3478) | const HUB_TONE_TASTE = { |
-| [src/dialogueTrees.js:3494](../src/dialogueTrees.js#L3494) | // What they say when you ask the follow-up question: [arena, room, past]. |
-| [src/dialogueTrees.js:3553](../src/dialogueTrees.js#L3553) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
-| [src/dialogueTrees.js:3583](../src/dialogueTrees.js#L3583) | const HUB_TOPIC_REPLIES = { |
-| [src/dialogueTrees.js:3621](../src/dialogueTrees.js#L3621) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
-| [src/dialogueTrees.js:3189](../src/dialogueTrees.js#L3189) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
-| [src/dialogueTrees.js:3249](../src/dialogueTrees.js#L3249) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
-| [src/dialogueTrees.js:3352](../src/dialogueTrees.js#L3352) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
-| [src/dialogueTrees.js:3387](../src/dialogueTrees.js#L3387) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file). |
-| [src/dialogueTrees.js:3423](../src/dialogueTrees.js#L3423) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune). |
-| [src/dialogueTrees.js:3458](../src/dialogueTrees.js#L3458) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up). |
+| [src/dialogueTrees.js:3498](../src/dialogueTrees.js#L3498) | // 8.1 PLACEHOLDER: everyday topics are a short exchange. You can close warmly, close bluntly, or ask a follow-up |
+| [src/dialogueTrees.js:3501](../src/dialogueTrees.js#L3501) | const HUB_TONE_TASTE = { |
+| [src/dialogueTrees.js:3517](../src/dialogueTrees.js#L3517) | // What they say when you ask the follow-up question: [arena, room, past]. |
+| [src/dialogueTrees.js:3576](../src/dialogueTrees.js#L3576) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
+| [src/dialogueTrees.js:3606](../src/dialogueTrees.js#L3606) | const HUB_TOPIC_REPLIES = { |
+| [src/dialogueTrees.js:3644](../src/dialogueTrees.js#L3644) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
+| [src/dialogueTrees.js:3212](../src/dialogueTrees.js#L3212) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
+| [src/dialogueTrees.js:3272](../src/dialogueTrees.js#L3272) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
+| [src/dialogueTrees.js:3375](../src/dialogueTrees.js#L3375) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
+| [src/dialogueTrees.js:3410](../src/dialogueTrees.js#L3410) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what's in your file). |
+| [src/dialogueTrees.js:3446](../src/dialogueTrees.js#L3446) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (the tune). |
+| [src/dialogueTrees.js:3481](../src/dialogueTrees.js#L3481) | // 8.1 PLACEHOLDER: Galen-VII's follow-up (what keeps him up). |
 | [src/dialogueTrees.js:1754](../src/dialogueTrees.js#L1754) | responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`, |
 | [src/dialogueTrees.js:1770](../src/dialogueTrees.js#L1770) | responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`, |
 | [src/dialogueTrees.js:1777](../src/dialogueTrees.js#L1777) | responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`, |
@@ -1285,18 +1285,18 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 | [src/dialogueTrees.js:2638](../src/dialogueTrees.js#L2638) | responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`, |
 | [src/dialogueTrees.js:2713](../src/dialogueTrees.js#L2713) | responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`, |
 | [src/dialogueTrees.js:2755](../src/dialogueTrees.js#L2755) | responseText: `"So it is." ${fName} straightens up and steps back into line.`, |
-| [src/dialogueTrees.js:2775](../src/dialogueTrees.js#L2775) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
-| [src/dialogueTrees.js:2782](../src/dialogueTrees.js#L2782) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
-| [src/dialogueTrees.js:2804](../src/dialogueTrees.js#L2804) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
-| [src/dialogueTrees.js:3008](../src/dialogueTrees.js#L3008) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
-| [src/dialogueTrees.js:3041](../src/dialogueTrees.js#L3041) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
+| [src/dialogueTrees.js:2798](../src/dialogueTrees.js#L2798) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
+| [src/dialogueTrees.js:2805](../src/dialogueTrees.js#L2805) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
+| [src/dialogueTrees.js:2827](../src/dialogueTrees.js#L2827) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
+| [src/dialogueTrees.js:3031](../src/dialogueTrees.js#L3031) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
+| [src/dialogueTrees.js:3064](../src/dialogueTrees.js#L3064) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
 | [src/dialogueTrees.js:2695](../src/dialogueTrees.js#L2695) | leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`, |
-| [src/dialogueTrees.js:2796](../src/dialogueTrees.js#L2796) | leadText: `${fName} seeks you out. The request has been met.`, |
-| [src/dialogueTrees.js:2818](../src/dialogueTrees.js#L2818) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
-| [src/dialogueTrees.js:2975](../src/dialogueTrees.js#L2975) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
-| [src/dialogueTrees.js:2976](../src/dialogueTrees.js#L2976) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
-| [src/dialogueTrees.js:3692](../src/dialogueTrees.js#L3692) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
-| [src/dialogueTrees.js:3730](../src/dialogueTrees.js#L3730) | leadText: `You ask ${fName} about the quarters.`, |
+| [src/dialogueTrees.js:2819](../src/dialogueTrees.js#L2819) | leadText: `${fName} seeks you out. The request has been met.`, |
+| [src/dialogueTrees.js:2841](../src/dialogueTrees.js#L2841) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
+| [src/dialogueTrees.js:2998](../src/dialogueTrees.js#L2998) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
+| [src/dialogueTrees.js:2999](../src/dialogueTrees.js#L2999) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
+| [src/dialogueTrees.js:3715](../src/dialogueTrees.js#L3715) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
+| [src/dialogueTrees.js:3753](../src/dialogueTrees.js#L3753) | leadText: `You ask ${fName} about the quarters.`, |
 
 ## 26. New in 8.1.2: requests that fit the house (first drafts by Claude, PLACEHOLDER)
 
@@ -1304,6 +1304,7 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 
 | Where | Text |
 |---|---|
+| [src/dialogueTrees.js:2770](../src/dialogueTrees.js#L2770) | // 8.1.2 PLACEHOLDER: the request they no longer need to make. |
 | [src/dialogueTrees.js:435](../src/dialogueTrees.js#L435) | // 8.1.2 PLACEHOLDER: Vaelen isn't here yet. |
 | [src/dialogueTrees.js:439](../src/dialogueTrees.js#L439) | // 8.1.2 PLACEHOLDER: the Oracle half of the request. |
 | [src/dialogueTrees.js:443](../src/dialogueTrees.js#L443) | // 8.1.2 PLACEHOLDER: the sulk when Vaelen isn't here. |

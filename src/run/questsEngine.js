@@ -216,25 +216,8 @@ export function wantDone(run, f) {
   delete f.want;
 }
 
-// 8.1.2: a companion's next request that is already met when it comes up (Vaelen holding three titles when
-// "Become Champion" is next) is settled as done, with the usual thanks and reward, instead of being asked.
-// Before, it was offered anyway, or sat unasked and stopped the rest of the chain.
-function settleMetCoreWants(run, f) {
-  for (let guard = 0; guard < 8 && !f.want; guard++) {
-    const cw = nextCoreWant(run, f);
-    if (!cw?.test?.(run, f)) return;
-    f.want = {
-      id: cw.key ? 'room' : cw.id, coreWantId: cw.id,
-      label: coreWantText(cw, 'label', run, f), goal: coreWantText(cw, 'goal', run, f),
-      key: cw.key ?? null, item: cw.item ?? null, since: run.week, until: null,
-    };
-    wantDone(run, f);
-  }
-}
-
 export function checkWants(run) {
   for (const f of run.roster) {
-    if (!f.want && f.coreId && CORE_WANTS[f.coreId] && f.status !== 'dead') settleMetCoreWants(run, f);
     const w = f.want;
     if (!w) continue;
     if (wantMet(run, f, w)) wantDone(run, f);

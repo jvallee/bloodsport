@@ -1324,8 +1324,7 @@ export function getHubTopics(run, f) {
     });
   }
   const nextWant = nextCoreWant(run, f);
-  // 8.1.2: a request already met isn't asked (checkWants settles it).
-  if (!f.want && nextWant && !nextWant.test?.(run, f)) {
+  if (!f.want && nextWant) {
     const wId = nextWant.id;
     const alreadyQueued = queue.some((q) => normalizeSceneId(q?.id) === `want_asked_${wId}`);
     if (!alreadyQueued) {
@@ -1333,7 +1332,8 @@ export function getHubTopics(run, f) {
         id: `want_asked_${wId}`,
         topic: `want_asked_${wId}`,
         scene: `want_asked_${wId}`,
-        label: `✦ Personal request: ${nextWant.title ?? 'Speak of what they need'}`,
+        // 8.1.2: a request already met says so; its scene settles it instead of asking (bots never talk, so no balance change).
+        label: `✦ Personal request: ${nextWant.title ?? 'Speak of what they need'}${nextWant.test?.(run, f) ? ' (already done)' : ''}`,
         priority: 55,
         queued: false,
       });
@@ -2753,6 +2753,29 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
             effects: {},
             responseSpeaker: 'narrator',
             responseText: `"So it is." ${fName} straightens up and steps back into line.`,
+          },
+        ],
+        run,
+      });
+    }
+    // 8.1.2: the next request is already met (a three-time Champion asked to become Champion): nothing to ask for.
+    if (item.test?.(run, f)) {
+      return buildNormalizedTree({
+        id,
+        coreId,
+        fighter: f,
+        title: `Request: ${item.title ?? coreWantText(item, 'label', run, f)}`,
+        isQueued,
+        leadText: `${fName} steps aside with you after morning roll-call, then stops.`,
+        // 8.1.2 PLACEHOLDER: the request they no longer need to make.
+        fighterText: 'I came to ask you for something, Lanista. Then I remembered you had already given it to me.',
+        choices: [
+          {
+            id: 'accept_want',
+            label: `Then it's settled. (${coreWantText(item, 'goal', run, f)})`,
+            effects: { trust: 5, morale: 4, acceptWant: item.id },
+            responseSpeaker: 'narrator',
+            responseText: `"So it is. Thank you, Lanista." ${fName} heads back to the yard.`,
           },
         ],
         run,

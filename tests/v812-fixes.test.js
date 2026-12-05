@@ -112,21 +112,25 @@ test('8.1.2: Vaelen only asks about Tarek once Tarek is in the house; otherwise 
   assert.ok(draftCompanion);
 });
 
-test('8.1.2: a request already met before it comes up is settled, not asked; the chain moves on', async () => {
-  const { createRun, resolveDialogueTree } = await import('../src/run.js');
+test('8.1.2: a request already met is not asked again; the hub says it is done and one reply settles it', async () => {
+  const { createRun, resolveDialogueTree, applyDialogueChoice } = await import('../src/run.js');
   const { checkWants } = await import('../src/run/questsEngine.js');
-  const { getHubTopics, CORE_WANTS } = await import('../src/dialogueTrees.js');
+  const { getHubTopics } = await import('../src/dialogueTrees.js');
   const run = createRun(4245, { companions: ['elf'] });
   const elf = run.roster.find((f) => f.coreId === 'elf');
   delete elf.want;
   elf.dialogue.wantChain = { index: 3, completed: ['elf_whetstone', 'elf_bond_basa', 'elf_gallery_or_liaison'], refused: [] };
   elf.titles = [{ tier: 1 }, { tier: 2 }, { tier: 3 }];
-  assert.ok(!getHubTopics(run, elf).some((t) => t.id === 'want_asked_elf_imperial_champion'), 'a triple Champion is not asked to become Champion');
+  const topic = getHubTopics(run, elf).find((t) => t.id === 'want_asked_elf_imperial_champion');
+  assert.match(topic.label, /already done/);
+  const tree = resolveDialogueTree(run, elf, 'want_asked_elf_imperial_champion');
+  const said = JSON.stringify(tree.beats);
+  assert.doesNotMatch(said, /Put me in the Final/, 'a triple Champion is not asked to become Champion');
+  assert.deepEqual(tree.choices.map((c) => c.id), ['accept_want'], 'no refusing a request that is already met');
+  applyDialogueChoice(run, elf.id, 'want_asked_elf_imperial_champion', 'accept_want');
   checkWants(run);
   assert.ok(elf.dialogue.wantChain.completed.includes('elf_imperial_champion'), 'the met request counts as done');
   assert.ok(!elf.want);
-  assert.equal(CORE_WANTS.elf.length, 4);
-  assert.ok(resolveDialogueTree);
 });
 
 test('8.1.2: the friendship requests never talk about a companion who is not in the house', async () => {
