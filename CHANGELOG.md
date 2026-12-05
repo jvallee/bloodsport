@@ -2,7 +2,9 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
-## Unreleased (8.1.1): fixes from the 8.1 review
+## 8.1.1 (2026-12-05): fixes from the 8.1 review and playtest
+
+Built on 8.1.0. Saves load as they are (the save format stays **8**). No dice roll changes: the balance run passes all 24 gates with the same report as 8.1.0.
 
 - **The reaction after a reply is honest.** When a topic has already changed something this month, the reply now says "has heard this from you recently. Nothing changes this month." Before, it described a feeling that hadn't counted, which also let you test every reply for free.
 - **Suspicion shows on reply buttons again.** It's a risk to the house, not a feeling, so you see it before you choose, as in 8.0. How people feel (their Morale, Stress and Trust, and a staff member's effect on the roster) stays hidden until you speak.
