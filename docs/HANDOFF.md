@@ -1,6 +1,6 @@
 # Blood and Circus (formerly Bloodsport): handoff for the next agent
 
-## Start here: the current state (8.1.1, 2026-11-28)
+## Start here: the current state (8.1.2, 2026-12-05)
 
 - **Version:** 8.1.x is live at https://jvallee.github.io/bloodsport/ (`src/version.js`, kept equal to `package.json`). The save format is **8** (`SAVE_VERSION` in `src/run/helpers.js`; migrations in `src/run/migrations.js`).
 - **Releasing:** merge the release branch into `main` and push. GitHub Pages deploys `main` as it is, and `.github/workflows/tag-release.yml` tags `v<VERSION>` (Claude sessions can push branches but not tags). The user deletes old branches.
@@ -10,10 +10,12 @@
   - 8.0.1: fixes and the guided tutorial to the first Boss.
   - 8.1.0: conversations. Everyday and staff topics are a short exchange (`question>reply` choice paths, `resolveChoicePath` in `src/dialogueTrees.js`). Feelings are hidden on reply buttons until you speak. Each voice has a hidden taste in tone (`HUB_TONE_TASTE`).
   - 8.1.1: fixes from the 8.1 review.
+  - 8.1.2: fixes and polish from two playtests (a text career and a browser UX pass): consistent fight numbers, requests that fit the house, narration and text-client fixes, a compact phone tutorial, draft feedback, a shorter Week 0 Market, phone top-bar captions, a red Send for deadly fights, and a new-arena heads-up.
 - **Open decisions for the designer:**
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
-- **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations. After code edits, run `npm run text-index` then `-- --check`.
+  - **Two balance picks waiting on sweep tables** (from the 8.1.2 playtest; nothing changed yet): pausing the fame expectation in winter or letting a Mutinous fighter volunteer for one fight (the mutiny spiral), and softening the Favour lost for repeat losses to the same Boss. See `docs/roadmap-v2.md`, "v8.1.2".
+- **Text:** new lines are first drafts marked PLACEHOLDER and listed in `docs/text-to-rewrite.md`. Section 25 is the 8.1 conversations; 26 and 27 are 8.1.2's requests, narration and arena heads-up. After code edits, run `npm run text-index` then `-- --check`.
 - **How patches arrive:** the user sometimes forwards a reviewer's patch file by email. Read it, judge it, apply it on a branch, rerun the tests and the gates, and report back.
 - **Style the user wants:**
   - Plain British English in the CHANGELOG and in player text.

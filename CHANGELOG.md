@@ -2,7 +2,9 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
-## Unreleased (8.1.2): fixes and polish from the playtests
+## 8.1.2 (2026-12-05): fixes and polish from the playtests
+
+Built on 8.1.1. Saves load as they are (the save format stays **8**). One rules change touches the balance: a companion's request that is already met is settled at once and its chain moves on (details in `docs/fight-rules.md`). The balance run passes all 24 gates (GATES_PLACEHOLDER).
 
 - **The cousin in the cells is family now.** He is the same kind as the fighter who asks for him. A human's cousin used to come out of the cells as an Android with an Android's past. Once you've bought him out, the plea "There isn't much time" no longer plays afterwards.
 - **A tidier start on a phone.** The steward's tutorial step is two lines on a phone, with "More" to read the rest and the step list. In a fight, the tutorial tip now sits below the tactics, so the story leads straight into your choices.
