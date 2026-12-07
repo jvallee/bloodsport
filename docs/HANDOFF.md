@@ -15,7 +15,7 @@
   - 8.1.4: the Boss arena warns what a loss does to Favour, and a fight that could end the career asks first (`bossFavorRisk`). Display only.
   - 8.1.5: a wording pass (197 lines from the 8.1.0 review reworded, all first drafts), and the line after a reply reads the last reply on its own (`feel` and `feelBefore` from `applyDialogueChoice`, `reactionLine`). Text and display only: the bots play out exactly as on 8.1.4 (`docs/roadmap-v2.md`, "v8.1.5").
 - **Open decisions for the designer:**
-  - **The lines held back from the 8.1.0 review** (58 of 257) and its three rulings on voice: whether fighters say "Boss", whether Galen-VII uses contractions, and whether fighters blame Vane for the Emperor's summons (`docs/roadmap-v2.md`, "v8.1.5").
+  - **The lines held back from the 8.1.0 review** (60 of 257 not reworded; 2 of those are fixed in code, so 58 are still open) and its three rulings on voice: whether fighters say "Boss", whether Galen-VII uses contractions, and whether fighters blame Vane for the Emperor's summons (`docs/roadmap-v2.md`, "v8.1.5").
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").
   - **Should a companion's request that is already met complete by itself?** Tried for 8.1.2 and held back: it failed "The evil road is easier" at +4 (`docs/roadmap-v2.md`, "v8.1.2").

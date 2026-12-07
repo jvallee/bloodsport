@@ -106,7 +106,7 @@ test('8.1.5: reactionLine alone: the earlier feeling only changes the wording wh
 });
 
 test('8.1.5: the text client prints the same line', () => {
-  const s = createSession({ seed: 9 });
+  const s = createSession(9);
   s.exec('draft elf');
   const out = s.exec('talk elf ask_room ask_sleep>room_see_to_it');
   assert.match(out, /Vaelen: How generous\./);
@@ -128,4 +128,31 @@ test('8.1.5: the conversation window shows that line beside the numbers for the 
   assert.match(html, /\+2 Morale/);
   assert.match(html, /\+1 Trust/);
   assert.deepEqual(talkFeeling(null), { effects: {}, feel: {}, feelBefore: {}, onCooldown: false });
+});
+
+// Follow-up to the patch (its review noted the staff half had no test of its own): house staff go through the second
+// path in src/dialogueTrees.js (the staff reply), and report the last reply's feeling the same way.
+test('8.1.5: house staff report the last reply\'s own feeling, with the question\'s beside it', async () => {
+  const { resolveDialogueTree, resolveChoicePath } = await import('../src/run.js');
+  const { getStaffActor } = await import('../src/dialogueTrees.js');
+  const scenes = {
+    'staff:trainer': ['staff_trainer_fighters', 'staff_trainer_regimen'],
+    'staff:doctor': ['staff_doctor_wounds'],
+    'staff:steward': ['staff_steward_cast', 'staff_steward_aria', 'staff_steward_ledger'],
+  };
+  for (const [id, list] of Object.entries(scenes)) {
+    for (const scene of list) {
+      const run = createRun(87);
+      const actor = getStaffActor(id);
+      const tree = resolveDialogueTree(run, actor, scene);
+      const probe = tree.choices.find((c) => c.followUp);
+      const careless = probe.followUp.choices[1];
+      const own = resolveChoicePath(tree, careless.path).lastEffects;
+      const res = applyGameAction({ run }, 'talk-choice', { id, scene, choice: careless.path });
+      assert.deepEqual(res.feel, own, `${scene}: the feeling is the careless reply's own`);
+      assert.deepEqual(res.feelBefore, resolveChoicePath(tree, careless.path).earlierEffects, `${scene}: the question's feeling is beside it`);
+      assert.ok(res.feel.trust < 0, `${scene}: the careless reply costs Trust`);
+      assert.doesNotMatch(reactionLine(actor.name, res.feel, { onCooldown: res.onCooldown, before: res.feelBefore }), /appreciate|glad you said|well enough/, scene);
+    }
+  }
 });
