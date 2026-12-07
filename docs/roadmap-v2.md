@@ -445,7 +445,8 @@ bots never use. Whether the chain should move on by itself is the designer's cal
 
 ### v8.1.5 (a wording pass and the line after a reply)
 
-No rule or number changed, so `npm run check` was not re-run and the gates are 8.1.3's. Instead the bots were traced
+No rule or number changed. On applying the patch, `npm run check` (300 careers, cloud session) gave **24/24**, the report
+identical to 8.1.3's line for line. Before that, the patch's author traced the bots
 against 8.1.4 on the same seeds, comparing every dice stream and the numeric state week by week (42 seeds in each of
 careful, reckless, rebel, loyalist, brawler, the Long Road, full Legacy, Heat 1 and Heat 3): 378 bot careers on 8.1.4's seeds play out the same on 8.1.5, with every dice stream, draw count and number equal week by week; the saves differ only in their text.
 The bots never talk, so the conversation change is covered by `tests/v815-reaction.test.js`, not by the gates.
