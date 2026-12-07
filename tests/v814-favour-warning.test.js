@@ -1,4 +1,4 @@
-// 8.1.3: a playtester was executed after losing to the same Boss again and again without seeing it coming. Before a
+// 8.1.4: a playtester was executed after losing to the same Boss again and again without seeing it coming. Before a
 // fight with your top arena's Boss, the page and the text client say what a loss does to Favour, and a fighter sent
 // when a loss would end the career is sent only after a yes. No numbers change.
 import { test } from 'node:test';
@@ -19,7 +19,7 @@ function atBoss(favor) {
   return { run, f, bout, loss: -bossLossFavor(1, run) };
 }
 
-test('8.1.3: no Favour warning away from your top arena\'s Boss', () => {
+test('8.1.4: no Favour warning away from your top arena\'s Boss', () => {
   const run = createRun(3);
   recruit(run, run.market[0].id);
   advanceToTournament(run);
@@ -27,7 +27,7 @@ test('8.1.3: no Favour warning away from your top arena\'s Boss', () => {
   assert.equal(bossFavorRisk(run, 1), null);
 });
 
-test('8.1.3: with Favour to spare, the Boss stakes say what a loss leaves', () => {
+test('8.1.4: with Favour to spare, the Boss stakes say what a loss leaves', () => {
   const { run, loss } = atBoss(50);
   const r = bossFavorRisk(run, 1);
   assert.equal(r.ends, false);
@@ -36,7 +36,7 @@ test('8.1.3: with Favour to spare, the Boss stakes say what a loss leaves', () =
   assert.match(r.text, new RegExp(`You have 50 Favour; losing to the Boss leaves ${50 - loss}\\.`));
 });
 
-test('8.1.3: when one more loss after this would end the career, it says so', () => {
+test('8.1.4: when one more loss after this would end the career, it says so', () => {
   const { run, loss } = atBoss(0);
   run.favor = loss + 3; // a loss leaves 3, and the next would end it
   const r = bossFavorRisk(run, 1);
@@ -45,7 +45,7 @@ test('8.1.3: when one more loss after this would end the career, it says so', ()
   assert.match(r.text, /leaves 3, and one more loss after that ends the career/);
 });
 
-test('8.1.3: when a loss would end the career, it says so plainly', () => {
+test('8.1.4: when a loss would end the career, it says so plainly', () => {
   const { run, loss } = atBoss(0);
   run.favor = loss; // exactly 0 after a loss is execution
   const r = bossFavorRisk(run, 1);
@@ -54,7 +54,7 @@ test('8.1.3: when a loss would end the career, it says so plainly', () => {
   assert.match(r.text, new RegExp(`A loss here ends the career: you have ${loss} Favour and losing to the Boss costs ${loss}\\.`));
 });
 
-test('8.1.3: it counts how often this Boss has beaten you', () => {
+test('8.1.4: it counts how often this Boss has beaten you', () => {
   const { run } = atBoss(60);
   run.history.push({ week: 1, tier: 1, boss: true, top: true, won: false }, { week: 2, tier: 1, boss: true, top: true, won: false }, { week: 3, tier: 2, boss: true, won: false }, { week: 4, tier: 1, boss: true, won: true });
   assert.match(bossFavorRisk(run, 1).text, /This Boss has beaten you 2 times\./);
@@ -63,7 +63,7 @@ test('8.1.3: it counts how often this Boss has beaten you', () => {
   assert.match(bossFavorRisk(run, 1).text, /This Boss has beaten you once\./);
 });
 
-test('8.1.3: the arena shows the warning, and a Send that would end the career is red and asks first', async () => {
+test('8.1.4: the arena shows the warning, and a Send that would end the career is red and asks first', async () => {
   const { arenaBlock, sendButton } = await import('../src/ui/views.js');
   const odds = () => ({ win: 0.5, injury: 0.2, death: 0 });
   const { run, f, bout, loss } = atBoss(0);
@@ -81,13 +81,13 @@ test('8.1.3: the arena shows the warning, and a Send that would end the career i
   assert.match(arenaBlock(run, 1, odds), /class="sub favour-risk"[^>]*>⚖ You have 80 Favour/);
 });
 
-test('8.1.3: the page asks before a fight that could end the career (both risks named when both apply)', () => {
+test('8.1.4: the page asks before a fight that could end the career (both risks named when both apply)', () => {
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.match(main, /risks\.includes\('favor'\)/);
   assert.match(main, /a loss here ends the career/i);
 });
 
-test('8.1.3: the text client prints the Boss Favour line', async () => {
+test('8.1.4: the text client prints the Boss Favour line', async () => {
   const { createSession } = await import('../scripts/play-text.js');
   const s = createSession(3, { oddsSamples: 20 });
   s.run.favor = 50;

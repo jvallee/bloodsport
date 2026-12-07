@@ -2,12 +2,17 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
+## 8.1.4 (2026-12-07): a warning before a Boss costs you the career
+
+Built on 8.1.3. Saves load as they are (the save format stays **8**). No numbers or dice change, so the balance run is 8.1.3's (24/24).
+
+- **You see a Boss coming for your Favour.** Before a fight with your top arena's Boss, the arena says how much Favour you have and what a loss would leave, and how many times this Boss has beaten you. It turns amber when one more loss after this one would end the career, and red when this one would. Sending a fighter into a fight that could end the career turns the Send button red and asks first. No numbers change.
+
 ## 8.1.3 (2026-12-05): a way out of a mutiny
 
 Built on 8.1.2. Saves load as they are (the save format stays **8**). This is a balance change, chosen by the designer from a sweep; the balance run passes all 24 gates.
 
 - **A way out of a mutiny.** A Mutinous fighter now takes one more fight to earn back their pride (one tournament, or the Emperor's summons), then refuses until their Morale climbs. A win can lift them out. In winter, when there are no tournaments, fame expects half as much, so Morale no longer sinks all winter with nothing you can do about it. This is a balance change; the numbers are in the rules doc.
-- **You see a Boss coming for your Favour.** Before a fight with your top arena's Boss, the arena says how much Favour you have and what a loss would leave, and how many times this Boss has beaten you. It turns amber when one more loss after this one would end the career, and red when this one would. Sending a fighter into a fight that could end the career turns the Send button red and asks first. No numbers change.
 
 ## 8.1.2 (2026-12-05): fixes and polish from the playtests
 

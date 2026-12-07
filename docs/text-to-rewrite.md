@@ -1324,7 +1324,7 @@ Vaelen's and Tarek's personal requests now have a second wording for when the ot
 
 ## 28. New in 8.1.3: the mutiny spiral (first drafts by Claude, PLACEHOLDER)
 
-A Mutinous fighter now takes one more fight before refusing, and fame expects half as much in winter. These lines explain it. The last four rows are the Boss Favour warning.
+A Mutinous fighter now takes one more fight before refusing, and fame expects half as much in winter. These lines explain it. The last four rows are 8.1.4's Boss Favour warning.
 
 | Where | Text |
 |---|---|

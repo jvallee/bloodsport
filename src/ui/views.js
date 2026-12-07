@@ -819,7 +819,7 @@ function rosterPanel(run) {
 // 8.1.2: when the odds say Death is High, the Send button turns red, says so, and asks before sending (src/main.js).
 export function sendButton(run, f, tier, bout, odds) {
   const label = bracketOf(run, tier)?.fighterId === f.id && bracketOf(run, tier).round > 0 ? `Fight the ${bracketRound(run, tier)}` : `Send (−${bout.buyIn} Prestige)`;
-  // 8.1.2: a High chance of dying; 8.1.3: a loss to the Boss would end the career. Either makes the button red and asks first.
+  // 8.1.2: a High chance of dying; 8.1.4: a loss to the Boss would end the career. Either makes the button red and asks first.
   const risks = [odds.death === 'High' ? 'death' : '', bossFavorRisk(run, tier)?.ends ? 'favor' : ''].filter(Boolean);
   const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : '';
   return buttonWhy(`${label}${note}`, 'fight', risks.length ? { id: f.id, tier, risk: risks.join(' ') } : { id: f.id, tier }, fightBlocker(run, f.id, tier), risks.length ? 'btn danger small' : 'btn primary small');

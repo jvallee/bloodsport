@@ -241,7 +241,7 @@ export function createSession(seed = 1, { oddsSamples = 400, setup = {} } = {}) 
     const stakes = arenaStakes(run, tier);
     // The long lower-arena rules print once per screen; later lower arenas point back to them.
     if (stakes) lines.push(!bout.top && tier !== GRAND_TIER && lowerShown++ ? '     Lower arena: same rules as above.' : `     ${stakes}`);
-    const favorRisk = bossFavorRisk(run, tier); // 8.1.3
+    const favorRisk = bossFavorRisk(run, tier); // 8.1.4
     if (favorRisk) lines.push(`     ⚖ ${favorRisk.ends ? 'WARNING: ' : ''}${favorRisk.text}`);
     const revealed = run.plot?.reveal === tier; // v6: a rebel visitor whispered it
     const ruleId = bout.boss ? bout.debuff : bout.top && (oracleLevel(run) >= 2 || revealed) && tier > 1 ? arena.debuff : null;

@@ -1,6 +1,6 @@
 # Blood and Circus (formerly Bloodsport): handoff for the next agent
 
-## Start here: the current state (8.1.3, 2026-12-05)
+## Start here: the current state (8.1.4, 2026-12-07)
 
 - **Version:** 8.1.x is live at https://jvallee.github.io/bloodsport/ (`src/version.js`, kept equal to `package.json`). The save format is **8** (`SAVE_VERSION` in `src/run/helpers.js`; migrations in `src/run/migrations.js`).
 - **Releasing:** merge the release branch into `main` and push. GitHub Pages deploys `main` as it is, and `.github/workflows/tag-release.yml` tags `v<VERSION>` (Claude sessions can push branches but not tags). The user deletes old branches.
@@ -11,7 +11,8 @@
   - 8.1.0: conversations. Everyday and staff topics are a short exchange (`question>reply` choice paths, `resolveChoicePath` in `src/dialogueTrees.js`). Feelings are hidden on reply buttons until you speak. Each voice has a hidden taste in tone (`HUB_TONE_TASTE`).
   - 8.1.1: fixes from the 8.1 review.
   - 8.1.2: fixes and polish from two playtests (a text career and a browser UX pass): consistent fight numbers, requests that fit the house, narration and text-client fixes, a compact phone tutorial, draft feedback, a shorter Week 0 Market, phone top-bar captions, a red Send for deadly fights, and a new-arena heads-up.
-  - 8.1.3: the mutiny spiral. A Mutinous fighter takes one more fight before refusing, and fame expects half as much in winter (`MORALE.winterExpects`, `MORALE.mutinyVolunteer`). The Boss arena also warns what a loss does to Favour (`bossFavorRisk`).
+  - 8.1.3: the mutiny spiral. A Mutinous fighter takes one more fight before refusing, and fame expects half as much in winter (`MORALE.winterExpects`, `MORALE.mutinyVolunteer`).
+  - 8.1.4: the Boss arena warns what a loss does to Favour, and a fight that could end the career asks first (`bossFavorRisk`). Display only.
 - **Open decisions for the designer:**
   - **The chalk-mark fix.** It fails "The evil road is easier" at +21 against a limit of 20 (`docs/roadmap-v2.md`, "v8.0.1").
   - The 8.1 tone tastes and the Trust costs of a disliked reply (`docs/fight-rules.md`, "8.1.0").

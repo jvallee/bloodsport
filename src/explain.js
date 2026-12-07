@@ -62,7 +62,7 @@ export function arenaStakes(run, tier) {
   return `Win: the arena's Title (+1 Power) for a fighter who isn't its Champion yet, +${FAVOR.bossWin} Favour and the next arena. Lose: ${bossLossFavor(tier, run)} Favour${detail}. Forfeit: ${bossLossFavor(tier, run) + FAVOR.forfeitExtra} Favour.`;
 }
 
-// 8.1.3 (playtest: executed after losing to the same Boss again and again without seeing it coming): what losing to
+// 8.1.4 (playtest: executed after losing to the same Boss again and again without seeing it coming): what losing to
 // your top arena's Boss does to Favour, counted at the full Boss loss (a bracket's early rounds cost less). `ends`: a loss
 // ends the career. Tone: 'bad' if it ends it, 'warn' if one more loss after that would, else 'info'. Null when this
 // isn't your top arena's Boss. PLACEHOLDER wording.
