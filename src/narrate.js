@@ -97,7 +97,7 @@ export function narrateRound(m, r) {
       if (inj.tag === 'death') {
         add('death', `${def} is slain! (severity ${severity})`);
       } else {
-        let text = `${def} suffers ${inj.name} (severity ${severity}).${inj.steered ? ` ${inj.steered.source} turned a ${inj.steered.from} into ${inj.name}.` : ''}${inj.deflected ? ` The ${inj.deflected} turned it into a Flesh Wound.` : ''}`;
+        let text = `${def} is wounded: ${inj.name} (severity ${severity}).${inj.steered ? ` ${inj.steered.source} turned a ${inj.steered.from} into ${inj.name}.` : ''}${inj.deflected ? ` The ${inj.deflected} turned it into a Flesh Wound.` : ''}`;
         if (inj.doubled) text += ' The arena rule makes it count double.';
         if (inj.disabled?.length) text += ` Disabled: ${inj.disabled.map((s) => slotName(fighter(c.defender), s)).join(', ')}.`;
         add('injury', text);
@@ -246,7 +246,7 @@ export function adviceFor(m) {
   const avgDelta = m.rounds.reduce((n, r) => n + r.delta, 0) / Math.max(1, m.rounds.length);
   if (avgDelta >= 2) return `${you} was the stronger fighter (Delta +${Math.round(avgDelta)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.`;
   if (chance >= 60000) return `${you} was favoured in the rounds (about ${Math.round(chance / 1000)}% each) and lost anyway: the dice turned. Keep sending them.`;
-  if (worst <= -2 && chance < 45000) return `${you} was out-powered (Delta ${worst}). Train Power, add Titles, or send a stronger fighter.`;
+  if (worst <= -2 && chance < 45000) return `${you} was out-powered (Delta ${worst}). Train Power, earn a Title, or send a stronger fighter.`;
   if (m.rounds.some((r) => r.checks.some((c) => c.pierced && c.defender === 'A'))) return `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.`;
   // 8.1.2: say what the rounds were (a fighter shown as Favoured before the match could still have close rounds).
   return `The rounds were close (about ${Math.round(chance / 1000)}% each) and went the other way. Small edges add up: training, decor and fighting rested.`;

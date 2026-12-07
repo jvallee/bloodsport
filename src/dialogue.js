@@ -48,7 +48,7 @@ export const SCENES = {
     },
     {
       speaker: "rightHand",
-      text: "The contract is simple: climb four arenas from the Dirt Pits to the Imperial Coliseum, and win the Grand Tournament. Pay Censor Gallo his winter tribute and keep your Imperial Favour above zero, or you will die on the same sand as your stock.",
+      text: "The contract is simple: climb four arenas from the Dirt Pits to the Imperial Coliseum, and win the Grand Tournament. Pay Censor Gallo his winter tribute and never run out of Imperial Favour, or you will die on the same sand as your stock.",
     },
     {
       speaker: "rightHand",
@@ -87,7 +87,7 @@ export const SCENES = {
     },
     {
       speaker: "rightHand",
-      text: "Do not let it go to your head, Lanista. Heads come off easily on Palatina, and my stylus is always inked.",
+      text: "Do not let it go to your head, Lanista. Heads come off easily on Palatina, and my stylus is always sharp.",
     },
   ],
   // PLACEHOLDER (8.0): Censor Numerius Gallo's winter tribute audit.
@@ -116,7 +116,7 @@ export const SCENES = {
   ],
   // PLACEHOLDER (8.0): Emperor Silbannacus before the Grand Tournament.
   grand: [
-    { speaker: "narrator", text: "Before the Grand Tournament, a closed litter carries you above the smog of the lower tiers to a terrace of white stone. Below the marble tiles, you feel a low, rhythmic vibration, like a loom the size of a mountain turning in its sleep." },
+    { speaker: "narrator", text: "Before the Grand Tournament, a closed litter carries you above the smog of the lower tiers to a terrace of white stone. Under the marble you feel a slow, steady beat, like a loom the size of a mountain." },
     {
       speaker: "emperor",
       text: "So. You have reached my Grand Tournament. The whole city has bought a seat, and I have bought the city. Come closer, Lanista.",
@@ -150,7 +150,7 @@ export function returnScene(id, run) {
   const p = run.plot;
   const rebel = run.roster.find((f) => f.political);
   if (id === "grand" && p && !p.ended && p.stage === "ready") {
-    const say = (text) => (rebel ? { speaker: "rebel", fighter: rebel, text } : { speaker: "narrator", text: `A voice behind you, low: "${text}"` });
+    const say = (text) => (rebel ? { speaker: "rebel", fighter: rebel, text } : { speaker: "narrator", text: `A voice at your shoulder, low: "${text}"` });
     beats.push({ speaker: "narrator", text: "On the way out, someone falls into step beside you in the corridor." });
     beats.push(say("He'll be up there in the box, just as he said. Let him look. Win the Final, Lanista, and then look up."));
   }
@@ -200,7 +200,7 @@ export const ENDING_SCENES = {
   ],
   treason: [
     { speaker: "emperor", text: "Treason. Such an old word. It still fits so many people." },
-    { speaker: "emperor", text: "Cassian warned you that you would meet me early if you treasonously disappointed him. I did not think you would be so bad at keeping breathing." },
+    { speaker: "emperor", text: "Cassian said you would meet me when you reached my Coliseum, or when you disappointed him. You have disappointed him." },
   ],
   // PLACEHOLDER (8.0): Legate Vane delivers the bronze writ, and Emperor Silbannacus passes the final sentence.
   favour: [
@@ -265,18 +265,18 @@ export function rebelScene(run, f) {
   else if (r.spared) heard.push(say(`You have shown mercy in the arena${r.spared > 1 ? ` ${r.spared} times` : ""}. The crowd forgets. We don't.`));
   if (r.released) heard.push(say("You have bought fighters, and then set them free. Hardly any Lanista does that."));
   if (r.killed >= 3 && !r.spared) heard.push(say(`You have turned your thumb down ${r.killed} times, and never up. They say you enjoy it. I hope they're wrong.`));
-  else if (r.killed) heard.push(say(`You have finished beaten fighters${r.killed > 1 ? ` ${r.killed} times` : ""}. I won't pretend that makes this easier to say.`));
+  else if (r.killed) heard.push(say(`You have turned your thumb down${r.killed > 1 ? ` ${r.killed} times` : ""}. I won't pretend that makes this easier to say.`));
   if (r.morale !== null && r.morale >= 70) heard.push(say("Your fighters eat well and sleep warm. In this city, that counts for something."));
   else if (r.morale !== null && r.morale < 40) heard.push(say("Your fighters are miserable, and miserable people talk. Be careful who hears this."));
   if (!heard.length) heard.push(say("I don't know you yet. I'm telling you anyway, because there is no one else to tell."));
   const kind = r.sparedForBlood || r.released || (r.spared && !r.killed) || (r.morale ?? 0) >= 70;
   return [
     { speaker: "narrator", text: `That night, ${f.name} asks to speak with you alone.` },
-    say("I am not what the guards wrote on my record. There is a rising against Silbannacus, and I am part of it. The broken chain you may see chalked on doors is ours."),
+    say("I am not what the guards wrote on my record. There is a rising against Silbannacus, and I am part of it. The broken chain you copied is ours."),
     ...heard.slice(0, 2),
     say("No one should be owned by another. Not me by you, and not you by the Emperor. We are all his slaves, Lanista. Some of us just hold keys."),
     {
-      ...say(kind ? "I think you might be one of us, whether you know it or not. You'll hear from us. Watch the doors." : "I don't know what you are yet. But you'll hear from us. Watch the doors."),
+      ...say(kind ? "I think you might be one of us, whether you know it or not. You'll hear from us. Watch the doors." : "I don't know what you are yet. But you'll hear from us again. Watch the doors."),
       replies: [
         { label: "I'm listening.", then: [say("Good. Say nothing to anyone, and keep your eyes open.")] },
         { label: "Why tell me?", then: [say("Because a Lanista with a ludus full of fighters is the most dangerous person in this city, if they choose to be.")] },
@@ -327,7 +327,7 @@ export function rebelStageScene(run, f, stage, { confessed = true } = {}) {
     cause: [
       say("They trust you now. More than they trust me, I think. I'm not jealous. I'm relieved."),
       say("Here is the plan, as much as I'm allowed to know. The Emperor never misses the Grand Tournament. He sits in his box, a spear's throw from the sand."),
-      say("A rising needs a sword in that arena: one of your fighters, still standing when he watches. And it needs the barracks armed, for after."),
+      say("A rising needs a sword in that arena: one of your fighters, still standing at the end of the Final. And it needs the barracks armed, for after."),
       say("Choose your champion carefully, Lanista. If they fall, the rising falls with them, and nobody will remember that it was ever going to happen."),
     ],
     ready: [
@@ -340,14 +340,14 @@ export function rebelStageScene(run, f, stage, { confessed = true } = {}) {
   // Your answer (7.10: a reply at every stage). PLACEHOLDER lines; flavour only, nothing in the career changes.
   const replies = {
     favours: [
-      { label: "What kind of favours?", then: [say("Small ones, at first. The kind a decent person might do anyway. That's the trick of it: by the time they're not small, you're already one of us.")] },
+      { label: "What kind of favours?", then: [say("Small ones, at first. The kind a decent person might do anyway. That's the trick of it: by the time they're not small, you're already one of them.")] },
       { label: "And if I'm caught?", then: [say("Then you were a fool who did a kindness to strangers. That's what we'll all say. It might even save you.")] },
       { label: "I'll think about it.", then: [say("Think quickly. The next knock at your door won't wait for an answer.")] },
     ],
     cause: [
       { label: "What happens after?", then: [say("After, we open the cells. All of them. And the ludi, Lanista, yours too. You'll still have your house. You just won't own anyone in it.")] },
       { label: "Why my house?", then: [say("Because your fighters are the only people in this city the Emperor lets near him with a sword. He thinks that's a show. We think it's a door.")] },
-      { label: "And if I say no?", then: [say("Then say it now, and forget my face. We'll go on without you. But the cause doesn't forget a face either.")] },
+      { label: "And if I say no?", then: [say("Then say it now, and forget my face. We'll go on without you. But the cause will remember yours.")] },
     ],
     ready: [
       { label: "I'm ready.", then: [say("Nobody is. But you're here, and that will do.")] },

@@ -26,7 +26,7 @@ export const EVENTS = [
   },
   {
     id: 'senator', who: 'famous', title: 'A senator\'s offer',
-    text: ({ f }) => `A senator's slave brings a purse. His master wants ${f} to dine at his villa and praise him to the crowd. The Emperor's spies are everywhere.`,
+    text: ({ f }) => `A senator's slave brings a purse. His master wants ${f} to dine at his villa, then praise him from the sand. The palace will hear how you answer.`,
     choices: [
       { label: 'Decline politely', effects: { favor: 2 } },
       { label: 'Accept the purse', effects: { gold: 10, chance: { p: 0.35, win: {}, lose: { favor: -8 } } } },
@@ -210,7 +210,7 @@ export const EVENTS = [
   // 7.4 A mole unmasked by an investigation (src/run/espionage.js; never drawn at random). PLACEHOLDER words.
   {
     id: 'moleUnmasked', who: 'any', title: 'A mole in the house', when: () => false,
-    text: ({ f, house }) => `They bring ${f} to you in the yard with their hands tied. It doesn't take long: every week, for months, they have been sending word to ${house}. Your fighters' names, their wounds, their habits on the sand. The whole house has come out to watch. Nobody says anything. They are waiting to see what kind of Lanista you are.`,
+    text: ({ f, house }) => `${f} is brought to you in the yard, hands tied. The confession is quick: every week, for months, word has gone to ${house}. Your fighters' names, their wounds, their habits on the sand. The whole house has come out to watch. Nobody says anything. They are waiting to see what kind of Lanista you are.`,
     choices: [
       { label: 'Execute them in the yard', effects: { mole: 'execute' } },
       { label: 'Turn them: feed ${house} a false playbook (4 Gold)', cost: 4, needs: (run, ev) => (run.roster.find((f) => f.id === ev.f)?.mole?.master === 'palace' ? 'The palace sends no fighters to fool.' : null), effects: { mole: 'turn' } },

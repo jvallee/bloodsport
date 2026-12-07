@@ -62,7 +62,7 @@ export const CORE_COMPANIONS = {
     allowedWeapons: ['spear', 'gun', 'sword'],
     political: false,
     keepsake: 'machineCalm',
-    bio: 'Orphaned on a frontier moon and raised inside an orbital sanctuary of the Free Android Coalition as the ninety-first human refugee in her sector; the barracks affectionately shorten "non-machine" to "Nona" (not the Latin for ninth). She speaks quietly and expects little. Androids put her at ease, and so does a Rock Garden. Humans do not.',
+    bio: 'Orphaned on a frontier moon and raised in an orbital sanctuary of the Free Android Coalition, the ninety-first human refugee in her sector. The barracks shorten "non-machine" to "Nona". She speaks quietly and expects little. Androids put her at ease, and so does a Rock Garden. Humans do not.',
   },
   basa: {
     id: 'basa',
@@ -155,7 +155,7 @@ export const CORE_COMPANIONS = {
     political: true,
     cell: 'officer',
     keepsake: 'fathersEdge',
-    bio: 'Granddaughter of a deposed Elven spire-matriarch, for Elves are long-lived, spanning three centuries or more, and daughter of an Imperial frontier general strangled in Prefect Crassinus\'s purges. Tarek\'s mother hid her for four months in the family salt-shed. She left to find the people fighting back, and was caught on her second errand for them.',
+    bio: 'Elves live three centuries or more. Her grandmother was a deposed spire-matriarch; her father, an Imperial frontier general, was strangled in Prefect Crassinus\'s purges. Tarek\'s mother hid her for four months in the family salt-shed. She left to find the people fighting back, and was caught on her second errand for them.',
   },
 };
 
@@ -418,7 +418,7 @@ export const CORE_WANTS = {
       label: 'Win a bout with 15+ Gold in treasury',
       goal: 'Win a bout with Tarek while holding at least 15 Gold in the house treasury',
       weeks: 12,
-      ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse while there\'s coin in the chest, and send relief south.',
+      ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse, and have fifteen Gold in the chest when I do. I\'ll send relief south.',
       thanks: 'The receipt came back stamped with my father\'s thumbprint in cuttlefish ink. He didn\'t send a letter, since he thinks script is an Elven curse, but he pressed a dried kelp-knot into the wax. It means the boats are out.',
       sulk: 'They sold my father\'s skiff on the third of the month. Because I couldn\'t keep my mouth shut on a pier. He\'ll say the tide took it.',
       test: (run, f) => (run?.gold ?? 0) >= 15 && Boolean(run?.history?.some((h) => (h.week ?? 0) >= (f?.want?.since ?? 0) && h.fighterId === f?.id && h.won)),
@@ -467,7 +467,7 @@ export const CORE_WANTS = {
       key: 'warBanner',
       item: 'War Banner',
       weeks: 8,
-      ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. The crowd should know what colours to look for. So should my brothers.',
+      ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. I want colours I can write home about.',
       thanks: 'Crimson and brass. I wrote to my eldest brother that my room has a proper standard now. He wrote back asking if I had a chair yet.',
       sulk: 'Still sleeping under bare plaster like a turnip-thief from the cells. A great house shows its colours, Lanista. Ours hides them in the strongbox.',
       test: (run, f) => (f?.decor?.warBanner ?? 0) > 0 || (f?.decor?.shrine ?? 0) > 0,
@@ -543,7 +543,7 @@ export const CORE_WANTS = {
       label: 'Build Entertainment Room or bond with Unit-91',
       goal: 'Build the Entertainment Room, or make Solace-4 friends with Unit-non-machine-91',
       weeks: 16,
-      ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room, or let me stand beside Unit-91, and I will show them otherwise.',
+      ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room and I will show them otherwise. Or put me beside Unit-91. She already knows.',
       thanks: 'The yard went quiet for an hour tonight, and nobody had to be hurt to cause it. It will not come again in quite that way. That is why I kept it.',
       sulk: 'Training, bleeding, sleeping. You keep a house that makes nothing except scars, Lanista.',
       test: (run, f) => Boolean(run?.buildings?.some((b) => b.type === 'entertainment')) || Boolean(f?.bond && (f.bond.coreId === 'unit91' || run?.roster?.some((x) => x.id === f.bond.id && x.coreId === 'unit91'))),
@@ -555,8 +555,8 @@ export const CORE_WANTS = {
       label: 'Upgrade Medbay Lv 2+ and win a bout',
       goal: 'Have Medbay level 2+ and win a bout with Solace-4',
       weeks: 20,
-      ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not enough to fool the arena inspectors, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.',
-      thanks: 'The hands holding the tools were steady. The red edge of my sight is gone. I am still a gladiator in your house, Lanista, but when my guard comes down now, it is I who lower it.',
+      ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not so far that the arena inspectors would notice, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.',
+      thanks: 'The hands holding the tools were steady. The red edge of my sight is gone. I am still a gladiator in your house, Lanista, but when my hand closes now, it is I who close it.',
       sulk: 'The spike still burns at full heat. Sometimes, in the middle of the night, my right hand closes into a fist without my permission.',
       test: (run, f) => Boolean(run?.buildings?.some((b) => b.type === 'medbay' && b.level >= 2)) && Boolean(run?.history?.some((h) => (h.week ?? 0) >= (f?.want?.since ?? 0) && h.fighterId === f?.id && h.won)),
     },
@@ -624,7 +624,7 @@ export const CORE_WANTS = {
       weeks: 20,
       ask: 'When they strangled my father, Legate Vane had the name "Aethelgard" chiselled off the arch by the barracks gate. Put me in the Final, Lanista. By Imperial law, the Champion\'s full name must be carved into the winners\' marble.',
       thanks: 'Look up at the wall, Lanista. Fresh white letters in the stone. Crassinus had to sit in the third row and clap while the herald read my father\'s name across forty thousand seats.',
-      sulk: 'The masons carved another name onto the frieze today. My father\'s remains a blank chisel-scar on the arch.',
+      sulk: 'The masons carved another name onto the frieze today. My father\'s is still a chisel-scar on the arch.',
       test: (run, f) => (f?.titles?.length ?? 0) >= 1,
     },
   ],
@@ -657,9 +657,9 @@ export const CORE_BOND_TREES = {
     title: 'Salt in the Soup',
     beats: [
       { speaker: 'narrator', text: 'After the yard empties, Tarek and Vaelen sit on the stone lip of the well, a parcel of salted coastal fish open between them.' },
-      { speaker: 'basa', speakerName: 'Tarek', text: 'Do you remember hiding under the nets in my mother\'s salt-shed? You were sixteen, barely out of childhood for an Elf, shivering in a torn cloak and trying to pay her with an emerald ring worth three fishing boats.' },
+      { speaker: 'basa', speakerName: 'Tarek', text: 'I still see you under the nets in my mother\'s salt-shed. Sixteen, a child by your people\'s count, shivering in a torn cloak and trying to pay her with an emerald ring worth three fishing boats.' },
       { speaker: 'elf', speakerName: 'Vaelen', text: 'She pushed it back into my palm, gave me a bowl of salt-kelp broth and told me to stop crying, because salt belonged in the soup. Tarek. After I left. Did the Praetorians come?' },
-      { speaker: 'basa', speakerName: 'Tarek', text: 'They came twice. My father played the simple, unlettered Basa fisherman so well the Tribune didn\'t even search the nets. He wasn\'t playing. I\'ve never forgiven him that, and it\'s what saved you.' },
+      { speaker: 'basa', speakerName: 'Tarek', text: 'They came twice. My father played the simple, unlettered Basa fisherman so well the Tribune didn\'t even search the nets. He wasn\'t playing. I\'ve never forgiven him that, and it\'s what saved us.' },
     ],
     choices: [
       {
@@ -667,7 +667,7 @@ export const CORE_BOND_TREES = {
         label: 'Stand together when the gates open.',
         effects: { morale: 10, trust: 8, loreFlag: 'basa_sheltered_elf', byCoreId: { basa: { morale: 10, trust: 8 }, elf: { morale: 10, trust: 8 } } },
         responseSpeaker: 'narrator',
-        responseText: 'Vaelen touches her hilt to Tarek\'s weapon shaft, an old coastal oath neither palace nor arena can break.',
+        responseText: 'Vaelen holds out her hand. Tarek looks at it for a while, then takes it.',
       },
       {
         id: 'keep_secret_quiet',
@@ -698,14 +698,14 @@ export const CORE_BOND_TREES = {
         label: 'Leave them clean oil and a shaded lamp.',
         effects: { morale: 10, trust: 10, stress: -10, loreFlag: 'choir_kin_bond', byCoreId: { unit91: { morale: 10, trust: 10, stress: -10 }, android: { morale: 10, trust: 10, stress: -10 } } },
         responseSpeaker: 'narrator',
-        responseText: 'Solace-4 inclines his head, his visor warming to soft amber. "May the memory of this cycle be light, Lanista."',
+        responseText: 'Solace-4 inclines his head, his visor warming to soft amber. "Thank you, Lanista. I will keep this evening."',
       },
       {
         id: 'pull_door_to',
         label: 'Say nothing and pull the door to.',
         effects: { morale: 6, trust: 8, stress: -8, loreFlag: 'choir_kin_bond' },
         responseSpeaker: 'narrator',
-        responseText: 'Unit-91 tilts her head once toward the lamp, and goes on signing in the dark.',
+        responseText: 'Unit-91 tilts her head once toward the door, and goes on signing.',
       },
     ],
     grief: {
@@ -767,7 +767,7 @@ export const CORE_BOND_TREES = {
     beats: [
       { speaker: 'narrator', text: 'In the quiet shadow of the colonnade, Tarek traces spirals in the dust while Solace-4 watches with calm blue optics.' },
       { speaker: 'basa', speakerName: 'Tarek', text: 'The Elves put this in my head. The palace smiths put that in yours. I keep working out who I\'d be without it, and the working-out is the thing itself.' },
-      { speaker: 'android', speakerName: 'Solace-4', text: 'You stopped drawing when you said that. Tell me about the tide at the Salt-Reach again. The spike has nothing to say about tides. I listen better then. So do you.' },
+      { speaker: 'android', speakerName: 'Solace-4', text: 'You stopped drawing when you said that. Tell me about the tide at the Salt-Reach again. The spike has nothing to say about tides. It is quiet then. So are you.' },
     ],
     choices: [
       {
@@ -857,7 +857,7 @@ export const CORE_BOND_TREES = {
     pair: ['orc', 'unit91'],
     title: 'Thirty Strikes',
     beats: [
-      { speaker: 'narrator', text: 'Varok finishes thirty rapid heavy-bag strikes, breathing hard, while Unit-non-machine-91 holds the post steady without blinking.' },
+      { speaker: 'narrator', text: 'Varok finishes thirty fast strikes on the training post, breathing hard, while Unit-non-machine-91 holds it steady without blinking.' },
       { speaker: 'orc', speakerName: 'Varok', text: 'I like you, Nona. Every other human on Palatina talks for an hour before they swing. You just nod, step in, and try to take my collarbone off.' },
       { speaker: 'unit91', speakerName: 'Unit-non-machine-91', text: 'You are loud, obvious, and very hard to move. Sparring with you is useful. Do not slap my back so hard, though. Human bones crack.' },
     ],
@@ -1105,7 +1105,7 @@ export function titleForMilestone(sceneId = '') {
   if (id.startsWith('room_decor_placed_')) return 'Quarters and Keepsakes';
   if (id.startsWith('want_asked_')) return 'A Personal Request';
   if (id.startsWith('want_fulfilled_')) return 'Request Fulfilled';
-  if (id.startsWith('want_refused_')) return 'A Refused Request';
+  if (id.startsWith('want_refused_')) return 'An Unmet Request';
   if (id.startsWith('bond_formed_')) return 'A New Bond in the Yard';
   if (id.startsWith('bond_grief_')) return 'Grief in the Barracks';
   if (id === 'mercy_kill_ordered') return 'Blood on the Thumb';
@@ -1503,7 +1503,7 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
     unit91: {
       lead: `In the yard basin, ${f.name} scrubs arena sand from her knuckles with cold water. She does not look up when your shadow falls across the stone.`,
       win: bloodied
-        ? 'I am still standing. Meat leaks, Lanista, as meat always does, and theirs stopped first. That is what you paid for.'
+        ? 'I am still standing. Meat leaks, Lanista. Theirs gave out first. That is what you paid for.'
         : 'It\'s done. The crowd made the noise humans make. The people who raised me would have been ashamed of it.',
       loss: towel
         ? 'You threw the cloth before it ended. Unusual, for an owner. Where I grew up, keeping someone whole mattered more than the noise.'
@@ -1513,7 +1513,7 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
           id: 'praise_skill',
           label: won ? 'You fought cleanly. The house is fortunate to have you.' : 'You came back breathing. We try again next month.',
           effects: { morale: 5, trust: 5 },
-          responseText: 'Luck has nothing to do with it. I was taught to watch carefully and waste nothing. I will keep doing so, Lanista.',
+          responseText: 'I was taught to watch carefully and waste nothing. I will keep doing so, Lanista.',
         },
         {
           id: 'lore_android_cant',
@@ -1568,7 +1568,7 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
     },
     orc: {
       lead: isCestus
-        ? `${f.name} is still wearing his iron-studded cestus in the courtyard, working the stone pillar through a split lip.`
+        ? `${f.name} is still wearing his iron-studded cestus in the courtyard, working the stone pillar with his lip split.`
         : `${f.name} stands in the courtyard wrapping a split knuckle, grinning through a swollen lip.`,
       win: 'Did you feel the stone shake when they went down? One brother has the land, one the legion, one the priesthood. None of them has ever heard that noise, Lanista. None.',
       loss: towel
@@ -1593,14 +1593,14 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
           label: 'Keep your voice down until you hold a real title.',
           effects: { morale: -4, trust: 2, xp: 1 },
           responseSpeaker: 'narrator',
-          responseText: 'He snorts, unlacing his straps. "Give me the Boss bout, then, and watch how loud I get."',
+          responseText: 'He snorts, unlacing his straps. "Give me their Boss, then, and watch how loud I get."',
         },
       ],
     },
     android: {
       lead: `Beside the dry courtyard fountain, ${f.name} sits motionless, his optical visor flickering between calm azure and jagged red.`,
-      win: 'When the Crucible spike woke in Round Two, my auditory sensors muted the opponent\'s breathing so I would not hesitate. That is what the Princeps\'s artificers soldered into my neck. I won your coin, Lanista. Now please, let me sit by the fountain until the red clears.',
-      loss: 'I saw the opening above their collar. The spike screamed to drive the iron through. I shifted my wrist off-line and took the blow myself. You may dock my upkeep, Lanista. My memory remains clean.',
+      win: 'When the Crucible spike woke, it shut out the sound of their breathing so I would not hesitate. That is what the Princeps\'s artificers soldered into my neck. I won your coin, Lanista. Now please, let me sit by the fountain until the red clears.',
+      loss: 'I saw the opening above their collar. The spike screamed to drive the iron through. I turned my wrist aside and took the blow myself. You may punish me for it, Lanista. My memory remains clean.',
       choices: [
         {
           id: 'comfort_soul',
@@ -1621,7 +1621,7 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
           label: 'The spike wins fights. Stop fighting it.',
           effects: { morale: -8, trust: -8, xp: 1 },
           responseSpeaker: 'narrator',
-          responseText: '"The Crucible spike heard your command," he says quietly. "It is already compiling new strike vectors."',
+          responseText: '"The Crucible spike heard your command," he says quietly. "It is pleased with you."',
         },
       ],
     },
@@ -1645,7 +1645,7 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
           effects: { morale: 5, trust: 8, ...(plotActive ? { plotTrust: 1 } : {}), loreFlag: 'vaelen_cause_affirmed' },
           responseText: plotActive
             ? 'One step closer. And when we reach the high sand, the chain breaks.'
-            : 'Good. The higher the sand, the closer the seats.',
+            : 'Good. Each arena puts me nearer that box.',
         },
         {
           id: 'humble_patrician',
@@ -1660,17 +1660,17 @@ function buildFirstFightScene(run, f, coreId, won, ctx, isQueued) {
   const auxFirst = {
     human: { win: 'First one done, Lanista. Nobody threw anything at me. I am calling that a welcome.', loss: 'Lost it, Lanista. I know where, too, which is something.' },
     basa: { win: 'First bout, Lanista. Their feet told me everything a round early.', loss: 'They read me before I read them, Lanista. It will not happen the same way twice.' },
-    orc: { win: 'First blood on Palatina, Lanista. The ancestors will want a better one next time. So do I.', loss: 'Beaten, Lanista. No bed, no excuses. Put me back on the card.' },
+    orc: { win: 'First blood on Palatina, Lanista. The ancestors will want a better one next time. So do I.', loss: 'Beaten, Lanista. No excuses. Put me back on the card.' },
     android: { win: 'It is done, Lanista. I would rather not keep that one, but I will remember how it went.', loss: 'I lost, Lanista. The spike is displeased. I find that I am not.' },
     elf: { win: 'A first win in a dust bowl, Lanista. I have had worse evenings and better audiences.', loss: 'I lost to someone who has never held a proper blade. We will not mention it again.' },
     vampire: { win: 'First bout, Lanista. Quick enough that I barely squinted.', loss: 'I lost in full sun, Lanista. I would like that noted somewhere.' },
   };
   const s = scripts[coreId] ?? {
-    lead: `${f?.name ?? 'Your gladiator'} returns from their first test on Palatina's sand, wiping sweat from their brow.`,
+    lead: `${f?.name ?? 'Your gladiator'} comes back up the tunnel from their first fight on Palatina's sand.`,
     win: auxFirst[f?.kind]?.win ?? 'First bout done, Lanista, and I am still standing. The sand here drinks deep. Today it got nothing of mine.',
     loss: auxFirst[f?.kind]?.loss ?? 'Bruised ribs and a short lesson, Lanista. Next time down that tunnel I\'ll know how the sand shifts.',
     choices: [
-      { id: 'encourage', label: 'Take the afternoon. You earned a hot meal.', effects: { morale: 6, trust: 5 }, responseText: 'Aye, Lanista. I\'ll be ready for the next card.' },
+      { id: 'encourage', label: 'Take the afternoon. You earned a hot meal.', effects: { morale: 6, trust: 5 }, responseText: 'Thank you, Lanista. I will be ready for the next card.' },
       { id: 'push_harder', label: 'Back to the training pells tomorrow.', effects: { morale: -2, xp: 1 }, responseText: 'Understood. Back to the posts.' },
     ],
   };
@@ -1707,7 +1707,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
     basa: {
       1: `I have mapped every crack in the masonry of ${aMid}, Lanista. When a gladiator starts cataloguing lichen on the tunnel walls, his house has stopped moving.`,
       2: `Still ${aMid}. My father says a tide-pool cut off from the sea goes bad in three moons. It has been longer than that, Lanista.`,
-      3: `The chestnut-sellers outside ${aMid} have a name for us now. "The Permanent Residents." I laughed, Lanista. That frightens me. A week at the posts, the Oracle's tells, anything, before I learn to like it here.`,
+      3: `The chestnut-sellers outside ${aMid} have a name for us now. "The Permanent Residents." I laughed, Lanista. That frightens me. Drill me for a week, have the Oracle read their fighter, anything, before I learn to like it here.`,
     },
     orc: {
       1: `The lads in the tavern are asking why our banner is still nailed to the bottom rail of ${aMid}. An Orc doesn't mind bleeding, Lanista, but bleeding on the same sand month after month wins nobody a seat in the Senate.`,
@@ -1715,7 +1715,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
       3: `They say the old Orcs could sit still. I never could. Put the war paint on me, point me at the Boss of ${aMid}, and keep that white towel in your sleeve. Either I carry their shield out or the priests carry me.`,
     },
     android: {
-      1: `Impermanence is the oldest truth we teach, Lanista, and ${aMid} is testing my patience with it. We appear to be caught in a very small, very violent eddy.`,
+      1: `We appear to be caught in a very small, very violent eddy, Lanista. It is called ${aMid}.`,
       2: `The same vendor outside ${aMid} just bounced an olive off my shoulder plate without looking up. Even the spike in my neck is growing bored.`,
       3: `I teach that nothing lasts, Lanista. ${aName} is making a liar of me. Let us end it. I should like to be right again.`,
     },
@@ -1723,7 +1723,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
       1: plotActive
         ? `Every month we waste trading bruises in ${aMid} is another month Silbannacus sits untroubled above us. My contacts in the city cannot hold a door open for a house that never climbs.`
         : `Every month we waste trading bruises in ${aMid} is another month spent far from the high sand, Lanista. I did not survive the holding cells to grow old here.`,
-      2: `Still begging for scraps from the local Boss in ${aMid}. My father commanded legions across three star-lanes. I will not be remembered as a fixture of this gate.`,
+      2: `Another month waiting on the Boss of ${aMid}. My father commanded legions across three star-lanes. I will not be remembered as a fixture of this gate.`,
       3: plotActive
         ? `My contacts won't wait past the turn of the season, Lanista. Sharpen my steel, give me the Boss of ${aMid}, and let us leave this wall behind.`
         : `Enough patience. Sharpen my steel, give me the Boss of ${aMid}, and let us leave this wall behind.`,
@@ -1739,7 +1739,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
   const oathReplies = {
     unit91: 'Sworn. If it tears something, it tears.',
     basa: 'On the Salt-Reach, then. The Boss, or you can send my things home.',
-    orc: 'Sworn, on a fourth son\'s share of nothing. Keep the towel in your sleeve.',
+    orc: 'Sworn, on a fourth son\'s share of nothing.',
     android: 'I do not swear to break things. I will swear to finish this.',
     elf: 'I swore a larger oath before I ever saw your gate. This one is easy.',
   };
@@ -1757,7 +1757,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
           id: 'stuck_synergy',
           label: 'What would you change?',
           effects: { morale: 5, trust: 5 },
-          responseText: 'A harder trainer. Something from the Apothecary on the day. Failing both, an hour at Fortuna\'s shrine.',
+          responseText: 'Harder drilling. Something from the Apothecary on the day. Failing both, an hour at Fortuna\'s shrine.',
         },
       ]
     : cleanStage === 2
@@ -1771,7 +1771,7 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
         },
         {
           id: 'stuck_followup_retune',
-          label: 'If they know our pattern, we change it.',
+          label: 'Then we stop fighting it the same way.',
           effects: { morale: 4, xp: 1 },
           responseSpeaker: 'narrator',
           responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`,
@@ -1786,10 +1786,10 @@ function buildStuckScene(run, f, coreId, tier, stage, isQueued) {
         },
         {
           id: 'stuck_steady_care',
-          label: 'Steady. I won\'t break you out of impatience.',
+          label: 'Steady. I won\'t break you just to hurry this.',
           effects: { trust: 6, morale: 6, stress: -10 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`,
+          responseText: `${fName} lets out a slow breath. "Steady, then. Not for much longer, Lanista."`,
         },
       ];
 
@@ -1830,10 +1830,10 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
       2: 'Off-duty legionaries in the stands, and opponents who know a feint from a stumble. We are climbing out of the ditch, Lanista.',
       3: 'Quarter-final, Semi-final, Final. Three fights in one afternoon, and the senators had to stand and applaud a Basa.',
       4: 'On the white sand, before the very court that calls my people unlettered animals, I took their champion apart in three rounds.',
-      5: 'Master of the Grand Tournament. They will sing about it on the reef and get every detail wrong, and I find I don\'t mind.',
+      5: 'Master of the Games. They will sing about it on the reef and get every detail wrong, and I find I don\'t mind.',
     },
     orc: {
-      1: 'Mud-pit coin spends just as bright as palace gold, Lanista. A good first rung on the ladder.',
+      1: 'Mud-pit coin spends as well as palace gold, Lanista. A good first rung on the ladder.',
       2: 'Did you see the centurions in the third row saluting my finish? Proper soldier\'s sand, that.',
       3: 'Three in a day. My lungs taste like copper, and even the patricians dropped their silk fans when I took the Final.',
       4: 'Golden eagles on the pillars, and Clan Varg\'s name echoed off the Princeps\'s own marble box, Lanista.',
@@ -1843,7 +1843,7 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
       1: 'Even in a mud pit, the crowd forgets its misery for three rounds. I am glad we took the purse without needless slaughter.',
       2: 'Veterans of the frontier wars come to watch here. Three old legionaries lowered their heads when I held my last blow.',
       3: 'Three opponents in one afternoon. By the Final, both of us were moving on habit alone. Let me sit in the dark tonight.',
-      4: 'So many Praetorians along the colonnade. Even here, directly above the machine beneath the floor, a quiet stance can outlast fury.',
+      4: 'So many Praetorians along the colonnade. I could feel the machine under the floor the whole time. I kept still. It was enough.',
       5: 'Forty thousand humans holding their breath at once. It will never sound quite like that again, and I have every second of it.',
     },
     elf: {
@@ -1856,18 +1856,18 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
   };
   const lossLines = {
     unit91: {
-      1: 'Lost to gutter iron. Check the Armourer for anything sharper than a rusty spade.',
+      1: 'Lost to gutter iron. I need something sharper than a rusty spade, Lanista.',
       2: 'Their fighters carry better steel than ours. My guard could not hold the weight of it.',
-      3: `Three fights in one day hollows out human legs fast. By the ${bracket}, I had nothing left to answer with.`,
+      3: `I went out in the ${bracket}, Lanista. I had nothing left to answer with.`,
       4: 'The palace regulars walk out in better steel and relics than we have ever seen. We cannot match them empty-handed.',
       5: 'Silbannacus was watching from the box. We lost and still walked out through the tunnel. That does not happen twice.',
     },
     basa: {
       1: 'Beaten in the mud. If my family on the Salt-Reach hears of this, tell them I died in transit.',
       2: 'A gamble that came up short. Send me to Lyra\'s Medbay and don\'t ask me to talk.',
-      3: `To get past the early bouts and falter in the ${bracket}. Three in a day grinds a fighter down, Lanista.`,
-      4: 'The air up there is thin, and every slip costs two wounds. Close only buys a coffin.',
-      5: 'To reach the last horn and stumble right before it. Give me a quiet room and a clean slate. We go again.',
+      3: `Beaten in the ${bracket}. I had it all worked out, too, Lanista.`,
+      4: 'They punish every slip twice over on that sand. I slipped, Lanista.',
+      5: 'Within sight of the last horn, and I stumbled. Give me a quiet room and a clean slate. We go again.',
     },
     orc: {
       1: 'Losing in the mud. My brothers would use my name to scare lazy hounds if they saw that bout.',
@@ -1879,8 +1879,8 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
     android: {
       1: 'Fighters down here swing out of fear, and fear hits hard. I will mend before the next card.',
       2: 'Their champion fought with real discipline. I learned a great deal from being knocked down.',
-      3: `Every blow stayed in the joints across the afternoon, and by the ${bracket} I could no longer keep my feet. Still, we walked out.`,
-      4: 'The fighters up there carry decades of fear and patronage on their shoulders. It makes their blows terrible.',
+      3: `In the ${bracket} I could no longer keep my feet. Still, we both walked out.`,
+      4: 'The fighters there have had palace patrons for decades, and it shows in every blow. I could not match them today.',
       5: 'We lost, and I am still here to say so. I count that a gift. You are allowed to count the purse instead.',
     },
     elf: {
@@ -1889,7 +1889,7 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
       3: 'That gauntlet is meant to break a fighter before the Final horn even sounds. Next month, save a draught or bandage for the third bout.',
       4: 'To fall while Crassinus smiles from the podium. Bind my wounds quickly. I am not done with that sand.',
       5: plotReady
-        ? 'The blades were waiting under the stands, and we had to hold our hand. Next month, Lanista, we finish it.'
+        ? 'The blades were waiting under the stands, and we had to stay our hand. Next month, Lanista, we finish it.'
         : 'So close I could count the tassels on his awning. Next month, Lanista.',
     },
   };
@@ -1943,7 +1943,7 @@ function buildTourneyScene(run, f, coreId, won, tier, ctx, isQueued) {
           },
           {
             id: 'analyze_mistakes',
-            label: 'Review the rounds with Galen-VII and close the gap.',
+            label: 'Go over the rounds with Galen-VII and close the gap.',
             effects: { morale: 2, xp: 1, trust: 3 },
             responseSpeaker: 'narrator',
             responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`,
@@ -1960,7 +1960,7 @@ function buildCrownedChampionScene(run, f, coreId, tier, ctx, isQueued) {
   const titleName = ctx?.title ?? `Champion of ${arenaLabelMid(t)}`;
   const fName = f?.name ?? 'Your champion';
   const lines = {
-    unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`,
+    unit91: `They put a wreath on my head and called me "${titleName}". I will hit harder for it. Nothing in the arm has changed. I dislike how well it works.`,
     basa: `${titleName}. Do you know how many Basa have had their names chiselled into the winners' arch above that gate, Lanista? Two. And the first was a beast-fighter three decades ago who couldn't read his own plaque. I read mine twice on the way out.`,
     orc: `${titleName}. Write it down, seal it, and send the fastest rider you can afford to Clan Varg's hall. No letter. Let my brothers read it over their breakfast wine.`,
     android: `The magistrate named me ${titleName}. For a moment, when I raised my hands, ten thousand humans were completely silent, listening. If a title gives a machine a voice on Palatina, I will wear the laurel gladly.`,
@@ -1980,7 +1980,7 @@ function buildCrownedChampionScene(run, f, coreId, tier, ctx, isQueued) {
         label: `Wear the laurel well, ${fName}.`,
         effects: { morale: 9, trust: 7, stress: -5 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`,
+        responseText: `${fName} glances up at the plaque. "It is smaller than I pictured."`,
       },
       {
         id: 'remind_expectations',
@@ -2005,10 +2005,10 @@ function buildPeerCrownedScene(run, f, coreId, alreadyChamp, ctx, isQueued) {
   const plotActive = Boolean(run?.plot && !run.plot.ended);
 
   const branchA = {
-    unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`,
-    basa: `So ${champName} joins me on the wall as ${titleName}. Good. Being the lone titled fighter in the mess hall was making the wine taste lonely. Warn them, though: once they call you Champion, the crowd hates you twice as hard when you stumble.`,
+    unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer depends on one fighter.`,
+    basa: `So ${champName} joins me on the wall as ${titleName}. Good. I was tired of being the only titled fighter in the mess hall. Warn them, though: once they call you Champion, the crowd hates you twice as hard when you stumble.`,
     orc: `Did you see ${champName} walking through the gate with "${titleName}"? I tapped my own laurel at supper and told them welcome to the high table. Two champions under one roof. The rival houses will sleep poorly tonight.`,
-    android: `${champName} now carries "${titleName}", just as I carry "${myTitle}". It pleases me. Fame is heavy for one pair of shoulders; shared between two, it is easier to bear.`,
+    android: `${champName} now carries "${titleName}", just as I carry "${myTitle}". It pleases me. A title is easier to carry when someone else in the house has one too.`,
     elf: `${champName} wears "${titleName}" well enough. With my "${myTitle}" beside theirs, the Senate can no longer dismiss this house as a lucky fluke. Two blades the Praetorians must watch instead of one.`,
   };
 
@@ -2016,7 +2016,7 @@ function buildPeerCrownedScene(run, f, coreId, alreadyChamp, ctx, isQueued) {
     unit91: `${champName} is "${titleName}" now. I am not anything. I find I expected that, Lanista. Tell me if I was wrong to.`,
     basa: `I watched them hang ${champName}'s plaque in the arch. A fine piece of bronze. My stretch of wall stays remarkably clean, of course. Saving me for moral support from the benches, Lanista?`,
     orc: `${champName} takes "${titleName}", and the whole barracks drinks to their name while I sit on an upturned bucket with a bare brow. I sold myself into the pits to win a title, Lanista, not to hold ${champName}'s cloak.`,
-    android: `I congratulated ${champName} on becoming ${titleName}. I feel no envy; shared joy is the whole point of it. Still, my memory notes that a titled gladiator draws twice as many listeners when they speak of mercy.`,
+    android: `I congratulated ${champName} on becoming ${titleName}. I feel no envy; their joy is mine too. Still, a titled gladiator draws twice as many listeners when they speak of mercy.`,
     elf: plotActive
       ? `${champName} is crowned ${titleName}, while I remain untitled in the barracks. I do not begrudge their skill, Lanista, but an untitled prisoner is disposable to the palace and useless to the rising. Do not leave me in the wings.`
       : `${champName} is crowned ${titleName}, while I remain untitled in the barracks. I do not begrudge their skill, Lanista, but an untitled prisoner is disposable to the palace. Do not leave me in the wings.`,
@@ -2033,7 +2033,7 @@ function buildPeerCrownedScene(run, f, coreId, alreadyChamp, ctx, isQueued) {
           label: 'Two champions under one roof. Well done, both of you.',
           effects: { morale: 6, trust: 5, stress: -4 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`,
+          responseText: `${fName} rests a hand on the doorframe. "The other houses will have noticed by morning."`,
         },
       ]
     : [
@@ -2047,7 +2047,7 @@ function buildPeerCrownedScene(run, f, coreId, alreadyChamp, ctx, isQueued) {
           id: 'earn_it_on_sand',
           label: 'Titles are won on the sand, not by envying your housemate.',
           effects: { morale: -4, xp: 2, trust: -2 },
-          responseText: 'I wasn\'t envying. I was counting. Point me at the next bracket.',
+          responseText: 'It was not envy. I want my own. Put me on the next card.',
         },
       ];
 
@@ -2077,7 +2077,7 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
       unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.',
       basa: 'Summoned to the Imperial Coliseum like a performing bear for the Palatine dinner interval. If I go, Lanista, promise me you won\'t order me to fight to the death just to flatter Legate Vane.',
       orc: 'The Princeps\'s own Coliseum is calling, Lanista. Send me. Even if their regular outweighs me by a head, an Orc who lasts three rounds under the Imperial box becomes a legend in the barracks.',
-      android: 'If someone must walk onto the Imperial sand today, send me. My frame can take blows that would break the others, if you let me yield at the Death Gate.',
+      android: 'If someone must walk onto the Imperial sand, send me. My frame can take blows that would break the others. Only let me yield at the Death Gate.',
       elf: plotActive
         ? 'A summons to the Imperial Coliseum before we are ready. Legate Vane enjoys reminding minor houses who owns their throats. If you send me, I must come back alive. The rising cannot afford a martyr in an afternoon exhibition.'
         : 'A summons to the Imperial Coliseum before we are ready. Legate Vane enjoys reminding minor houses who owns their throats. If you send me, I must come back alive. I have not finished what I came here for.',
@@ -2134,9 +2134,9 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
 
   if (subType === 'after_ally_died') {
     const lines = {
-      unit91: `${deadName} did not return from the Imperial sand. You sent them out there because the palace snapped its fingers. ${bonded ? 'My chest feels tight. I cannot seem to clear it. I hate it.' : 'Do not expect the rest of us to forget what you paid for their goodwill.'}`,
-      basa: `They threw ${deadName} to an Imperial executioner to keep the palace pleased, and now their bunk is empty. ${bonded ? 'We sat by the brazier four nights ago. How easily you spend our lives to pay your debts.' : 'If the Temple of Hades has a cold slab open, use it, or don\'t look us in the eye.'}`,
-      orc: `${deadName} fell under the Imperial eagles. ${ctx?.order === 'death' ? 'At least they went down swinging with the order, the way the blood-priests sing of.' : 'Cut down before the cloth could even hit the sand.'} Pour their ration into the brazier tonight, Lanista. They paid your debt to the palace in full.`,
+      unit91: `${deadName} did not return from the Imperial sand. You sent them out there because the palace snapped its fingers. ${bonded ? 'My chest feels tight. I cannot seem to clear it. I hate it.' : 'Do not expect the rest of us to forget what the palace\'s goodwill cost.'}`,
+      basa: `You threw ${deadName} to an Imperial executioner to keep the palace pleased, and now their bunk is empty. ${bonded ? 'We sat by the brazier four nights ago. How easily you spend our lives to pay your debts.' : 'If the Temple of Hades has a cold slab open, use it, or don\'t look us in the eye.'}`,
+      orc: `${deadName} fell under the Imperial eagles. ${ctx?.order === 'death' ? 'At least they were told to stand, and went down swinging. The blood-priests sing of that.' : 'Cut down before the cloth could even hit the sand.'} Pour their ration into the brazier tonight, Lanista. They paid your debt to the palace in full.`,
       android: `${deadName}'s voice is gone from the barracks. I still have every word they spoke to me yesterday, exact as it fell. ${bonded ? 'In the Choir, when someone we love is lost, we sit together until morning. Here there is only blood on white sand.' : 'If we have the coin, please speak to the priests of Hades before the month turns.'}`,
       elf: `${deadName} was killed on the Imperial sand so the palace would go on smiling at you. ${bonded ? 'They were the only friend I had inside these walls, and it was not Silbannacus who sent them.' : `Remember ${deadName}'s face the next time Legate Vane smiles at you and asks for loyalty.`}`,
     };
@@ -2153,7 +2153,7 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
           id: 'vow_hades_or_remembrance',
           label: `If we can raise the coin for Hades, we bring ${deadName} back.`,
           effects: { morale: 3, trust: 2, stress: -2 },
-          responseText: 'Words are cheap, Lanista. The priests of Hades won\'t wait past the month.',
+          responseText: 'Then do it soon, Lanista. The priests of Hades will not wait past the month.',
         },
         {
           id: 'grim_necessity',
@@ -2179,8 +2179,8 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
       after_win: 'The Imperial regular underestimated my speed. Silbannacus leaned over the marble rail when the blow landed. Now he knows my name.',
       after_survive: 'Three rounds against an Imperial regular, and I am still upright. Even the Praetorians clapped when the final horn sounded.',
       after_loss: yielded
-        ? 'You had me yield at the Death Gate. The Emperor sneered, the palace took its toll, and I am still breathing tomorrow. A sensible trade.'
-        : 'Their regular ended it before the third horn. I am still breathing, which is more than the crowd paid for.',
+        ? 'You had me yield at the Death Gate. The Emperor sneered, the palace took its toll, and I am still breathing. A sensible trade.'
+        : 'Their regular ended it before the third horn. I am still breathing. The crowd paid for more.',
     },
     basa: {
       after_win: 'I beat an Imperial Coliseum veteran on his own white sand. Did you see Legate Vane drop his wax tablet in the lower box?',
@@ -2193,18 +2193,18 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
       after_win: 'I won on the Imperial sand. Silbannacus himself asked the herald for Clan Varg\'s name. Did you hear him?',
       after_survive: 'Lost the decision, won the crowd. Three full rounds trading blows with an Imperial champion and I never took a knee.',
       after_loss: yielded
-        ? 'I threw the cloth because you ordered it, Lanista. The Princeps looked at me like a scraped boot. Next time, let me die standing.'
-        : 'Put down before the third horn, right under the Imperial box. The Princeps looked at me like a scraped boot. Put me back at the posts.',
+        ? 'I threw the cloth because you ordered it, Lanista. The Princeps looked at me like something on his boot. Next time, let me die standing.'
+        : 'Put down before the third horn, right under the Imperial box. The Princeps looked at me like something on his boot. Put me back at the posts.',
     },
     android: {
-      after_win: 'The Imperial regular fought with arrogance; I answered with stillness. Even the Emperor sat back in his chair when the bout ended.',
+      after_win: 'The Imperial regular was sure of the win. I kept still and waited. When it ended, even the Emperor leaned forward.',
       after_survive: 'Three rounds endured in the Imperial Coliseum. My plating is battered from collar to hip, and neither of us died today. That is enough.',
       after_loss: yielded
         ? 'To kneel at the Death Gate costs you dearly with the palace, Lanista. Thank you for valuing a machine\'s life above their applause.'
         : 'Their regular ended it swiftly. My plating is bent, and I am still here to mend it. That is enough.',
     },
     elf: {
-      after_win: 'I stood on the Imperial sand, looked straight up at Silbannacus\'s box over his fallen regular, and bowed. He didn\'t recognise my father\'s eyes. Not yet.',
+      after_win: 'I stood over his fallen regular on the Imperial sand, looked straight up at Silbannacus\'s box, and bowed. He didn\'t recognise my father\'s eyes. Not yet.',
       after_survive: 'Outmatched by ten pounds of Imperial plate, and still they couldn\'t put me down in three rounds.',
       after_loss: yielded
         ? 'Let the court laugh at a white cloth. A live fighter with a bruised name is still dangerous; a proud corpse is nothing.'
@@ -2232,7 +2232,7 @@ function buildSummonsScene(run, f, coreId, subType, ctx, isQueued) {
         label: subType === 'after_win' ? 'The palace knows this house now. That cuts both ways.' : 'You walked out of the Emperor\'s arena alive. Rest tonight.',
         effects: { morale: 7, trust: 6, stress: -8 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`,
+        responseText: `${fName} stands a moment longer. "The palace will not stop watching us now, Lanista."`,
       },
     ],
     run,
@@ -2255,9 +2255,9 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
     },
     informer: {
       elf: 'Someone near this block is selling notes to Crassinus. I have stopped leaving chalk in the courtyard. Check the house for loose tongues.',
-      basa: 'I caught a grain-carrier checking our side latch before dawn. I moved my mother\'s letters out of my cell. Keep your voice down near the new hires, Lanista.',
+      basa: 'I caught a grain-carrier checking our side latch before dawn. I moved my mother\'s letters out of my cell. Keep your voice down near the new hands, Lanista.',
       unit91: 'Two messages went missing between here and the harbour this week. I have stopped speaking in the courtyard after dusk. Watch who asks questions.',
-      android: 'Every night someone listens beneath the colonnade. I have turned my light off early so the shadows give them nothing to write down.',
+      android: 'Every night someone listens beneath the colonnade. I put out my light early now, so they cannot tell when I am awake.',
       orc: 'My cousin in the urban cohorts crossed the street today rather than be seen talking to me. A man in the tavern asked again who visits us after dark. I told him nobody. That\'s true, isn\'t it?',
     },
     cold: {
@@ -2297,7 +2297,7 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
       choices = [
         {
           id: 'tell_varok_truth',
-          label: 'It\'s true. Sit down.',
+          label: 'They are, and they have cause. Sit down.',
           effects: { plotTrust: 1, morale: -6, trust: 5, stress: 6 },
           responseSpeaker: 'narrator',
           responseText: 'He sits on the edge of the bench, staring at his hands for a long moment. "I won\'t open the gate for Crassinus. That is all I am promising tonight."',
@@ -2331,11 +2331,11 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
           id: 'lay_low_cold_basa',
           label: 'Keep the lamps out and the gate shut tonight.',
           effects: { ...suspRelief(-3), morale: 3, trust: 4, stress: -4 },
-          responseText: 'Good. The dark is cheaper than a warrant.',
+          responseText: 'Good. Let them watch a dark house.',
         },
         {
           id: 'hold_course_cold_basa',
-          label: 'Your mother\'s village stays out of this. I promise you.',
+          label: 'We carry on. Your mother\'s village stays out of it.',
           effects: { plotTrust: 1, morale: 4, trust: 6 },
           responseText: 'Make sure it is worth the silence, Lanista.',
         },
@@ -2379,7 +2379,7 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
         label: 'Rival houses talk. Let them.',
         effects: { morale: 4, trust: 3, ...suspRelief(-2) },
         responseSpeaker: 'narrator',
-        responseText: 'He laughs, a little too loudly. "Ha. Of course. I\'ll put my cousin straight."',
+        responseText: 'He laughs, a little too loudly. "Ha. Of course. Rival houses."',
       },
       {
         id: 'appeal_orc_honour',
@@ -2399,7 +2399,7 @@ function buildSuspicionScene(run, f, coreId, levelKey, isQueued) {
       },
       {
         id: 'hold_the_course',
-        label: 'Keep moving. I\'ll handle Crassinus.',
+        label: 'We carry on. I\'ll handle Crassinus.',
         effects: { plotTrust: 1, morale: 2, trust: 5 },
         responseText: 'Then do it soon. He has more clerks than we have doors.',
       },
@@ -2546,7 +2546,7 @@ function buildRebelScene(run, f, coreId, subType, isQueued) {
         elf: 'You copied the sign onto the gate. My contacts in the aqueducts saw it before dawn. My father died believing no house in the capital had the nerve to stand against Silbannacus. Thank you for proving him wrong, Lanista.',
         basa: 'A broken chain on our door. My mother hid one Aethelgard in our salt-shed; now you\'re hiding a whole conspiracy under Legate Vane\'s nose. It\'s mad, Lanista... and it\'s the first thing we\'ve done that feels worth the blood.',
         unit91: 'Chalk on the back gate. If this house is breaking doors open, see that the under-forges are on the list. The captured frames down there have waited long enough.',
-        android: 'To break a chain without becoming a new jailer is the hardest thing a city can try, Lanista. If we rise against the Palatine, let us rise to free the city, not merely to change the name on the whip.',
+        android: 'To break a chain without becoming a new jailer is the hardest thing a city can try, Lanista. If we rise against the Palatine, let us rise to free the city, not merely to put a new hand on the whip.',
         orc: 'I saw the chalk mark by the postern, Lanista. My brothers wear the Eagle. I\'ll not inform on my own house. Don\'t ask me for more than that.',
       }
     : {
@@ -2573,7 +2573,7 @@ function buildRebelScene(run, f, coreId, subType, isQueued) {
         label: accepted ? 'Not a word outside these walls.' : 'It\'s done. We don\'t speak of it.',
         effects: { morale: 4, trust: 4 },
         responseSpeaker: 'narrator',
-        responseText: `${fName} keeps both eyes on the flagstones and slips back into the shade.`,
+        responseText: `${fName} glances at the gate, then at you, and says no more.`,
       },
     ],
     run,
@@ -2595,7 +2595,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
         orc: 'A shrine to Hades under the yard. Now if a lucky blow catches one of us at the Death Gate, we don\'t have to come back clanking in brass.',
       },
       vulcan: {
-        unit91: 'The Unnatural Temple of Vulcan. They weld brass into dead people who did not ask to stand back up. It is a mockery of both human quiet and machine life.',
+        unit91: 'The Unnatural Temple of Vulcan. They weld brass into dead people who did not ask to stand back up. It insults the dead and the machines both.',
         android: 'The forge-priests of Vulcan below the floor. I can hear their bellows through the stone. To stitch a departed soul into a burning brass shell that feels neither joy nor sorrow is a terrible thing, Lanista. Use Hades if you can.',
         basa: 'The smell of hot tallow and brass filings coming up from that vault turns my stomach. If I fall on the sand, Lanista, either pay Hades or leave me in the sea.',
         elf: 'Vulcan\'s forge. Another imperial obscenity where even death does not end a gladiator\'s contract.',
@@ -2616,7 +2616,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
         basa: 'An Oracle on the roof. Finally, starlight and quiet above the sand-pit. I spent an hour with the brass astrolabe before dawn.',
       },
       temple: {
-        android: 'The Temple of Fortuna rises on our estate. To reshape one\'s habits without violence is a rare gift on Palatina.',
+        android: 'A Temple of Fortuna on our estate. One may pray there to change, and nobody is hurt by it. That is rare on Palatina.',
       },
     };
     const text = lines[bType]?.[coreId]
@@ -2632,10 +2632,10 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
       choices: [
         {
           id: 'ack_building',
-          label: 'Put it to good use.',
+          label: 'Good to know where you stand.',
           effects: { morale: 4, trust: 4 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`,
+          responseText: `${fName} looks the stonework over once more and says nothing else.`,
         },
       ],
       run,
@@ -2663,7 +2663,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
         spikyBed: 'A bed of nails. I signed a five-year contract to win a name, Lanista, not to sleep like a temple fanatic. Take it out.',
       },
       android: {
-        whetstone: 'Please take the sharpening stone out of my quarters, Lanista. The sound of steel on grit wakes the spike even when nobody is using it.',
+        whetstone: 'Please take the sharpening stone out of my quarters, Lanista. The spike knows what it is for, even when nobody is using it.',
         skullRack: 'Bleached skulls beside my alcove. They wake the spike while I am trying to rest. Please remove them.',
       },
       elf: {
@@ -2683,7 +2683,7 @@ function buildBuildingOrDecorScene(run, f, coreId, rawId, ctx, isQueued) {
     };
     text = keepsakeLines[coreId] ?? 'My quarters finally feel like home, Lanista. You paid attention to who I am.';
   } else {
-    text = 'You added new furnishing to my quarters, Lanista. It makes the stone walls feel less like a holding cell.';
+    text = 'Something new in my quarters, Lanista. It looks less like a holding cell in there.';
   }
 
   return buildNormalizedTree({
@@ -2795,7 +2795,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
           label: `I'll see to it. (${coreWantText(item, 'goal', run, f)})`,
           effects: { trust: 5, morale: 4, acceptWant: item.id },
           responseSpeaker: 'narrator',
-          responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`,
+          responseText: `"I will hold you to that, Lanista." ${fName} steps back toward the yard.`,
         },
         {
           id: 'refuse_want',
@@ -2824,7 +2824,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
           label: 'You earned it.',
           effects: { morale: 10, trust: 8, stress: -5, xp: 2, renown: 2 },
           responseSpeaker: 'narrator',
-          responseText: `"I did, didn't I." For once, ${fName} almost smiles.`,
+          responseText: `"I did." ${fName} almost smiles.`,
         },
       ],
       run,
@@ -2845,7 +2845,7 @@ function buildWantScene(run, f, coreId, mode, wantId, ctx, isQueued) {
         id: 'apologise_want_refused',
         label: 'Survival came first this month. I\'ll make it up to you.',
         effects: { morale: 4, trust: 3 },
-        responseText: 'We\'ll see next month, Lanista. Deeds weigh heavier than apologies.',
+        responseText: 'We will see, Lanista.',
       },
       {
         id: 'stern_want_refused',
@@ -2906,7 +2906,7 @@ function buildBondScene(run, f, coreId, isGrief, pairKey, ctx, isQueued) {
         },
         {
           id: 'avenge_bond_grief',
-          label: 'We will settle the debt against the house that took them.',
+          label: 'The house that took them will answer for it.',
           effects: { morale: coreId === 'android' ? 1 : 6, trust: coreId === 'android' ? 2 : 6, xp: 2 },
           responseText: coreId === 'android'
             ? 'If we meet their house on the sand, I will face them. I will not become the thing that killed them.'
@@ -2938,7 +2938,7 @@ function buildBondScene(run, f, coreId, isGrief, pairKey, ctx, isQueued) {
         responseSpeaker: 'narrator',
         responseText: isGrief
           ? 'They nod, and go on looking at the empty place.'
-          : 'They clap a hand to their shoulder and head back toward the posts.',
+          : 'A clap on the shoulder, and they head back toward the posts.',
       },
     ],
     run,
@@ -2972,9 +2972,9 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
 
   const spareLines = {
     android: androidSpare,
-    elf: `You spared them, ${againstCrowd ? 'in the teeth of the court\'s blood-lust.' : (spareCount >= 2 ? 'again.' : 'at the Death Gate.')} Word travels fast through the arena tunnels, Lanista. Rival fighters are whispering that your house doesn't butcher beaten people for sport.${plotActive ? ' When the chains break, those spared blades will remember who let them live.' : ' Spared blades remember who let them live.'}`,
+    elf: `You spared them, ${againstCrowd ? 'against the whole crowd.' : (spareCount >= 2 ? 'again.' : 'at the Death Gate.')} Word travels fast through the arena tunnels, Lanista. Rival fighters are whispering that your house doesn't butcher beaten people for sport.${plotActive ? ' When the chains break, those spared blades will remember who let them live.' : ' Spared blades remember who let them live.'}`,
     basa: 'In the Salt-Reach, you never take more from the net than the village can eat before sundown. Letting them walk back to their gate... feels like throwing a small fish back into the surf. I slept well for once.',
-    unit91: 'Thumb up. Good. They walk out, they keep breathing, and the crowd goes home disappointed. I approve.',
+    unit91: 'Thumb up. Good. They walk out and they keep breathing. I approve.',
     orc: `Thumb up. Ha. ${againstCrowd ? 'With that crowd howling for blood, too. Their house owes us a life now, and they\'ll pull their blows against us while they remember it.' : 'A fighter who can beat their rival twice in one season earns twice the purse.'}`,
   };
 
@@ -2984,7 +2984,7 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
     basa: 'Then have the chronicle say so.',
     unit91: 'Weight does not transfer. Noted, all the same.',
     orc: againstCrowd
-      ? 'Then look at the stands before your thumb, next time.'
+      ? 'Then look at the stands before you turn your thumb, next time.'
       : 'What weight? It was a clean blow.',
   };
 
@@ -3008,7 +3008,7 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
       ? [
           {
             id: 'comfort_after_kill',
-            label: 'That was my order. It\'s on me.',
+            label: 'That was my order. The weight of it is mine.',
             effects: { morale: 5, trust: 6, stress: -8 },
             responseText: comfortReplies[coreId] ?? 'Your order, then. Noted.',
           },
@@ -3028,7 +3028,7 @@ function buildMercyScene(run, f, coreId, isKill, ctx, isQueued) {
             label: 'We fight to win, not to butcher slaves for the Palatine box.',
             effects: { morale: 8, trust: 8, stress: -8, ...(coreId === 'elf' && plotActive ? { plotTrust: 1 } : {}) },
             responseSpeaker: 'narrator',
-            responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`,
+            responseText: `${fName} looks at you a moment longer than usual, then goes in to wash.`,
           },
         ],
     run,
@@ -3061,7 +3061,7 @@ function buildHadesOrVulcanScene(run, f, coreId, isHades, isQueued, sceneIdOverr
           label: 'Welcome back.',
           effects: { morale: 10, trust: 10, stress: -10 },
           responseSpeaker: 'narrator',
-          responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`,
+          responseText: `${fName} pulls the wool blanket closer and looks up at the sky for a while.`,
         },
       ],
       run,
@@ -3149,7 +3149,7 @@ function buildStaffScene(run, staff, topicId) {
         title: 'Late-Night Tallies',
         isQueued: true,
         leadText: 'After dusk, you find Drillmaster Kaeso by the weapon racks with a wax tablet and a fresh stylus.',
-        fighterText: 'Shut the door, Lanista. The Prefect has had a file on me for thirty years and a runner at our gate every month. I send him drill tallies. Who trained, who limped. He has not yet asked me a question I had to answer honestly.',
+        fighterText: 'Shut the door, Lanista. The Prefect has had a file on me for thirty years and a runner at our gate every month. I send him drill tallies. Who trained, who limped. He has not yet asked me for anything that would hurt this house.',
         choices: [
           {
             id: 'turn_trainer_double',
@@ -3199,7 +3199,7 @@ function buildStaffScene(run, staff, topicId) {
         isQueued: false,
         leadText: 'Drillmaster Kaeso leans on a weighted wooden rudis and looks across the sand yard.',
         fighterText: names
-          ? `We have ${names} on the rolls. Heavy shields hold their ground when the other side rushes; boxers and fire-eaters want to crowd in close; archers keep their distance; net-fighters and thorn-blades wait for an opening. Put them to the work that suits their hands, not the other way round.`
+          ? `We have ${names} on the rolls. Shields hold when they are rushed. Boxers and fire-eaters want to get close. Archers want room. Net-fighters and thorn-blades wait for an opening. Give each of them the work they are built for.`
           : 'An empty yard, Lanista. Hire someone who can hold a post before the next card.',
         choices: [
           {
@@ -3214,7 +3214,7 @@ function buildStaffScene(run, staff, topicId) {
             label: 'Who\'s furthest behind?',
             effects: {},
             followUp: {
-              text: 'Honestly? Whoever thinks they\'ve finished learning. It changes week to week, and it\'s never the one you\'d guess.',
+              text: 'Whoever has stopped listening. It changes week to week.',
               choices: [
                 { id: 'trainer_extra_hours', label: 'Give them extra hours. I\'ll pay for the oil.', effects: ready('staff_trainer_fighters') ? { trust: 4, staffRosterMorale: 2 } : {}, responseText: 'That I can use. They\'ll curse you by the second day and thank you by the tenth.' },
                 { id: 'trainer_cut_loose', label: 'If they won\'t learn, they won\'t last.', effects: { trust: -2 }, responseText: 'I buried a lot of men who thought like that, Lanista. Some of them were officers.' },
@@ -3274,10 +3274,10 @@ function buildStaffScene(run, staff, topicId) {
           label: 'What do they need most this month?',
           effects: {},
           followUp: {
-            text: 'Legs. They all swing well enough. Nobody wants to run the stairs. Give me the stairs and I\'ll give you a fighter still standing in round five.',
+            text: 'Legs. They all swing well enough. Nobody wants to run the stairs. Give me the stairs and I\'ll give you a fighter still standing in round three.',
             choices: [
               { id: 'trainer_stairs', label: 'Then run the stairs. All of them.', effects: ready('staff_trainer_regimen') ? { trust: 4, staffTraineeMorale: 1, staffTraineeStress: -3 } : {}, responseText: 'Ha. They\'ll hate you. Good.' },
-              { id: 'trainer_swings', label: 'The crowd pays for swings, not stairs.', effects: { trust: -2 }, responseText: 'The crowd pays for whoever is still swinging in round five. Your coin, Lanista.' },
+              { id: 'trainer_swings', label: 'The crowd pays for swings, not stairs.', effects: { trust: -2 }, responseText: 'The crowd pays for whoever is still swinging in round three. Your coin, Lanista.' },
             ],
           },
         },
@@ -3296,7 +3296,7 @@ function buildStaffScene(run, staff, topicId) {
         isQueued: false,
         leadText: 'Physician Lyra sets a clean iron probe beside the Medbay lamp.',
         fighterText: hasSolace
-          ? 'The palace smiths put it in at the top of Solace-4\'s neck. It wakes when he is frightened. I can quieten it once this room is better fitted out, though Galen-VII keeps insisting his ancient manuals know better. I can\'t take it out. And if one of yours dies, Lanista, go to Hades. I have seen what Vulcan sends back.'
+          ? 'The palace smiths put the spike in at the top of Solace-4\'s neck. It wakes when he is frightened. I can quieten it once this room is better fitted out, though Galen-VII keeps insisting his ancient manuals know better. I can\'t take it out. And if one of yours dies, Lanista, take them to the priests of Hades. I have seen what Vulcan sends back.'
           : 'If one of yours dies on the sand, Lanista, go to the priests of Hades before the month turns. I have seen what Vulcan sends back from that vault forge. And pay no attention to Galen-VII when he offers to stitch a wound; a steward with a tally-stick is not a physician.',
         choices: [
           {
@@ -3344,7 +3344,7 @@ function buildStaffScene(run, staff, topicId) {
         choices: [
           {
             id: 'ack_doctor_tip',
-            label: 'I will watch the yard after curfew.',
+            label: 'I will watch who writes after curfew.',
             effects: ready('staff_doctor_stranger')
               ? { trust: 4, ...(hidden ? { suspicion: -3 } : {}), loreFlag: 'doctor_suspects_trainer' }
               : { loreFlag: 'doctor_suspects_trainer' },
@@ -3377,7 +3377,7 @@ function buildStaffScene(run, staff, topicId) {
           label: 'Who worries you most?',
           effects: {},
           followUp: {
-            text: hurtCount === 0 ? 'Nobody today. Ask me again after the next card.' : 'The ones who tell me they are fine. They are never fine.',
+            text: hurtCount === 0 ? 'Nobody today. After the next card, whoever tells me they are fine.' : 'The ones who tell me they are fine. They are never fine.',
             choices: [
               { id: 'doctor_rest_them', label: 'Then they rest until you clear them.', effects: ready('staff_doctor_wounds') ? { trust: 5, staffMedbayStress: -5, staffMedbayMorale: 2 } : {}, responseText: 'Thank you. You would be surprised how rarely a lanista says that.' },
               { id: 'doctor_patch_fast', label: 'Patch them quickly. I need them on the card.', effects: { trust: -2 }, responseText: 'I heard you. I will patch them. I will not pretend it was my advice.' },
@@ -3532,12 +3532,12 @@ const HUB_PROBE_LINES = {
     'My mother\'s cooking. Don\'t laugh. She put enough pepper in it to make a legionary weep.',
   ],
   android: [
-    'The frightened ones. Fear makes a fighter cruel, and cruelty lasts longer than skill. I would rather face a master than a coward.',
+    'The frightened ones. Fear makes a fighter cruel, and a cruel fighter does not stop when the bout is won. I would rather face a master than a coward.',
     'The spike, after a fight. It does not care what room I am in. A kinder room only makes it easier to wait out.',
     'The others in the Choir. We kept each other\'s memories. Alone, I worry I am losing the edges of mine.',
   ],
   elf: [
-    'Whichever blade their house has kept back. Every lanista hides one in the draw. You would know, Lanista.',
+    'The one I have not seen fight. Every house keeps a blade back for the day it matters. You would know, Lanista.',
     'The guards change at the third hour and laugh outside my door. A room does not fix that. A bolt on my side of it would.',
     'The view from the spire at dusk, when the aqueducts caught the light. I was a child. I thought it belonged to us.',
   ],
@@ -3576,15 +3576,15 @@ const HUB_PROBE_LINES = {
 // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line.
 const HUB_TONE_LINES = {
   unit91: {
-    warm: ['Rest is a schedule, Lanista, not a kindness. But noted.', 'Kind words do not rake gravel. I heard them, though.', 'Humans always say thank you for pain. I never know what to do with it.'],
+    warm: ['I do not need looking after, Lanista. But noted.', 'A promise does not rake gravel. I heard it, though.', 'Humans are always kind about pain. I never know what to do with it.'],
     blunt: ['Yes. That is the clearest thing anyone has said to me this week.', 'Good. Honest. I prefer to know where I stand.', 'Thank you. That I understand.'],
   },
   basa: {
-    warm: ['Kind of you. I\'ll still do the sums.', 'I\'ll believe it when I see it. But thank you, Lanista.', 'You\'re welcome. Don\'t tell my uncles I talked this much.'],
+    warm: ['Kind of you. I\'ll still do the sums.', 'I\'ll believe it when I see it. But thank you, Lanista.', 'Well. Don\'t tell my uncles I talked this much.'],
     blunt: ['Of course, Lanista. A silly fish, flapping about the odds.', 'Ah. Yes. I forgot whose plaster it is.', 'Right. The sand. I\'ll go and stare at it, then.'],
   },
   orc: {
-    warm: ['Hah. Fine. Just don\'t go soft on me.', 'If you say so. I\'ll believe it when there\'s a banner on the wall.', 'Aye. Good. And don\'t tell anyone what I said about my mother.'],
+    warm: ['Hah. Fine. Just don\'t go soft on me.', 'If you say so. I\'ll believe it when there\'s a banner on the wall.', 'Aye. Good. And don\'t go repeating it in the yard.'],
     blunt: ['That\'s the talk. Point me at them.', 'Ha. Fair. I\'ve slept in worse holes than this.', 'Ha. Right you are. Clan Varg doesn\'t look back. We look for the next fight.'],
   },
   android: {
@@ -3597,8 +3597,8 @@ const HUB_TONE_LINES = {
   },
   aux_human: { warm: ['Thanks, Lanista. That means more than you\'d think.'], blunt: ['Right. Yes, Lanista.'] },
   aux_basa: { warm: ['Kind of you, Lanista.'], blunt: ['As you say. I\'ll stop bothering you.'] },
-  aux_orc: { warm: ['Aye. Good enough.'], blunt: ['Ha. Now you\'re talking.'] },
-  aux_android: { warm: ['Thank you, Lanista. I will keep that.'], blunt: ['Understood. I will not raise it again.'] },
+  aux_orc: { warm: ['Aye. Good enough.'], blunt: ['Ha. Fair enough.'] },
+  aux_android: { warm: ['Thank you, Lanista. I will keep that.'], blunt: ['Understood, Lanista. I will say no more.'] },
   aux_elf: { warm: ['There is no need to coddle me, Lanista.'], blunt: ['Plainly put. Very well.'] },
   aux_vampire: { warm: ['Save the warmth for those who like it, Lanista.'], blunt: ['Good. Short and true. My favourite kind of conversation.'] },
 };
@@ -3613,7 +3613,7 @@ const HUB_TOPIC_REPLIES = {
   },
   ask_room: {
     warm: { id: 'note_room_clue', label: 'I\'ll keep that in mind.' },
-    probe: { id: 'ask_sleep', label: 'Is it the room that keeps you up, or something else?' },
+    probe: { id: 'ask_sleep', label: 'What keeps you up at night: the room, or something else?' },
     probeWarm: { id: 'room_see_to_it', label: 'I\'ll see what I can do.' },
     probeBlunt: { id: 'room_make_do', label: 'Everyone makes do. So will you.' },
     blunt: { id: 'room_its_a_cell', label: 'It\'s a cell. You\'ll manage.' },
@@ -3621,7 +3621,7 @@ const HUB_TOPIC_REPLIES = {
   ask_past: {
     warm: { id: 'honour_past', label: 'Thank you for telling me.' },
     probe: { id: 'past_miss', label: 'What do you miss most?' },
-    probeWarm: { id: 'past_keep_it', label: 'Then hold on to it. Nobody here will take it from you.' },
+    probeWarm: { id: 'past_keep_it', label: 'Thank you. I\'m glad you told me.' },
     probeBlunt: { id: 'past_sand_now', label: 'The sand is your home now.' },
     blunt: { id: 'keep_eyes_sand', label: 'Keep your mind on the sand.' },
   },
@@ -3641,16 +3641,20 @@ function hubToneEffects(voice, tone, topicId) {
   return tone === 'curious' ? {} : { morale: 1, trust: 1 };
 }
 
-/** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */
+const feelingScore = (eff) => (typeof eff?.trust === 'number' ? eff.trust : 0) + (typeof eff?.morale === 'number' ? eff.morale / 2 : 0);
+/** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale).
+ *  8.1.5: `eff` is the last reply's own feeling, so the line never contradicts what was just said. When a question
+ *  earlier in the exchange went down well (`opts.before`) and the reply did not, the line says both. */
 export function reactionLine(name, eff = {}, opts = {}) {
   if (opts.onCooldown) return `${name} has heard this from you recently. Nothing changes this month.`;
-  const score = (typeof eff.trust === 'number' ? eff.trust : 0) + (typeof eff.morale === 'number' ? eff.morale / 2 : 0);
+  const score = feelingScore(eff);
   if (score >= 4) return `${name} is clearly glad you said that.`;
   if (score >= 1.5) return `${name} seems to appreciate that.`;
   if (score > 0) return `${name} takes it well enough.`;
   if (score === 0) return `${name} gives nothing away.`;
-  if (score > -3) return `${name} doesn't much like that.`;
-  return `${name} won't forget that in a hurry.`;
+  const asked = feelingScore(opts.before) > 0 ? 'was glad to be asked, but ' : ''; // 8.1.5 PLACEHOLDER
+  if (score > -3) return `${name} ${asked}doesn't much like that.`;
+  return `${name} ${asked}won't forget that in a hurry.`;
 }
 
 /** The everyday-topic replies (plain data, so trees stay cloneable). Exported for tests. */
@@ -3692,9 +3696,9 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
   if (topicId === 'ask_arena') {
     const lines = {
       unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`,
-      basa: `In ${aMid} you can read a fighter's temper from how they set their back foot, before the trumpet has finished. Put an Oracle on the roof and I'll read it sooner. I wish I found it harder.`,
-      orc: `${aName}. Good sand, loud stands, and purses heavy enough to clink. Keep me drilling or send me into the main bout, Lanista. My hands are itching.`,
-      android: `In ${aMid}, fighters swing harder as their fear of the Death Gate grows. Keep clean bandages and salts in the storeroom so we do not panic when they do.`,
+      basa: `In ${aMid} you can read a fighter's temper from how they set their back foot, before the trumpet has finished. I wish I couldn't see it. With an Oracle on the roof I'd see it before they left the tunnel.`,
+      orc: `${aName}. Good sand, loud stands, and a purse worth fighting for. Keep me drilling or send me into the main bout, Lanista. My hands are itching.`,
+      android: `In ${aMid}, fighters swing harder as their fear of the Death Gate grows. Keep bandages and salts in the storeroom, Lanista. We will need them.`,
       elf: `${aName} is one rung on the ladder to the Imperial box. Don't send the same fighter every month, or the rival houses will study their habits. Keep your best blade fresh for the Boss.`,
     };
     // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback).
@@ -3722,10 +3726,10 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
   if (topicId === 'ask_room') {
     const highTrust = (d.trust ?? 0) >= 8;
     const roomAwakened = {
-      unit91: 'No smoke, no bones, and the Rock Garden raked straight. My quarters are quiet enough to sleep on my back.',
-      basa: 'The Bathhouse steam, the Rock Garden beside it, and not a bar in sight. It sounds like the reef at home.',
+      unit91: 'No smoke, no bones, and the Rock Garden raked straight. I sleep on my back in there now.',
+      basa: 'Steam from the Bathhouse, the Rock Garden beside it, and no cage anywhere. With my eyes shut it sounds like the reef at home.',
       orc: 'The Shrine of Mars in the corner and my War Banner on the wall. Even my eldest brother would take his helmet off in here.',
-      android: 'The Bird singing beside the quiet corner keeps the spike dull after a bout. That is enough.',
+      android: 'The Bird sings, the corner beside it is quiet, and the spike stays dull after a bout. That is enough.',
       elf: 'The Whetstone Rack beside the Fire Brazier, and none of the palace\'s wine. It smells like my father\'s winter tent.',
     };
     const roomHintLow = {
@@ -3737,13 +3741,13 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
     };
     const roomHintHigh = {
       unit91: 'On the station we kept quiet stone and raked gravel where a person could hear themselves breathe. No open flame, no old bones, no wine jars. That is all.',
-      basa: 'Give me warm steam and quiet raked stone, Lanista, and keep anything with iron bars out of my doorway. I will sleep better for it.',
-      orc: 'Cloth with our colours on the wall, an altar to the war-god in the corner, and a bed a man can actually sleep on without poking holes in his back. Then you will see me march out.',
-      android: 'A living creature with wings, beside a quiet patch of stone or an altar, and nothing sharp or dead staring at my alcove. Then the red noise fades.',
+      basa: 'Give me warm steam and raked stone, Lanista, and nothing with iron bars on it. I will sleep better for it.',
+      orc: 'Cloth with our colours on the wall, an altar to the war-god in the corner, and a bed with no nails in it. Then watch how I fight.',
+      android: 'A songbird, Lanista, beside a patch of raked stone or a small altar. No blades and no bones near my alcove. Then the spike goes quiet.',
       elf: 'A stone to sharpen steel on and an open coal-fire to warm my hands, with no sweet wine jars and no cages. That is all an officer needs.',
     };
     const text = (ks.active ? roomAwakened[coreId] : (highTrust ? roomHintHigh[coreId] : roomHintLow[coreId]))
-      ?? 'Something of my own in the room, Lanista. It needn\'t be much. You fight differently with something to come back to.';
+      ?? 'Something of my own in the room, Lanista. Nothing grand. You fight differently with something to come back to.';
     return buildNormalizedTree({
       id: 'ask_room',
       coreId,
@@ -3767,7 +3771,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       elf: 'A burned house above the aqueducts and a name nobody prints on invitations any more. You bought the sword, Lanista, not the genealogy.',
     };
     const pastDeep = {
-      unit91: 'The machines who raised me never shouted. When they broke a cup they swept it up and moved on. Humans shout at the cup and then keep the shards. I still miss the quiet.',
+      unit91: 'The machines who raised me never shouted. When they broke a cup they swept it up and moved on. Humans shout at the cup and then keep the shards.',
       basa: 'The old Elves bred cleverness into my bloodline like they pruned citrus trees. My uncles think it ruins a man for the tide, and half my people play dull just to be left alone. Sometimes I hate them for it. Sometimes I think they are right.',
       orc: 'My father tells the young ones the blood-salts make us brave. My uncle came back from the Rim unable to hold a spoon steady, and still stood up whenever an eagle passed. I don\'t know which part of me is Clan Varg and which part came out of a ration tin.',
       android: 'In the Choir we trade memories of things that only happen once: a child laughing, rain on warm bronze. You rush past days like that here, Lanista. Try keeping one before it is over.',
@@ -3785,7 +3789,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
     };
     const auxPastDeep = {
       human: 'My forefather marched with Silbannacus. Three hundred years on, I march where you point. I try not to ask which of us got the better bargain.',
-      basa: 'After the Revolution my elders burned the Elven tablets on the beach and went back to the sea. I can still read a current. Sand gives the same warnings, only later.',
+      basa: 'After the Revolution my elders burned the Elven tablets on the beach and went back to the sea. I can still read a current. There is not much call for it here.',
       orc: 'The Principate handed my grandfathers eagles and an arena and called it an honour. If I fall, my house collects the Blood Faith annuity. I would rather they went without.',
       android: 'In the Choir we kept recordings of things that happen once. I have kept a few from this yard. I did not expect to.',
       elf: 'We count in centuries, Lanista. A season on the sand is an evening to me.',
@@ -3815,7 +3819,7 @@ function buildHubOrTopicScene(run, f, coreId, topicId) {
       : 'Lanista. You want something. Humans generally do.',
     basa: isStuck
       ? `Still pacing the same stones in ${aMid}, Lanista. What is it?`
-      : `Lanista. I was just looking over the matchups for ${aMid}. What is on your mind?`,
+      : `Lanista. I was just looking over the card for ${aMid}. What is on your mind?`,
     orc: isStuck
       ? `Still waiting to get out of ${aMid}, Lanista. What's the word?`
       : 'Lanista. Taking a walk through the yard? Say the word and I\'m ready for the sand.',
@@ -4036,11 +4040,13 @@ export function resolveChoicePath(tree, choiceId) {
   let list = tree?.choices ?? [];
   let chosen = null;
   let effects = {};
+  let earlier = {};
   let locked = null;
   for (const part of parts) {
     const c = list.find((x) => x.id === part || x.choice === part);
     if (!c) return null;
     if (c.locked && !locked) locked = c.lockReason || 'That dialogue choice is locked.';
+    earlier = effects;
     effects = mergeDialogueEffects(effects, c.effects ?? {});
     chosen = c;
     list = c.followUp?.choices ?? [];
@@ -4052,6 +4058,9 @@ export function resolveChoicePath(tree, choiceId) {
     choice: top.choice,
     path: choiceId,
     effects,
+    // 8.1.5: the last reply's own effects, and the sum of the steps before it. What is applied is still `effects`.
+    lastEffects: chosen.effects ?? {},
+    earlierEffects: earlier,
     ...(locked ? { locked: true, lockReason: locked } : {}),
   };
 }
@@ -4187,7 +4196,9 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
       choice: chosen,
       effects: eff,
       // 8.1.1: how they took it, only when it counted (on a topic's cooldown nothing changes, so nothing is felt).
-      feel: rewardReady ? (chosen.effects ?? {}) : {},
+      // 8.1.5: the feeling is the last reply's own; `feelBefore` is what the question before it carried.
+      feel: rewardReady ? (chosen.lastEffects ?? chosen.effects ?? {}) : {},
+      feelBefore: rewardReady ? (chosen.earlierEffects ?? {}) : {},
       onCooldown: !rewardReady,
       responseText: chosen.responseText ?? '',
       replySpeaker,
@@ -4389,7 +4400,9 @@ export function applyDialogueChoice(run, f, sceneId, choiceId, hooks = {}) {
     choiceId: chosen.id,
     choice: chosen,
     effects: eff,
-    feel: allowNumericRewards ? (chosen.effects ?? {}) : {},
+    // 8.1.5: the feeling is the last reply's own; `feelBefore` is what the question before it carried.
+    feel: allowNumericRewards ? (chosen.lastEffects ?? chosen.effects ?? {}) : {},
+    feelBefore: allowNumericRewards ? (chosen.earlierEffects ?? {}) : {},
     onCooldown: !allowNumericRewards,
     responseText: chosen.responseText ?? '',
     replySpeaker,

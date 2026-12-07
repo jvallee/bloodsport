@@ -442,3 +442,26 @@ companions, so it moved them: `npm run check` gave **23/24**, failing "The evil 
 careful,loyalist`, 300 careers): with it, careful 32% ±5 and loyalist 41% ±8; without it, careful 27% ±5 and loyalist
 47% ±8. 8.1.2 ships without it: the hub marks such a request "(already done)" and one reply settles it, which the
 bots never use. Whether the chain should move on by itself is the designer's call.
+
+### v8.1.5 (a wording pass and the line after a reply)
+
+No rule or number changed, so `npm run check` was not re-run and the gates are 8.1.3's. Instead the bots were traced
+against 8.1.4 on the same seeds, comparing every dice stream and the numeric state week by week (42 seeds in each of
+careful, reckless, rebel, loyalist, brawler, the Long Road, full Legacy, Heat 1 and Heat 3): 378 bot careers on 8.1.4's seeds play out the same on 8.1.5, with every dice stream, draw count and number equal week by week; the saves differ only in their text.
+The bots never talk, so the conversation change is covered by `tests/v815-reaction.test.js`, not by the gates.
+
+**Not reworded** (60 of the 8.1.0 review's 257 "wrong" and "awkward" lines; the other 197 are reworded):
+- 2 are fixed in code in this version and not by new words: the line after a reply, and the returning Champion's
+  "costs -3 Favour".
+- 10 have no rewrite, because they need a decision or a rule in the code. One is the ruling on whether fighters say
+  "Boss".
+- 3 wait on the ruling about whether fighters blame Vane for the Emperor's summons. (A third ruling, whether Galen-VII
+  uses contractions, is not tied to single lines.)
+- 10 are in the requests that 8.1.2 reworked, and 4 more were already fixed or rewritten in 8.1.2.
+- 9 are canonical lore in the Codex (mirrored in `docs/design-v8.md`) or rest on a reading of the lore.
+- 4 are quoted by a test (`tests/v53.test.js`, `tests/v710-rising.test.js`, `tests/v800-narrative.test.js`), so the
+  test would have to change with them.
+- 3 were held back by a second read before release: the rewrite did not fit every place the line is used.
+- 13 need a condition in the code, a check against the card or scene that leads to them, or the designer's judgement.
+- 1 was dropped in review and 1 is no longer in the file.
+The review's 213 polish notes are not applied.

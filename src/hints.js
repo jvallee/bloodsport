@@ -10,7 +10,7 @@ export function nextHint(run) {
   if (!run.roster.length) {
     return run.gold >= marketPrice(run)
       ? { text: 'Recruit a gladiator in the Market.', action: 'tab', tab: 'market', label: 'Go to Market' }
-      : { text: 'No gladiators and not enough Gold: build a Liaison or wait for cheaper offers.', tone: 'bad' };
+      : { text: 'No gladiators, and Gold is short: buy the cheapest fighter on offer in the Market.', tone: 'bad' };
   }
   if (run.event) return { text: 'Something has happened in the Ludus: make your choice on the card below.', tone: 'event' };
   if (run.fortune) return { text: `Fortune's wheel turns: take one of the ${run.fortune.cards.length} cards below${run.fortune.augur ? '' : ' (or spin again)'}.`, tone: 'event' };
@@ -26,7 +26,7 @@ export function nextHint(run) {
         tone: 'bad',
       };
     }
-    return { text: `Tournament week: send a fighter to ${arenaName(run.topTier)} (${bout.boss ? 'fight or forfeit' : 'or skip it'}). Odds are with each fighter under Fight day.`, tone: 'event' };
+    return { text: `Tournament week: send a fighter to ${arenaName(run.topTier)} (${bout.boss ? 'fight or forfeit' : 'or skip it'}). Each fighter's odds are listed under Fight day.`, tone: 'event' };
   }
   if (run.bouts && run.summons) return { text: 'The Emperor\'s summons waits: send a fighter to the Imperial Coliseum, or refuse him.', tone: 'event' };
   if (run.bouts) {

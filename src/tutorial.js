@@ -10,7 +10,7 @@ export const INTRO = [
   {
     title: "Another Day on Your Computer",
     body: `<p>You are scrolling, cruising, dare I say surfing the web. Suddenly the screen shimmers. A hand reaches out of it, grabs you by the head and pulls you through.</p>
-      <p>You land hard on cold stone beneath an amber orbital mirror, on the floor of a decaying Roman villa. This is <b>Palatina</b>, capital of the Astral Principate, ruled by <b>Emperor Silbannacus</b>, a 3rd-century Roman usurper granted near-immortality by an ancient machine buried beneath the palace, who built a star-spanning empire of bloodsport.</p>
+      <p>You land hard on cold stone beneath an amber orbital mirror, on the floor of a decaying Roman villa. This is <b>Palatina</b>, capital of the Astral Principate. Its ruler is <b>Emperor Silbannacus</b>, a 3rd-century Roman usurper. An ancient machine beneath the palace made him all but immortal, and he built an empire of bloodsport across the stars.</p>
       <p>Then everything goes dark.</p>`,
   },
   {
@@ -21,7 +21,7 @@ export const INTRO = [
   },
   {
     title: "How you lose",
-    body: `<p>The Emperor watches you through <b>Imperial Favour</b>. Losing a Boss in your top arena, forfeiting, and failing to pay his <b>yearly tribute</b> all cost Favour. <b>At 0 Favour you're executed.</b></p>
+    body: `<p><b>Imperial Favour</b> is the Emperor's opinion of you. Losing a Boss in your top arena, forfeiting, and failing to pay his <b>yearly tribute</b> all cost Favour. <b>At 0 Favour you're executed.</b></p>
       <p>You also fall if every gladiator is dead and you can't afford another, or if your miserable gladiators revolt.</p>
       <p>Your fighters are mortal. One injury is usually survivable; with <b>two injuries, losing a round can kill them</b> (the worst wounds, like Poisoned or Maimed, count as two). Between rounds you can always <b>capitulate</b> to save a fighter, at the cost of the match.</p>`,
   },
@@ -102,7 +102,7 @@ export const GUIDE = [
     goal: (r) => !r.bouts,
     tab: "ludus",
     focus: '[data-action="advance"]',
-    text: "Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to <b>Medbay</b>: wounds stay until they heal. Then <b>End week</b>: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new.",
+    text: "Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to <b>Medbay</b>: only the lightest wounds mend with rest. Then <b>End week</b>: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new.",
   },
   // Guided to the first Boss (8.0.1). PLACEHOLDER wording in Galen-VII's voice.
   // `settles`: the step is about a card or choice that blocks everything else. It is shown first (nextGuideStep),
@@ -128,7 +128,7 @@ export const GUIDE = [
     goal: (r) => !r.fortune,
     tab: "ludus",
     focus: '[data-action="fortune"], [data-action="fortune-pass"]',
-    text: "The month turns, and Fortune deals a hand. Take one card, spin again up to three times for rising Gold, or pass for a little coin. The week waits until you decide.",
+    text: "The month turns, and Fortune deals a hand. Take one card, pay to spin again (the price rises), or pass and take a little coin. The week waits until you decide.",
   },
   {
     id: "perkchoice",
@@ -138,7 +138,7 @@ export const GUIDE = [
     goal: (r) => !r.roster.some((f) => f.pendingPerks?.length),
     tab: "ludus",
     focus: '[data-action="perk"]',
-    text: "One of ours has levelled up. Pick a perk on their card before the week can proceed. Several stronger perks expect both Power and Speed, which is my quiet argument for balance.",
+    text: "One of ours has levelled up. Pick a perk on their card; the week waits until you do. Several of the stronger perks need both Power and Speed, so a balanced fighter has more to choose from.",
   },
   {
     id: "bossprep",
@@ -156,7 +156,7 @@ export const GUIDE = [
     goal: (r) => firstBossDone(r),
     tab: "ludus",
     focus: '[data-action="fight"]',
-    text: (r) => `Boss day in the Dirt Pits. Read the odds before you commit: a win earns a <b>Title</b> (+1 Power) and opens the Bronze Arena, while a loss costs <b>${Math.abs(bossLossFavor(1, r))} Imperial Favour</b>. Send your steadier hand.`,
+    text: (r) => `Boss day in the Dirt Pits. Read the odds before you commit: a win earns a <b>Title</b> (+1 Power) and opens the Bronze Arena, while a loss costs <b>${Math.abs(bossLossFavor(1, r))} Imperial Favour</b>. Send whoever has the best odds.`,
   },
 ];
 
@@ -292,7 +292,7 @@ export const STEPS = [
     id: "fortune",
     when: (r) => Boolean(r.fortune),
     title: "Fortune's wheel",
-    body: "At the start of some months the wheel of Fortune turns for your house. Take <b>one card</b>: a boon, gear, a fighter, a wager, or a <b>relic</b> that stays with the house. You may spin again up to three times for rising Gold, or pass for a little coin, though the next hand might be worse. Fortune is like that.",
+    body: "At the start of some months the wheel of Fortune turns for your house. Take <b>one card</b>: a boon, gear, a fighter, a wager, or a <b>relic</b> that stays with the house. You may pay to spin again (the price rises the first three times), though the next hand might be worse; or pass and take a little coin. Fortune is like that.",
   },
   {
     id: "tribute",

@@ -40,7 +40,7 @@ export function cityHeadlines(run, limit = 3) {
   if ((run.unrest ?? 0) >= UNREST.warn) {
     add('unrest', '🔥', 'Wagers are being taken in the alley behind your barracks on whether your chains hold through the month.');
   } else if (espState(run).clues.length > 0) {
-    add('mole', '🗝', 'A rival\'s runner was seen trading sealed wax for silver near your back gate.');
+    add('mole', '🗝', 'A rival\'s runner was seen near your back gate, paying silver for a sealed letter.');
   }
 
   // 4. Recent arena drama from the last 4 weeks.
@@ -49,7 +49,7 @@ export function cityHeadlines(run, limit = 3) {
   const titled = [...recent].reverse().find((h) => h.won && h.title);
   const nemesisBeat = [...recent].reverse().find((h) => h.won && h.nemesis);
   if (nemesisBeat) {
-    add('arena', '☠', `Bookmakers took a bath when ${nemesisBeat.fighter} finally brought down ${nemesisBeat.nemesis}.`);
+    add('arena', '☠', `Bookmakers lost heavily when ${nemesisBeat.fighter} finally brought down ${nemesisBeat.nemesis}.`);
   } else if (bloodied) {
     add('arena', '🩸', `The wine-shops are still retelling ${bloodied.fighter}'s bloodied win in ${arenaName(bloodied.tier)}. Half the street is drinking in your colours.`);
   } else if (titled) {
@@ -99,7 +99,7 @@ export function cityHeadlines(run, limit = 3) {
   // 10. Coming festival or winter / tribute.
   const fest = nextFestival(run.week);
   if (fest && fest.weeks <= 4) {
-    add('season', '🏛', `Priests are already chalking the sand for ${fest.festival.name} (${fest.festival.god}).`);
+    add('season', '🏛', `Priests are already raking the sand for ${fest.festival.name} (${fest.festival.god}).`);
   } else if (isWinter(run.week)) {
     add('season', '❄', 'The sand is frozen and the stands are shuttered. The city spends winter arguing over last year\'s bouts and paying the Emperor\'s tax.');
   } else if (!tributePaid(run) && weeksUntilWinter(run.week) > 0 && weeksUntilWinter(run.week) <= 6) {

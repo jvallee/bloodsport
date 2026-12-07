@@ -2,6 +2,17 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
+## 8.1.5 (2026-12-07): a wording pass, and the line after a reply fits what was said
+
+Built on 8.1.4. Saves load as they are (the save format stays **8**). No rules, numbers or dice change: 378 bot careers on 8.1.4's seeds play out the same on 8.1.5, with every dice stream, draw count and number equal week by week; the saves differ only in their text.
+
+- **The line after a reply fits what was said.** After a question and then a reply, the line that says how the reply landed was worked out from the whole exchange. Vaelen could answer "How generous. You would make a fine steward." and then "seem to appreciate that", because she had liked being asked. The line now reads the last reply on its own, so the same spoken line always gets the same verdict. When the question went down well and the reply did not, it says both: "Vaelen was glad to be asked, but doesn't much like that." The Morale and Trust shown beside it are still for the whole exchange, and what is applied is unchanged. The text client prints the same line.
+- **A wording pass.** 197 lines flagged in the 8.1.0 review are reworded where they were wrong for the moment or awkward to read: 126 in conversations, 19 in the fighters' voices and backstories, 11 in the dialogue-box scenes, 9 in the steward's tasks and requests, 8 on the rising's cards, 8 in the Codex, 7 in the tutorial, and 9 across the Gazette, events, hints and fight narration. They are first drafts for the designer to keep or replace, like the lines they stand in for.
+- **Facts put right along the way.** The Codex had the Blood-Bearer's second blade the wrong way round (it comes when you win an exchange against one), and said only your top arena affects Favour (lower arenas can cost Favour too). The tutorial said Fortune could be spun "up to three times"; there is no limit, and the price rises the first three times (3, 6, then 10 Gold) and stays there. It now also says the lightest wounds mend with rest. The Codex's list of signature moves has no dashes left in it.
+- **A returning Champion "costs 3 Favour", not "-3".** The note under a lower arena said a Champion fighting there again "costs -3 Favour". It now says 3, as the fighter's own warning already did. The rule is unchanged.
+- **End week asks at once in Week 0.** With free companions still waiting, pressing End week (or Space, its shortcut) did nothing you could see until the next click. The question now appears straight away. The fault came in with 8.0.1.
+- **Left alone for the designer.** 58 lines from the same review are not reworded: those waiting on a ruling (whether fighters say "Boss", whether Galen-VII uses contractions, whether fighters blame Vane for the Emperor's summons), canonical lore in the Codex, lines a test quotes, and lines that need a rule in the code and not new words. The review's 213 smaller polish notes are not applied either.
+
 ## 8.1.4 (2026-12-07): a warning before a Boss costs you the career
 
 Built on 8.1.3. Saves load as they are (the save format stays **8**). No numbers or dice change, so the balance run is 8.1.3's (24/24).

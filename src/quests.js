@@ -50,12 +50,12 @@ export const STEWARD_TASKS = [
   { id: 'imperialWin', goal: 'Win a tournament in the Imperial Coliseum (its Final)', gold: 8, test: (run) => tournamentWon(run, 4),
     say: 'The Emperor watches from his box in the Imperial Coliseum. I\'d rather he didn\'t, but if he must, give him something worth watching.' },
   { id: 'imperial', goal: 'Conquer the Imperial Coliseum', gold: 10, test: (run) => conquered(run, 4),
-    say: 'The Emperor\'s own arena. This house has never won there. Not once. I checked twice, hoping I\'d miscounted.' },
+    say: 'The Emperor\'s own arena. This house has never held it. Not once. I checked twice, hoping I\'d miscounted.' },
   { id: 'grand', goal: 'Win the Grand Tournament', gold: 0, test: (run) => run.status === 'won',
-    say: 'One fight left, Lanista. The one they\'ll sing about. I don\'t sing. I may hum.' },
+    say: 'One tournament left, Lanista. The one they\'ll sing about. I don\'t sing. I may hum.' },
 ];
 export const STEWARD_INTRO = 'This house was great once. Everyone else left. The deed lists Galen-VII among the fixtures, which settles why I stayed. It does not explain why I kept a list of what we lost. We might as well win it back, one thing at a time.';
-export const stewardAlready = (goals) => `I was going to ask for this next: ${goals.join('; ')}. You'd already done it. I'll cross it off as a strategic decision and let people think it was my idea.`;
+export const stewardAlready = (goals) => `Next on my list: ${goals.join('; ')}. Already done, I see. I will record that as a strategic decision and let people think it was my idea.`;
 // The last task (7.10, the designer: "Try not to let it go to your head" read oddly after a coup). PLACEHOLDER lines.
 export function stewardGrandDone(run) {
   if (run.ending === 'coup') return 'There is no Emperor to pay tribute to. I have been staring at the ledger for an hour, Lanista. For the first time in forty-two years, nobody owns this house. Or me. I\'ll start a new book.';
@@ -74,7 +74,7 @@ export const WANTS = {
     weeks: null,
     ask: (w) => `${w.name} beat me, and laughed doing it. When they come back, send me. Nobody else.`,
     thanks: (w) => `${w.name} won't laugh again. Thank you for trusting me with it.`,
-    sulk: () => 'They\'re gone, and I never got my answer.',
+    sulk: () => 'They\'re gone, and I never got to fight them again.',
   },
   title: {
     label: (w) => `Become Champion of ${w.arena}`,
@@ -117,7 +117,7 @@ export const REBEL_QUESTS = {
     label: () => 'Build the Whispering Gallery',
     goal: () => 'Build the Whispering Gallery in the Estate (it needs a free plot)',
     weeks: 16,
-    ask: 'We need ears in your house. Build a gallery where the walls carry voices: you\'ll hear what the guards say about you, and we\'ll know how close the rising is. It needs a free plot in your Estate.',
+    ask: 'The palace is watching your house, and we need to know how closely. Build a gallery where the walls carry voices: you\'ll hear what the guards say about you, and how near the rising is. It will need a free plot.',
     thanks: 'The gallery is built. Listen well, Lanista. We are.',
     sulk: 'No gallery. Then we stay deaf, and so do you.',
   },
@@ -143,7 +143,7 @@ export const BOND_LINES = {
     [(b) => `${b} fights like someone I'd want at my back. Don't tell them I said so.`, (a) => `${a}? Fine. Somebody has to keep them alive.`],
     [(b) => `${b} snores like a bear. But they shared their bread when I had none.`, (a) => `And ${a} never once told the others I cried after my first fight.`],
     [(b) => `I owe ${b} a cup of wine for every time they've watched my back. That's a lot of wine.`, (a) => `${a} pays for none of it. I keep count anyway.`],
-    [(b) => `${b} and I came from opposite ends of the Empire. Turns out the sand is the same everywhere.`, (a) => `So is the bad food. ${a} can have mine.`],
+    [(b) => `${b} and I had nothing in common before this house. Turns out the sand is the same for everyone.`, (a) => `So is the bad food. ${a} can have mine.`],
   ],
   stewardAgain: (a, b) => `Another friendship: ${a} and ${b}. The house grows sentimental. Keep them both alive, Lanista; grief is bad for training.`,
   steward: (a, b, comfort, gap) => `${a} and ${b} are friends now. I'd advise against it, but nobody asks Galen-VII. Each is happier while the other is in the house (+${comfort} comfort). If one is ${gap} or more levels above the other, they'll teach them a little every week. And if one dies, the other will grieve.`,
@@ -151,7 +151,7 @@ export const BOND_LINES = {
 
 // ---------- The rival house's champion and its Lanista ----------
 export const RIVAL_LINES = {
-  named: (house, champ) => `${house} names its champion: ${champ}. "Enjoy your little house while it lasts," their Lanista sends word.`,
+  named: (house, champ) => `${house} names its champion: ${champ}. Their Lanista sends word: "Enjoy your little house while it lasts."`,
   arrives: (house, champ) => `${champ} of ${house} is on this month's card. Their Lanista has paid the crowd to cheer.`,
   beaten: (house, champ) => `${champ} is beaten. In the stands, the Lanista of ${house} leaves before the crowd does.`,
   wins: (house, champ) => `${champ} of ${house} wins, and their Lanista toasts your house from across the sand.`,
@@ -164,7 +164,7 @@ export const RIVAL_LINES = {
 // PLACEHOLDER lines. The rules (and the steward's line) must stay accurate.
 // 7.4 Mole clues and market tells (PLACEHOLDER words). Index 0 triggers the 2-Gold lockbox theft in espionage.js.
 export const MOLE_CLUES = [
-  'Two Gold are missing from the lockbox, and the lock is not broken. Whoever took them had a key, or was given one.',
+  'Two Gold are missing from the lockbox, and the lock is not broken. Whoever took them had a key.',
   'Your last opponent knew your fighters\' opening stance before the horn. They smiled when they saw it.',
   'The night watchman saw someone at the gate after curfew, talking to a rider in a hooded cloak. He didn\'t see a face. He says.',
   'A letter half-burned in the mess-hall brazier. The seal has been scraped away, but not quite all of it.',
@@ -179,7 +179,7 @@ export const AFTERMATH_LINES = {
   palatineMole: (name) => `${name} was out of the gate before the torches were cold, and halfway to the palace by dawn. They were never ours, Lanista. Expect questions, and expect them soon.`,
   putDown: 'You have put the chains back on. Fine. Just know this: they are never as tight the second time, and we have all night to think about it.',
   turned: 'They will hear exactly what you want them to hear. I hope you pay better than they did. I hope you keep paying.',
-  ransomed: (name, house) => `${name} is bundled into a cart for ${house} with a sack over their head. They do not look back. Nobody in the yard waves.`,
+  ransomed: (name, house) => `${name} is bundled into a cart for ${house} with their hands still tied. They do not look back. Nobody in the yard waves.`,
   executed: 'It is done. The yard has been swept, and the house is very quiet. They will train hard this week, Lanista. Fear is a good teacher. It is just not a kind one.',
 };
 

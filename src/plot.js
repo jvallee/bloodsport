@@ -30,7 +30,7 @@ export const CELL_IDS = Object.keys(CELLS);
 export const CLUES = {
   telling: [
     'Refuses to salute the Imperial standard.',
-    'Was found with a pamphlet sewn into his tunic.',
+    'Was found with a pamphlet sewn into their tunic.',
     'Scratched a sign on the cell wall: a broken chain.',
     'Arrested in the forum for defecating on the Emperor\'s statue.', // the designer's line (2026-11-01)
     'The guards say visitors ask for them by a name that isn\'t on the record.',
@@ -48,7 +48,7 @@ export const CLUES = {
 export const SUSPICION_SIGNS = {
   low: ['A Praetorian watched training today, and wrote something down.', 'A stranger asked the water-seller which gladiators go out at night.'],
   mid: ['Praetorians stopped your steward in the market and searched his basket.', 'Someone has been through the papers in your office. Nothing is missing.', 'The guards at the arena gate know your fighters\' names now.'],
-  high: ['A Praetorian prefect sits in your box at the games, watching you, not the sand.', 'Your steward says a man has been standing across the street for three days.', 'An invitation to the palace was withdrawn without a word.'],
+  high: ['Prefect Crassinus sits in your box at the games, watching you, not the sand.', 'Your steward says a man has been standing across the street for three days.', 'An invitation to the palace was withdrawn without a word.'],
   ready: ['The chalk marks are everywhere now, and nobody scrubs them off.', 'In the barracks, blades are oiled at night that nobody will admit to owning.', 'The city is waiting for the Emperor\'s games.'],
 };
 
@@ -109,7 +109,7 @@ export const PLOT_EVENTS = [
   {
     id: 'hideWounded', plot: true, stages: ['favours', 'cause', 'ready'], title: 'Blood at the gate',
     target: asker(anyFighter),
-    text: () => 'A man bleeding from a Praetorian blade collapses at your gate after curfew. The watch will pass within the hour.',
+    text: () => 'A man cut by a Praetorian blade collapses at your gate after curfew. The watch will pass within the hour.',
     choices: [
       { label: 'Call the watch', refuse: true, effects: { favor: 2, trust: -1 } },
       { label: 'Hide him in the Medbay', help: true, effects: { trust: 2, hide: 2, gold: 3, suspicion: 5 } },
@@ -130,7 +130,7 @@ export const PLOT_EVENTS = [
     text: ({ f }) => `The rebels want the city to see one of their own beat a gladiator of your house in the practice yard. They ask for ${f}, and for ${f} to lose.`,
     choices: [
       { label: 'Refuse', refuse: true, effects: {} },
-      { label: `Let \${f} take the fall`, help: true, effects: { trust: 2, renown: { to: 'f', n: -2 }, morale: { to: 'f', n: -5 } } },
+      { label: `Let \${f} lose`, help: true, effects: { trust: 2, renown: { to: 'f', n: -2 }, morale: { to: 'f', n: -5 } } },
     ],
   },
   // ---- Rescue requests: one of your gladiators asks you to free a political prisoner ----
@@ -142,7 +142,7 @@ export const PLOT_EVENTS = [
       const list = run.roster.filter((f) => f.political || f.id === run.plot?.champion);
       return list.length ? { f: pick(rng, list).id, name: freshName(run, rng) } : null;
     },
-    text: ({ f, name }) => `${f} comes to you at night. "${name} is in the Liaison's cells, and I owe them my life. Buy them, then let them go. They're worth more outside these walls than any purse."`,
+    text: ({ f, name }) => `${f} comes to you at night. "${name} is in the Liaison's cells, and I owe them my life. Buy them, then let them go. Free, they'll be worth more to you than they cost."`,
     choices: [
       { label: 'Refuse', refuse: true, effects: { morale: { to: 'f', n: -15 } } },
       { label: `Buy \${name} and let them go (${PLOT.freeCost} Gold)`, help: true, cost: PLOT.freeCost, effects: { gold: -PLOT.freeCost, contact: 'new', trust: 2, suspicion: 5 } },
@@ -208,7 +208,7 @@ export const PLOT_EVENTS = [
     id: 'printingPress', plot: true, stages: ['favours', 'cause', 'ready'], title: 'A press behind the grain',
     when: (run) => run.plot?.seen.includes('pamphlets'),
     target: asker(anyFighter),
-    text: () => 'The pamphlets you left alone have friends now. The rebels ask to hide a small printing press behind your grain jars and run it at night. It is not quiet, and ink does not wash off.',
+    text: () => 'Whoever left the pamphlets has grown bolder. The rebels ask to hide a small printing press behind your grain jars and run it at night. It is not quiet, and ink does not wash off.',
     choices: [
       { label: 'No press in this house', refuse: true, effects: {} },
       { label: 'Make room behind the grain', help: true, effects: { trust: 2, suspicion: 12, crowd: 8 } },
@@ -293,7 +293,7 @@ export const PLOT_EVENTS = [
     text: () => 'Praetorians at the gate, with a writ to search the barracks "for stolen army property". The steel you gave the cause is under the floor of the mess hall.',
     choices: [
       { label: 'Let them search', effects: { chance: { p: 0.4, win: { suspicion: -10 }, lose: { disarm: true, suspicion: 10 } } } },
-      { label: `Grease the sergeant (${PLOT.searchBribe} Gold)`, cost: PLOT.searchBribe, effects: { gold: -PLOT.searchBribe, suspicion: -5 } },
+      { label: `Bribe the sergeant (${PLOT.searchBribe} Gold)`, cost: PLOT.searchBribe, effects: { gold: -PLOT.searchBribe, suspicion: -5 } },
       { label: 'Stall them while the steel goes over the wall', help: true, effects: { chance: { p: 0.7, win: { trust: 1 }, lose: { disarm: true, suspicion: 15 } } } },
     ],
   },
@@ -304,7 +304,7 @@ export const PLOT_EVENTS = [
     text: () => `${PREFECT} calls on you, alone, and accepts a cup of wine he does not drink. "The Emperor knows there are traitors in the gladiator houses. Give him their names, and he will remember your house kindly. I will remember it too."`,
     choices: [
       { label: 'Know nothing', effects: { trust: 1 } },
-      { label: 'Name the names', betray: true, effects: { betray: true } },
+      { label: 'Give him the names', betray: true, effects: { betray: true } },
     ],
   },
   {

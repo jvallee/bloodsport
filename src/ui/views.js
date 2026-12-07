@@ -1442,6 +1442,14 @@ export function formatChoiceEffects(rawEff = {}, { reveal = false, wrap = true }
 }
 
 export { reactionLine };
+/** 8.1.5: what the conversation window keeps from an applied reply to say how it landed. `src/main.js` spreads this
+ *  into the reply it hands to talkModal; it lives here so a test can follow the same path. */
+export const talkFeeling = (res) => ({
+  effects: res?.effects ?? {},
+  feel: res?.feel ?? {},
+  feelBefore: res?.feelBefore ?? {},
+  onCooldown: Boolean(res?.onCooldown),
+});
 
 export function talkModal(run, talkUi = null, sceneOverride = null) {
   if (!run || !talkUi) return '';
@@ -1510,7 +1518,7 @@ export function talkModal(run, talkUi = null, sceneOverride = null) {
     replyBlock = `<div class="talk-response${isNarratorReply ? ' narrator' : ''}">
         ${replyWhoName ? `<div class="dialogue-who">${esc(replyWhoName)}</div>` : ''}
         <p class="dialogue-text">${esc(response.text)}</p>
-        ${response.effects ? `<div class="talk-reaction"><span>${esc(reactionLine(f.name, response.feel ?? response.effects, { onCooldown: response.onCooldown }))}</span>${revealed.length ? `<span class="talk-reaction-chips">${revealed.map((t) => `<span class="chip small">${esc(t)}</span>`).join('')}</span>` : ''}</div>` : ''}
+        ${response.effects ? `<div class="talk-reaction"><span>${esc(reactionLine(f.name, response.feel ?? response.effects, { onCooldown: response.onCooldown, before: response.feelBefore }))}</span>${revealed.length ? `<span class="talk-reaction-chips">${revealed.map((t) => `<span class="chip small">${esc(t)}</span>`).join('')}</span>` : ''}</div>` : ''}
         <div class="row">
           ${replyActions}
         </div>

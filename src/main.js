@@ -8,7 +8,7 @@ import { buildReport } from './debug.js';
 import { VERSION } from './version.js';
 import { exportSave, importSave } from './savefile.js';
 import { EVENT_BY_ID } from './events.js';
-import { saveFailedBanner, loadFailedModal, summaryKey, otherTabBanner, resultNotice, talkModal, isStageNarrationReply } from './ui/views.js';
+import { saveFailedBanner, loadFailedModal, summaryKey, otherTabBanner, resultNotice, talkModal, talkFeeling, isStageNarrationReply } from './ui/views.js';
 import { fightKey } from './ui/keys.js';
 import { loadIndex, saveCareer, loadCareerText, removeCareer, newCareerBlocker, freshId, scenesKey, makeRoom, careerKey } from './careers.js';
 import { estimateOdds, oddsKey } from './odds.js';
@@ -861,7 +861,7 @@ function gameAction(name, data = {}) {
       sceneId: talkReply.sceneId,
       treeSnapshot: talkReply.treeSnapshot,
       history: talkReply.history,
-      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName, youLabel: talkReply.youLabel, effects: dialogueRes?.effects ?? {}, feel: dialogueRes?.feel ?? {}, onCooldown: Boolean(dialogueRes?.onCooldown) },
+      response: { text: replyText, ...(replySpeaker ? { replySpeaker } : {}), speakerName, youLabel: talkReply.youLabel, ...talkFeeling(dialogueRes) },
     };
   }
   after[name]?.();
@@ -1082,7 +1082,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (cancelled) {
-    if (overtrainWarn || freeFightWarn) guard('render', () => render());
+    if (overtrainWarn || freeFightWarn || draftWarn) guard('render', () => render()); // 8.1.5: the Week-0 draft question too
     return;
   }
   guard('render', () => {

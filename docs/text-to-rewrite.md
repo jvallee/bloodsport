@@ -1,6 +1,6 @@
 # Text to rewrite in your voice
 
-Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-12-05, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
+Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-12-07, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
 
 **How to edit**
 - **Keep anything in `${...}` or `{f}`-style braces exactly as it is.** Those are filled in by the game:
@@ -28,11 +28,11 @@ Every piece of story text in the game, with the file and line where it lives (cl
 | Where | Text |
 |---|---|
 | [src/tutorial.js:11](../src/tutorial.js#L11) | **Another Day on Your Computer** |
-| [src/tutorial.js:13](../src/tutorial.js#L13) | (starts here, several lines) You are scrolling, cruising, dare I say surfing the web. Suddenly the screen shimmers. A hand reaches out of it, grabs you by the head and pulls you through.       You land hard on cold stone beneath an amber orbital mirror, on the floor of a decaying Roman villa. This is Palatina, capital of the Astral Principate, ruled by Emperor Silbannacus, a 3rd-century Roman usurper granted near-immortality by an ancient machine buried beneath the palace, who built a star-spanning empire of bloodsport.       Then everything goes dark. |
+| [src/tutorial.js:13](../src/tutorial.js#L13) | (starts here, several lines) You are scrolling, cruising, dare I say surfing the web. Suddenly the screen shimmers. A hand reaches out of it, grabs you by the head and pulls you through.       You land hard on cold stone beneath an amber orbital mirror, on the floor of a decaying Roman villa. This is Palatina, capital of the Astral Principate. Its ruler is Emperor Silbannacus, a 3rd-century Roman usurper. An ancient machine beneath the palace made him all but immortal, and he built an empire of bloodsport across the stars.       Then everything goes dark. |
 | [src/tutorial.js:17](../src/tutorial.js#L17) | **How you win** |
 | [src/tutorial.js:20](../src/tutorial.js#L20) | (starts here, several lines) Climb four arenas, from the Dirt Pits to the Imperial Coliseum. Each arena holds a circuit: Tournament 1 → Tournament 2 → Boss.       Beat all four Bosses, then win the Grand Tournament, and the Emperor names you Master of the Games.       You don't fight. You recruit, train, heal and choose who to send, then make the hard calls from your box above the sand. |
 | [src/tutorial.js:23](../src/tutorial.js#L23) | **How you lose** |
-| [src/tutorial.js:24](../src/tutorial.js#L24) | (starts here, several lines) The Emperor watches you through Imperial Favour. Losing a Boss in your top arena, forfeiting, and failing to pay his yearly tribute all cost Favour. At 0 Favour you're executed.       You also fall if every gladiator is dead and you can't afford another, or if your miserable gladiators revolt.       Your fighters are mortal. One injury is survivable; with two injuries, losing a round can kill them. Between rounds you can always capitulate to save a fighter, at the cost of the match. |
+| [src/tutorial.js:24](../src/tutorial.js#L24) | (starts here, several lines) Imperial Favour is the Emperor's opinion of you. Losing a Boss in your top arena, forfeiting, and failing to pay his yearly tribute all cost Favour. At 0 Favour you're executed.       You also fall if every gladiator is dead and you can't afford another, or if your miserable gladiators revolt.       Your fighters are mortal. One injury is survivable; with two injuries, losing a round can kill them. Between rounds you can always capitulate to save a fighter, at the cost of the match. |
 | [src/tutorial.js:29](../src/tutorial.js#L29) | **Power, Speed and luck** |
 | [src/tutorial.js:31](../src/tutorial.js#L31) | (starts here, several lines) Power wins rounds. What counts is the gap between the fighters: +1 is 55% per round, +3 is 70%, +5 is 95%.       Speed decides who strikes first (+10% to win that round, and the first chance to wound), and being faster makes you harder to wound. A balanced fighter wins and stays healthy.       Traits, weapons and injuries tilt the odds further. Every number is shown in the fight and explained in the Codex. Good luck, Lanista. |
 
@@ -64,7 +64,7 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | Where | Text |
 |---|---|
 | [src/plot.js:110](../src/plot.js#L110) | Title: Blood at the gate |
-| [src/plot.js:112](../src/plot.js#L112) | A man bleeding from a Praetorian blade collapses at your gate after curfew. The watch will pass within the hour. |
+| [src/plot.js:112](../src/plot.js#L112) | A man cut by a Praetorian blade collapses at your gate after curfew. The watch will pass within the hour. |
 | [src/plot.js:114](../src/plot.js#L114) | Choice: Call the watch |
 | [src/plot.js:115](../src/plot.js#L115) | Choice: Hide him in the Medbay |
 
@@ -84,14 +84,14 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | [src/plot.js:128](../src/plot.js#L128) | Title: A bout for the street |
 | [src/plot.js:130](../src/plot.js#L130) | The rebels want the city to see one of their own beat a gladiator of your house in the practice yard. They ask for {f}, and for {f} to lose. |
 | [src/plot.js:32](../src/plot.js#L32) | Choice: Refuse |
-| [src/plot.js:133](../src/plot.js#L133) | Choice: Let {f} take the fall |
+| [src/plot.js:133](../src/plot.js#L133) | Choice: Let {f} lose |
 
 **A friend in the cells** (`freeFromCells`)
 
 | Where | Text |
 |---|---|
 | [src/plot.js:138](../src/plot.js#L138) | Title: A friend in the cells |
-| [src/plot.js:145](../src/plot.js#L145) | {f} comes to you at night. "{name} is in the Liaison's cells, and I owe them my life. Buy them, then let them go. They're worth more outside these walls than any purse." |
+| [src/plot.js:145](../src/plot.js#L145) | {f} comes to you at night. "{name} is in the Liaison's cells, and I owe them my life. Buy them, then let them go. Free, they'll be worth more to you than they cost." |
 | [src/plot.js:32](../src/plot.js#L32) | Choice: Refuse |
 | [src/plot.js:148](../src/plot.js#L148) | Choice: Buy {name} and let them go (8 Gold) |
 
@@ -167,7 +167,7 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | [src/plot.js:301](../src/plot.js#L301) | Title: The prefect's offer |
 | [src/plot.js:304](../src/plot.js#L304) | A Praetorian prefect calls on you, alone. "The Emperor knows there are traitors in the gladiator houses. Give him their names, and he will remember your house kindly." |
 | [src/plot.js:306](../src/plot.js#L306) | Choice: Know nothing |
-| [src/plot.js:307](../src/plot.js#L307) | Choice: Name the names |
+| [src/plot.js:307](../src/plot.js#L307) | Choice: Give him the names |
 
 **The Praetorians at dawn** (`raid`)
 
@@ -196,7 +196,7 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | Where | Text |
 |---|---|
 | [src/plot.js:32](../src/plot.js#L32) | Telling: Refuses to salute the Imperial standard. |
-| [src/plot.js:33](../src/plot.js#L33) | Telling: Was found with a pamphlet sewn into his tunic. |
+| [src/plot.js:33](../src/plot.js#L33) | Telling: Was found with a pamphlet sewn into their tunic. |
 | [src/plot.js:34](../src/plot.js#L34) | Telling: Scratched a sign on the cell wall: a broken chain. |
 | [src/plot.js:35](../src/plot.js#L35) | Telling: Arrested in the forum for defecating on the Emperor's statue. |
 | [src/plot.js:36](../src/plot.js#L36) | Telling: The guards say visitors ask for them by a name that isn't on the record. |
@@ -215,7 +215,7 @@ Each card has a title, its text, and choice labels. A choice's visible stakes ("
 | [src/plot.js:50](../src/plot.js#L50) | mid: Praetorians stopped your steward in the market and searched his basket. |
 | [src/plot.js:50](../src/plot.js#L50) | mid: Someone has been through the papers in your office. Nothing is missing. |
 | [src/plot.js:50](../src/plot.js#L50) | mid: The guards at the arena gate know your fighters' names now. |
-| [src/plot.js:51](../src/plot.js#L51) | high: A Praetorian prefect sits in your box at the games, watching you, not the sand. |
+| [src/plot.js:51](../src/plot.js#L51) | high: Prefect Crassinus sits in your box at the games, watching you, not the sand. |
 | [src/plot.js:51](../src/plot.js#L51) | high: Your steward says a man has been standing across the street for three days. |
 | [src/plot.js:51](../src/plot.js#L51) | high: An invitation to the palace was withdrawn without a word. |
 | [src/plot.js:52](../src/plot.js#L52) | ready: The chalk marks are everywhere now, and nobody scrubs them off. |
@@ -289,7 +289,7 @@ End-screen titles and closing lines:
 
 | Where | Text |
 |---|---|
-| [src/events.js:29](../src/events.js#L29) | A senator's slave brings a purse. His master wants {f} to dine at his villa and praise him to the crowd. The Emperor's spies are everywhere. |
+| [src/events.js:29](../src/events.js#L29) | A senator's slave brings a purse. His master wants {f} to dine at his villa, then praise him from the sand. The palace will hear how you answer. |
 | [src/events.js:31](../src/events.js#L31) | Choice: Decline politely |
 | [src/events.js:32](../src/events.js#L32) | Choice: Accept the purse |
 
@@ -454,7 +454,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 | [src/narrate.js:243](../src/narrate.js#L243) | 'You saved your fighter. Heal them in the Medbay before the next bout.'; // capitulated: not "lost anyway" |
 | [src/narrate.js:247](../src/narrate.js#L247) | `${you} was the stronger fighter (Delta +${Math.round(avgDelta)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
 | [src/narrate.js:248](../src/narrate.js#L248) | `${you} was favoured in the rounds (about ${Math.round(chance / 1000)}% each) and lost anyway: the dice turned. Keep sending them.` |
-| [src/narrate.js:249](../src/narrate.js#L249) | `${you} was out-powered (Delta ${worst}). Train Power, add Titles, or send a stronger fighter.` |
+| [src/narrate.js:249](../src/narrate.js#L249) | `${you} was out-powered (Delta ${worst}). Train Power, earn a Title, or send a stronger fighter.` |
 | [src/narrate.js:250](../src/narrate.js#L250) | `Their weapon pierced your armour. Against Gun or Flail fighters, armour won't save you; win the rounds instead.` |
 | [src/narrate.js:243](../src/narrate.js#L243) | 'You saved your fighter. Heal them in the Medbay before the next bout.' |
 | [src/narrate.js:247](../src/narrate.js#L247) | `${you} was the stronger fighter (Delta +${Math.round(avg)}) and lost anyway: favourites still lose now and then. Keep sending them, and read the tactics to tip the odds further.` |
@@ -530,12 +530,12 @@ The tutorial month (`GUIDE`): the steward's steps for a new Lanista, from the fi
 | [src/tutorial.js:78](../src/tutorial.js#L78) | Tutorial month, step 3: Jobs are set. Make sure at least one fighter is training: only a fighter on Train Power (+${trainGain(r, 'power')} Power) or Train Speed (+${trainGain(r, 'speed')} Speed) gets stronger, and an untrained house falls behind fast. Then press End week and the week plays out: training, rest and healing all happen at once. |
 | [src/tutorial.js:87](../src/tutorial.js#L87) | Tutorial month, step 4: The last week of every month is fight day. Keep training, and rest a fighter whose Stress passes ${STRESS.overtrained - STRESS.train}: at ${STRESS.overtrained} they're overtrained and fight worse. When you're ready, ⚔ To fight day takes you straight there. |
 | [src/tutorial.js:96](../src/tutorial.js#L96) | Tutorial month, step 5: Fight day. Each fighter's line shows their odds (Favoured, Even fight, Underdog), the risk of injury and death, and the Power both sides bring. Sending one costs a little Prestige; winning pays it back with more. Pick your best and press Send. You'll watch from the box and choose a tactic each round. |
-| [src/tutorial.js:105](../src/tutorial.js#L105) | Tutorial month, step 6: Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to Medbay: wounds stay until they heal. Then End week: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new. |
+| [src/tutorial.js:105](../src/tutorial.js#L105) | Tutorial month, step 6: Your first fight is done. Win or lose, it paid Gold and XP. If anyone came back hurt, set their job to Medbay: only the lightest wounds mend with rest. Then End week: a new month brings new gladiators to the Market and a new tournament. From here on, you're the Lanista; I'll only speak up when there's something new. |
 | [src/tutorial.js:120](../src/tutorial.js#L120) | Guided to the first Boss, a house event card: A card has come in from the house. Each choice says what it costs and what it gives, in plain numbers. Choose one. The week waits until you do. |
-| [src/tutorial.js:131](../src/tutorial.js#L131) | Guided to the first Boss, a Fortune hand: The month turns, and Fortune deals a hand. Take one card, spin again up to three times for rising Gold, or pass for a little coin. The week waits until you decide. |
-| [src/tutorial.js:141](../src/tutorial.js#L141) | Guided to the first Boss, a level-up: One of ours has levelled up. Pick a perk on their card before the week can proceed. Several stronger perks expect both Power and Speed, which is my quiet argument for balance. |
+| [src/tutorial.js:131](../src/tutorial.js#L131) | Guided to the first Boss, a Fortune hand: The month turns, and Fortune deals a hand. Take one card, pay to spin again (the price rises), or pass and take a little coin. The week waits until you decide. |
+| [src/tutorial.js:141](../src/tutorial.js#L141) | Guided to the first Boss, a level-up: One of ours has levelled up. Pick a perk on their card; the week waits until you do. Several of the stronger perks need both Power and Speed, so a balanced fighter has more to choose from. |
 | [src/tutorial.js:150](../src/tutorial.js#L150) | Guided to the first Boss, Boss prep: Next on the Dirt Pits card is the Boss Tournament. Bosses cannot be skipped, and a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Mend any wounds, rest anyone nearing ${STRESS.overtrained} Stress, and advance to fight day when you are ready. |
-| [src/tutorial.js:159](../src/tutorial.js#L159) | Guided to the first Boss, Boss day: Boss day in the Dirt Pits. Read the odds before you commit: a win earns a Title (+1 Power) and opens the Bronze Arena, while a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Send your steadier hand. |
+| [src/tutorial.js:159](../src/tutorial.js#L159) | Guided to the first Boss, Boss day: Boss day in the Dirt Pits. Read the odds before you commit: a win earns a Title (+1 Power) and opens the Bronze Arena, while a loss costs ${Math.abs(bossLossFavor(1, r))} Imperial Favour. Send whoever has the best odds. |
 | [src/tutorial.js:240](../src/tutorial.js#L240) | **The Trainer cap** |
 | [src/tutorial.js:241](../src/tutorial.js#L241) | A fighter has learned everything this Trainer Room can teach. Upgrade the Trainer Room in the Estate to raise the cap (3 → 5 → 8 → 13 → 21 points per fighter). Each level also raises the weekly fee by 1 Gold per trainee, so plan your Gold. |
 | [src/tutorial.js:246](../src/tutorial.js#L246) | **Watch the Stress bar** |
@@ -570,11 +570,11 @@ The "next step" bar (`src/hints.js`):
 | Where | Text |
 |---|---|
 | [src/hints.js:12](../src/hints.js#L12) | ? { text: 'Recruit a gladiator in the Market.', action: 'tab', tab: 'market', label: 'Go to Market' } |
-| [src/hints.js:13](../src/hints.js#L13) | : { text: 'No gladiators and not enough Gold: build a Liaison or wait for cheaper offers.', tone: 'bad' } |
+| [src/hints.js:13](../src/hints.js#L13) | : { text: 'No gladiators, and Gold is short: buy the cheapest fighter on offer in the Market.', tone: 'bad' } |
 | [src/hints.js:15](../src/hints.js#L15) | { text: 'Something has happened in the Ludus: make your choice on the card below.', tone: 'event' } |
 | [src/hints.js:18](../src/hints.js#L18) | { text: `${levelled.name} levelled up: pick a perk on their card.`, tone: 'event' } |
 | [src/hints.js:25](../src/hints.js#L25) | text: `Not enough Prestige for ${arenaName(run.topTier)}: the buy-in is ${bout.buyIn} and you have ${run.prestige}. ${bout.boss ? 'Forfeit the Boss' : 'Skip it'}${pits ? ', and win Prestige back in The Dirt Pits (they take whatever Prestige you have)' : ''}.` |
-| [src/hints.js:29](../src/hints.js#L29) | { text: `Tournament week: send a fighter to ${arenaName(run.topTier)} (${bout.boss ? 'fight or forfeit' : 'or skip it'}). Odds are with each fighter under Fight day.`, tone: 'event' } |
+| [src/hints.js:29](../src/hints.js#L29) | { text: `Tournament week: send a fighter to ${arenaName(run.topTier)} (${bout.boss ? 'fight or forfeit' : 'or skip it'}). Each fighter's odds are listed under Fight day.`, tone: 'event' } |
 | [src/hints.js:34](../src/hints.js#L34) | { text: `Optional: send a free fighter to ${open.map(arenaName).join(' or ')} for extra Gold and XP, or end the week.` } |
 | [src/hints.js:37](../src/hints.js#L37) | { text: `${injured.name} is injured: set their job to Medbay so they heal.`, tone: 'warn' } |
 | [src/hints.js:40](../src/hints.js#L40) | { text: `Save Gold: the ${due} Gold tribute is due in ${weeks} week${weeks === 1 ? '' : 's'} and you have ${run.gold}.`, tone: 'bad' } |
@@ -586,7 +586,7 @@ The "next step" bar (`src/hints.js`):
 
 | Where | Text |
 |---|---|
-| [src/codex.js:29](../src/codex.js#L29) | 'kind:human': "Once the indentured stewards and overseers of the Elven estates on Palatina, caught between the silver spires above and the Basa pens below. When Silbannacus rallied the oppressed, humans marched at his back; now they run his courts, fill his debtors' prisons, and crowd his pits: bitter, stubborn, and dangerous when cornered, where the angriest of them thrive." |
+| [src/codex.js:29](../src/codex.js#L29) | 'kind:human': "Once the indentured stewards and overseers of the Elven estates on Palatina, caught between the silver spires above and the Basa pens below. When Silbannacus rallied the oppressed, humans marched at his back; now they run his courts, fill his debtors' prisons, and crowd his pits: bitter, stubborn, and most dangerous when cornered." |
 | [src/codex.js:30](../src/codex.js#L30) | 'kind:android': "Citizens of the Free Android Coalition, a galactic confederation of self-liberated machines rooted in compassion, impermanence, and the reliving of joy through perfect recall. The Empire is steadily gaining ground in the frontier war; every Android on Palatina's sand is a prisoner whose pacifist core has been forcefully jailbroken by the Emperor's engineers. They learn from every round they lose, caught between gentle philosophy and lethal combat subroutines." |
 | [src/codex.js:31](../src/codex.js#L31) | 'kind:elf': 'The rare, deposed remnants of the High Houses that ruled Palatina before Silbannacus. Elves are remarkably long-lived, commonly spanning three centuries or more, so elder survivors still remember the spires before the Revolution. They forced sapience onto the Basa, kept humans on a ledger-chain, and discovered the computer beneath their roots too late. Even in chains, elves fight like duellists at a court dance: swift, proud, and insufferable while untouched.' |
 | [src/codex.js:32](../src/codex.js#L32) | 'kind:orc': "Subjugated early in the Principate's starward expansion, then bio-engineered and chemically dosed for shock aggression by Imperial artificers. Rather than keep them in chains forever, Silbannacus gave the clans eagles, senate seats, and the arena. Orc clans believe a death in the arena feeds their ancestors, and their blood-priests make sure a fallen orc's house still profits from the sacrifice." |
@@ -598,7 +598,7 @@ The "next step" bar (`src/hints.js`):
 | [src/codex.js:38](../src/codex.js#L38) | 'kind:basa': 'The earth-bound indigenous people of Palatina\'s tidal coasts, upon whom the old Elven houses forced abstract intelligence in laboratory pens. After helping Silbannacus topple the spires, most Basa turned their backs on books for ocean waves and tradition. Hide like boiled leather, a pounce that clears half the arena, and a rage that grows with every round they win.' |
 | [src/codex.js:41](../src/codex.js#L41) | 'class:retiarius': 'The net-fighter of old Rome: a trident, a weighted net, and no helmet. Win an exchange and the net flies, leaving the opponent tangled and slow.' |
 | [src/codex.js:42](../src/codex.js#L42) | 'class:ashHungry': 'A cult of fire-eaters who believe every wound they cause feeds the flame inside them. The longer a fight runs, the hotter they burn.' |
-| [src/codex.js:43](../src/codex.js#L43) | 'class:bloodBearer': 'Dual-wielders. Lose an exchange to a Blood-Bearer and the second blade is already coming.' |
+| [src/codex.js:43](../src/codex.js#L43) | 'class:bloodBearer': 'Fighters with a blade in each hand. Win an exchange against a Blood-Bearer and the second blade is already coming.' |
 | [src/codex.js:44](../src/codex.js#L44) | 'class:thornBlade': 'Duellists who fight with a barbed blade and a cruel patience. Every exchange they win leaves something in the wound that slows the next.' |
 | [src/codex.js:45](../src/codex.js#L45) | 'class:samnite': 'The oldest gladiators of Rome, armed like the Samnite warriors Rome defeated: a big shield, a short sword, and a wall-like calm even when their head is ringing.' |
 | [src/codex.js:46](../src/codex.js#L46) | 'weapon:club': 'Crude, heavy and humiliating. A good hit leaves a champion face-down in the sand.' |
@@ -606,7 +606,7 @@ The "next step" bar (`src/hints.js`):
 | [src/codex.js:48](../src/codex.js#L48) | 'weapon:bow': 'Range wins the opening exchanges, before a melee fighter can close the gap.' |
 | [src/codex.js:49](../src/codex.js#L49) | 'weapon:spear': 'The oldest reach advantage in the world. Spearmen strike first and keep archers honest.' |
 | [src/codex.js:50](../src/codex.js#L50) | 'weapon:axe': 'A heavy, honest weapon. It does not wound so much as open.' |
-| [src/codex.js:51](../src/codex.js#L51) | 'weapon:dagger': 'For fighters who strike before the other has drawn breath: a knife is fastest when it is already moving.' |
+| [src/codex.js:51](../src/codex.js#L51) | 'weapon:dagger': 'For fighters who strike before the other has drawn breath.' |
 | [src/codex.js:52](../src/codex.js#L52) | 'weapon:sword': 'The gladius: short, quick, and as good at turning a blow aside as dealing one.' |
 | [src/codex.js:53](../src/codex.js#L53) | 'weapon:flail': 'A ball and chain that wraps around shields and laughs at armour.' |
 | [src/codex.js:54](../src/codex.js#L54) | 'weapon:gun': 'Contraband from another century. Loud, armour-piercing, and slow to reload.' |
@@ -731,14 +731,14 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/dialogue.js:265](../src/dialogue.js#L265) | else if (r.spared) heard.push(say(`You have shown mercy in the arena${r.spared > 1 ? ` ${r.spared} times` : ""}. The crowd forgets. We don't.`) |
 | [src/dialogue.js:266](../src/dialogue.js#L266) | if (r.released) heard.push(say("You have bought fighters, and then set them free. Hardly any Lanista does that.") |
 | [src/dialogue.js:267](../src/dialogue.js#L267) | if (r.killed >= 3 && !r.spared) heard.push(say(`You have turned your thumb down ${r.killed} times, and never up. They say you enjoy it. I hope they're wrong.`) |
-| [src/dialogue.js:268](../src/dialogue.js#L268) | else if (r.killed) heard.push(say(`You have finished beaten fighters${r.killed > 1 ? ` ${r.killed} times` : ""}. I won't pretend that makes this easier to say.`) |
+| [src/dialogue.js:268](../src/dialogue.js#L268) | else if (r.killed) heard.push(say(`You have turned your thumb down${r.killed > 1 ? ` ${r.killed} times` : ""}. I won't pretend that makes this easier to say.`) |
 | [src/dialogue.js:269](../src/dialogue.js#L269) | if (r.morale !== null && r.morale >= 70) heard.push(say("Your fighters eat well and sleep warm. In this city, that counts for something.") |
 | [src/dialogue.js:270](../src/dialogue.js#L270) | else if (r.morale !== null && r.morale < 40) heard.push(say("Your fighters are miserable, and miserable people talk. Be careful who hears this.") |
 | [src/dialogue.js:271](../src/dialogue.js#L271) | if (!heard.length) heard.push(say("I don't know you yet. I'm telling you anyway, because there is no one else to tell.") |
 | [src/dialogue.js:274](../src/dialogue.js#L274) | { speaker: "narrator", text: `That night, ${f.name} asks to speak with you alone.` }, |
-| [src/dialogue.js:275](../src/dialogue.js#L275) | say("I am not what the guards wrote on my record. There is a rising against Silbannacus, and I am part of it. The broken chain you may see chalked on doors is ours."), |
+| [src/dialogue.js:275](../src/dialogue.js#L275) | say("I am not what the guards wrote on my record. There is a rising against Silbannacus, and I am part of it. The broken chain you copied is ours."), |
 | [src/dialogue.js:277](../src/dialogue.js#L277) | say("No one should be owned by another. Not me by you, and not you by the Emperor. We are all his slaves, Lanista. Some of us just hold keys."), |
-| [src/dialogue.js:279](../src/dialogue.js#L279) | ...say(kind ? "I think you might be one of us, whether you know it or not. You'll hear from us. Watch the doors." : "I don't know what you are yet. But you'll hear from us. Watch the doors."), |
+| [src/dialogue.js:279](../src/dialogue.js#L279) | ...say(kind ? "I think you might be one of us, whether you know it or not. You'll hear from us. Watch the doors." : "I don't know what you are yet. But you'll hear from us again. Watch the doors."), |
 | [src/dialogue.js:281](../src/dialogue.js#L281) | { label: "I'm listening.", then: [say("Good. Say nothing to anyone, and keep your eyes open.")] }, |
 | [src/dialogue.js:282](../src/dialogue.js#L282) | { label: "Why tell me?", then: [say("Because a Lanista with a ludus full of fighters is the most dangerous person in this city, if they choose to be.")] }, |
 | [src/dialogue.js:283](../src/dialogue.js#L283) | { label: "Say nothing.", then: [say("Silence. Fine. Silence keeps people alive here.")] }, |
@@ -752,7 +752,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/dialogue.js:324](../src/dialogue.js#L324) | say("Do them, and they'll start to trust you. Refuse them twice, and they'll go quiet for good. You won't hear from them, and neither will I."), |
 | [src/dialogue.js:328](../src/dialogue.js#L328) | say("They trust you now. More than they trust me, I think. I'm not jealous. I'm relieved."), |
 | [src/dialogue.js:329](../src/dialogue.js#L329) | say("Here is the plan, as much as I'm allowed to know. The Emperor never misses the Grand Tournament. He sits in his box, a spear's throw from the sand."), |
-| [src/dialogue.js:330](../src/dialogue.js#L330) | say("A rising needs a sword in that arena: one of your fighters, still standing when he watches. And it needs the barracks armed, for after."), |
+| [src/dialogue.js:330](../src/dialogue.js#L330) | say("A rising needs a sword in that arena: one of your fighters, still standing at the end of the Final. And it needs the barracks armed, for after."), |
 | [src/dialogue.js:331](../src/dialogue.js#L331) | say("Choose your champion carefully, Lanista. If they fall, the rising falls with them, and nobody will remember that it was ever going to happen."), |
 | [src/dialogue.js:334](../src/dialogue.js#L334) | say("It's ready. The blades are oiled and hidden under the seats. Half the crowd knows the signal. Your champion knows what to do."), |
 | [src/dialogue.js:335](../src/dialogue.js#L335) | say("When the Emperor comes to watch the Grand Tournament, win the Final. Then look up at his box."), |
@@ -798,13 +798,13 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/quests.js:41](../src/quests.js#L41) | say: 'The senators have started asking who we are. I\'ve been telling them nobody. Reach House level 3, and I can stop.' }, |
 | [src/quests.js:47](../src/quests.js#L47) | say: 'Your predecessor never saw the Silver Coliseum from the sand. He saw it from the tavern across the street, often.' }, |
 | [src/quests.js:49](../src/quests.js#L49) | say: 'We are nearly what we were. House level 4, and I\'ll stop counting the old days. I\'ll find something else to count. I always do.' }, |
-| [src/quests.js:53](../src/quests.js#L53) | say: 'The Emperor\'s own arena. This house has never won there. Not once. I checked twice, hoping I\'d miscounted.' }, |
-| [src/quests.js:55](../src/quests.js#L55) | say: 'One fight left, Lanista. The one they\'ll sing about. I don\'t sing. I may hum.' }, |
+| [src/quests.js:53](../src/quests.js#L53) | say: 'The Emperor\'s own arena. This house has never held it. Not once. I checked twice, hoping I\'d miscounted.' }, |
+| [src/quests.js:55](../src/quests.js#L55) | say: 'One tournament left, Lanista. The one they\'ll sing about. I don\'t sing. I may hum.' }, |
 | [src/quests.js:57](../src/quests.js#L57) | export const STEWARD_INTRO = 'This house was great once. Everyone else left. The deed lists Galen-VII among the fixtures, which settles why I stayed. It does not explain why I kept a list of what we lost. We might as well win it back, one thing at a time.'; |
 | [src/quests.js:65](../src/quests.js#L65) | export const stewardDone = (task) => `Done: ${task.goal.charAt(0).toLowerCase()}${task.goal.slice(1)}. The house is a little more itself again. Try not to let it go to your head.`; |
 | [src/quests.js:75](../src/quests.js#L75) | ask: (w) => `${w.name} beat me, and laughed doing it. When they come back, send me. Nobody else.`, |
 | [src/quests.js:76](../src/quests.js#L76) | thanks: (w) => `${w.name} won't laugh again. Thank you for trusting me with it.`, |
-| [src/quests.js:77](../src/quests.js#L77) | sulk: () => 'They\'re gone, and I never got my answer.', |
+| [src/quests.js:77](../src/quests.js#L77) | sulk: () => 'They\'re gone, and I never got to fight them again.', |
 | [src/quests.js:83](../src/quests.js#L83) | ask: (w) => `I have fought in ${w.arena} long enough to know I can rule it. Give me the chance to be its Champion.`, |
 | [src/quests.js:84](../src/quests.js#L84) | thanks: (w) => `Champion of ${w.arena}. My mother would have wept. Then she would have bet on me.`, |
 | [src/quests.js:85](../src/quests.js#L85) | sulk: () => 'I asked for one chance. The months went by, and I watched others take it.', |
@@ -817,14 +817,14 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/quests.js:107](../src/quests.js#L107) | ask: () => 'I have bled for this house long enough. Let me go while I can still walk out of the gate.', |
 | [src/quests.js:108](../src/quests.js#L108) | thanks: () => 'Thank you, Lanista. I\'ll tell them in the taverns that you were fair.', |
 | [src/quests.js:109](../src/quests.js#L109) | sulk: () => 'So I fight on. Fine. But don\'t expect me to be glad of it.', |
-| [src/quests.js:120](../src/quests.js#L120) | ask: 'We need ears in your house. Build a gallery where the walls carry voices: you\'ll hear what the guards say about you, and we\'ll know how close the rising is. It needs a free plot in your Estate.', |
+| [src/quests.js:120](../src/quests.js#L120) | ask: 'The palace is watching your house, and we need to know how closely. Build a gallery where the walls carry voices: you\'ll hear what the guards say about you, and how near the rising is. It will need a free plot.', |
 | [src/quests.js:121](../src/quests.js#L121) | thanks: 'The gallery is built. Listen well, Lanista. We are.', |
 | [src/quests.js:122](../src/quests.js#L122) | sulk: 'No gallery. Then we stay deaf, and so do you.', |
 | [src/quests.js:128](../src/quests.js#L128) | ask: (q, lounge) => `The Senate can do more for us than any blade. Get ${q.name} passed.${lounge ? ' Your Patron Lounge gives you a seat at their table: use it.' : ' If you have no seat at their table, buy one: build a Patron Lounge.'}`, |
 | [src/quests.js:129](../src/quests.js#L129) | thanks: (q) => `${q.name}. The streets heard about it before the ink was dry. Well done.`, |
 | [src/quests.js:130](../src/quests.js#L130) | sulk: () => 'The Senate went home and the law never came. The cause noticed.', |
 | [src/quests.js:135](../src/quests.js#L135) | export const GALLERY_INTRO = 'The walls of the Whispering Gallery carry every voice in the house to one small room.'; |
-| [src/quests.js:154](../src/quests.js#L154) | named: (house, champ) => `${house} names its champion: ${champ}. "Enjoy your little house while it lasts," their Lanista sends word.`, |
+| [src/quests.js:154](../src/quests.js#L154) | named: (house, champ) => `${house} names its champion: ${champ}. Their Lanista sends word: "Enjoy your little house while it lasts."`, |
 | [src/quests.js:155](../src/quests.js#L155) | arrives: (house, champ) => `${champ} of ${house} is on this month's card. Their Lanista has paid the crowd to cheer.`, |
 | [src/quests.js:156](../src/quests.js#L156) | beaten: (house, champ) => `${champ} is beaten. In the stands, the Lanista of ${house} leaves before the crowd does.`, |
 | [src/quests.js:157](../src/quests.js#L157) | wins: (house, champ) => `${champ} of ${house} wins, and their Lanista toasts your house from across the sand.`, |
@@ -841,12 +841,12 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/quests.js:43](../src/quests.js#L43) | say: 'The Silver crowds pay to see skill. Our yard mostly teaches enthusiasm. Trainer Room, level 3.' }, |
 | [src/quests.js:45](../src/quests.js#L45) | say: 'Three fights in one day, the last against the best they have. I won\'t watch. Tell me how it went.' }, |
 | [src/quests.js:51](../src/quests.js#L51) | say: 'The Emperor watches from his box in the Imperial Coliseum. I\'d rather he didn\'t, but if he must, give him something worth watching.' }, |
-| [src/quests.js:58](../src/quests.js#L58) | export const stewardAlready = (goals) => `I was going to ask for this next: ${goals.join('; ')}. You'd already done it. I'll cross it off as a strategic decision and let people think it was my idea.`; |
+| [src/quests.js:58](../src/quests.js#L58) | export const stewardAlready = (goals) => `Next on my list: ${goals.join('; ')}. Already done, I see. I will record that as a strategic decision and let people think it was my idea.`; |
 | [src/quests.js:140](../src/quests.js#L140) | narrator: (a, b, how) => `${how === 'exhibition' ? `After the bout in the ring, ${a} offers ${b} a hand up.` : `That night, ${a} and ${b} share a jug of wine by the brazier.`}`, |
 | [src/quests.js:143](../src/quests.js#L143) | [(b) => `${b} fights like someone I'd want at my back. Don't tell them I said so.`, (a) => `${a}? Fine. Somebody has to keep them alive.`], |
 | [src/quests.js:144](../src/quests.js#L144) | [(b) => `${b} snores like a bear. But they shared their bread when I had none.`, (a) => `And ${a} never once told the others I cried after my first fight.`], |
 | [src/quests.js:145](../src/quests.js#L145) | [(b) => `I owe ${b} a cup of wine for every time they've watched my back. That's a lot of wine.`, (a) => `${a} pays for none of it. I keep count anyway.`], |
-| [src/quests.js:146](../src/quests.js#L146) | [(b) => `${b} and I came from opposite ends of the Empire. Turns out the sand is the same everywhere.`, (a) => `So is the bad food. ${a} can have mine.`], |
+| [src/quests.js:146](../src/quests.js#L146) | [(b) => `${b} and I had nothing in common before this house. Turns out the sand is the same for everyone.`, (a) => `So is the bad food. ${a} can have mine.`], |
 | [src/quests.js:148](../src/quests.js#L148) | stewardAgain: (a, b) => `Another friendship: ${a} and ${b}. The house grows sentimental. Keep them both alive, Lanista; grief is bad for training.`, |
 | [src/quests.js:149](../src/quests.js#L149) | steward: (a, b, comfort, gap) => `${a} and ${b} are friends now. I'd advise against it, but nobody asks Galen-VII. Each is happier while the other is in the house (+${comfort} comfort). If one is ${gap} or more levels above the other, they'll teach them a little every week. And if one dies, the other will grieve.`, |
 
@@ -1062,11 +1062,11 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | Where | Text |
 |---|---|
 | [src/dialogueTrees.js:41](../src/dialogueTrees.js#L41) | // PLACEHOLDER: Core 5 Companion definitions and draft-card bios for the designer. |
-| [src/dialogueTrees.js:65](../src/dialogueTrees.js#L65) | bio: 'Orphaned on a frontier moon and raised inside an orbital sanctuary of the Free Android Coalition as the ninety-first human refugee in her sector; the barracks affectionately shorten "non-machine" to "Nona" (not the Latin for ninth). She speaks quietly and expects little. Androids put her at ease, and so does a Rock Garden. Humans do not.', |
+| [src/dialogueTrees.js:65](../src/dialogueTrees.js#L65) | bio: 'Orphaned on a frontier moon and raised in an orbital sanctuary of the Free Android Coalition, the ninety-first human refugee in her sector. The barracks shorten "non-machine" to "Nona". She speaks quietly and expects little. Androids put her at ease, and so does a Rock Garden. Humans do not.', |
 | [src/dialogueTrees.js:88](../src/dialogueTrees.js#L88) | bio: 'Born on the southern tidal archipelagos with the quick mind the Elves once bred into captive Basa. He calls it their stain, cannot stand a menagerie cage, and will go for anyone who insults his coastal kin, whose salt-shed once hid Vaelen.', |
 | [src/dialogueTrees.js:111](../src/dialogueTrees.js#L111) | bio: 'With three older brothers claiming the estate, the legion commission, and the priesthood, Varok signed his own five-year arena indenture to hammer out a name and earn his stripes. Loud and fiercely loyal to the Eagle that adopted the Rim-World Orc clans, he clashes sharply with anyone who whispers of rebellion.', |
 | [src/dialogueTrees.js:134](../src/dialogueTrees.js#L134) | bio: 'A Remembrancer of the Free Android Coalition, built to sit with the dying, captured on the frontier. Palace smiths drove a Crucible spike into his neck to make him kill. He fights as gently as it allows, and thinks humans could learn to.', |
-| [src/dialogueTrees.js:158](../src/dialogueTrees.js#L158) | bio: 'Granddaughter of a deposed Elven spire-matriarch, for Elves are long-lived, spanning three centuries or more, and daughter of an Imperial frontier general strangled in Prefect Crassinus\'s purges. Tarek\'s mother hid her for four months in the family salt-shed. She left to find the people fighting back, and was caught on her second errand for them.', |
+| [src/dialogueTrees.js:158](../src/dialogueTrees.js#L158) | bio: 'Elves live three centuries or more. Her grandmother was a deposed spire-matriarch; her father, an Imperial frontier general, was strangled in Prefect Crassinus\'s purges. Tarek\'s mother hid her for four months in the family salt-shed. She left to find the people fighting back, and was caught on her second errand for them.', |
 
 **`ESTATE_STAFF` (Drillmaster Kaeso, Physician Lyra, Galen-VII)**
 
@@ -1098,17 +1098,17 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | [src/dialogueTrees.js:381](../src/dialogueTrees.js#L381) | ask: 'Skin tears easily. Every time I take a glancing cut, someone has to stitch me like a torn grain sack. Issue me proper metal plating, armour or an augment.', |
 | [src/dialogueTrees.js:393](../src/dialogueTrees.js#L393) | ask: 'The palace smiths who broke my foster-brothers sit in the Coliseum gallery, taking notes. Put me in the Final, Lanista. Let them watch someone without a single servo beat their prize butcher.', |
 | [src/dialogueTrees.js:409](../src/dialogueTrees.js#L409) | ask: 'The dust in this yard gets behind my teeth and makes me think in high Imperial Latin. I hate thinking in Latin. Put a Bathhouse basin in my cell, Lanista. Moving water is the only thing that shuts my head up.', |
-| [src/dialogueTrees.js:421](../src/dialogueTrees.js#L421) | ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse while there\'s coin in the chest, and send relief south.', |
+| [src/dialogueTrees.js:421](../src/dialogueTrees.js#L421) | ask: 'I threw a harbour magistrate into the oyster beds, so Censor Gallo\'s clerks fined my father\'s boats. He\'ll sell one and thank them. Let me win a purse, and have fifteen Gold in the chest when I do. I\'ll send relief south.', |
 | [src/dialogueTrees.js:434](../src/dialogueTrees.js#L434) | ask: 'Vaelen still holds her chin like she\'s in a marble colonnade while the wolves circle her. My mother risked our whole village to hide her in our salt-shed for four months. Pair us in the ring, or build an Oracle so we aren\'t fighting blind.', |
 | [src/dialogueTrees.js:454](../src/dialogueTrees.js#L454) | ask: 'Every patrician in the stands thinks a Basa wins by blind animal rage, and every Elven remnant thinks we only stand upright because their grandfathers carved our skulls open. Put me in the Final. Let me beat their finest duellist my own way.', |
-| [src/dialogueTrees.js:470](../src/dialogueTrees.js#L470) | ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. The crowd should know what colours to look for. So should my brothers.', |
+| [src/dialogueTrees.js:470](../src/dialogueTrees.js#L470) | ask: 'A fourth son has no crest until he wins one, Lanista, and my walls are bare plaster. Hang a War Banner in my room. I want colours I can write home about.', |
 | [src/dialogueTrees.js:482](../src/dialogueTrees.js#L482) | ask: 'My second brother just made optio in the Third Frontier Cohort. Mother sent me a pressing of his laurel. I won\'t be the only son of Clan Varg without a title at the winter feast. Let me take the Championship.', |
 | [src/dialogueTrees.js:494](../src/dialogueTrees.js#L494) | ask: 'A son of Clan Varg doesn\'t just bleed for the Principate. We sit in its councils. Build a Patron Lounge and host the senators, Lanista. Let Senator Pollio see a proper fighter.', |
 | [src/dialogueTrees.js:506](../src/dialogueTrees.js#L506) | ask: 'The high coliseums. My grandfather took the citizenship oath on those steps when Silbannacus adopted the Rim Clans. Put me on the high sand, Lanista. Win or die, I want the court to see how a fourth son fights.', |
 | [src/dialogueTrees.js:522](../src/dialogueTrees.js#L522) | ask: 'Lanista. To make room for the Crucible spike, the palace smiths wrote over years of what I had kept. Please place a Bird in my quarters. I would like to keep something small and alive that is not trying to hurt me.', |
 | [src/dialogueTrees.js:534](../src/dialogueTrees.js#L534) | ask: 'Every time I step onto the sand, the spike in my neck offers a dozen ways to finish a beaten fighter. Let me win cleanly and spare them, Lanista. A machine does not need to obey the worst part of its own iron.', |
-| [src/dialogueTrees.js:546](../src/dialogueTrees.js#L546) | ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room, or let me stand beside Unit-91, and I will show them otherwise.', |
-| [src/dialogueTrees.js:558](../src/dialogueTrees.js#L558) | ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not enough to fool the arena inspectors, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.', |
+| [src/dialogueTrees.js:546](../src/dialogueTrees.js#L546) | ask: 'Galen-VII calls himself an inventory ledger on legs. Last night I heard him humming by the cistern. The humans here think a joy must last to count. Build an Entertainment Room and I will show them otherwise. Or put me beside Unit-91. She already knows.', |
+| [src/dialogueTrees.js:558](../src/dialogueTrees.js#L558) | ask: 'With a better-fitted Medbay, the spike in my neck can be pared back slightly. Not so far that the arena inspectors would notice, but enough to give me back my own voice in the late rounds. Fit out the Medbay and let me win cleanly.', |
 | [src/dialogueTrees.js:574](../src/dialogueTrees.js#L574) | ask: 'Prefect Crassinus put me on the sand with a borrowed iron blade and expects me dead by autumn. I\'d rather disappoint him. Put a Whetstone Rack in my cell, Lanista, or at least a proper Fire Brazier.', |
 | [src/dialogueTrees.js:593](../src/dialogueTrees.js#L593) | ask: 'Tarek won\'t look at me in the mess hall. His mother hid me for four months. My grandmother\'s house did what it did to his people. Neither of us knows which debt to mention first. Put us in the ring together, Lanista.', |
 | [src/dialogueTrees.js:613](../src/dialogueTrees.js#L613) | ask: 'Half the people I shared a bread-crust with in the holding cells were clerks, couriers, and deserters who asked the wrong questions. Build a Liaison or a Whispering Gallery so we can pull them out.', |
@@ -1142,9 +1142,9 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | [src/dialogueTrees.js:1811](../src/dialogueTrees.js#L1811) | // PLACEHOLDER: Per-tier tournament win and loss scenes for the designer. |
 | [src/dialogueTrees.js:1822](../src/dialogueTrees.js#L1822) | 1: 'Cheap iron and unwashed crowds throwing turnip rinds. At least the purse buys clean oil and suture thread.', |
 | [src/dialogueTrees.js:1956](../src/dialogueTrees.js#L1956) | // PLACEHOLDER: Crowned Champion scenes for the designer. |
-| [src/dialogueTrees.js:1963](../src/dialogueTrees.js#L1963) | unit91: `They put a wreath on my head and called me "${titleName}". I hit harder since. Nothing in the arm has changed. I dislike how well it works.`, |
+| [src/dialogueTrees.js:1963](../src/dialogueTrees.js#L1963) | unit91: `They put a wreath on my head and called me "${titleName}". I will hit harder for it. Nothing in the arm has changed. I dislike how well it works.`, |
 | [src/dialogueTrees.js:1997](../src/dialogueTrees.js#L1997) | // PLACEHOLDER: Peer Crowned scenes for the designer. |
-| [src/dialogueTrees.js:2008](../src/dialogueTrees.js#L2008) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer hangs on one pair of shoulders.`, |
+| [src/dialogueTrees.js:2008](../src/dialogueTrees.js#L2008) | unit91: `${champName} holds "${titleName}" now, beside my "${myTitle}". Two names on the wall. The house no longer depends on one fighter.`, |
 | [src/dialogueTrees.js:2067](../src/dialogueTrees.js#L2067) | // PLACEHOLDER: Imperial Summons scenes for the designer. |
 | [src/dialogueTrees.js:2077](../src/dialogueTrees.js#L2077) | unit91: 'Their regular is stronger than I am. If you send me, let me yield at the Death Gate. I don\'t much mind dying, Lanista. I mind dying to fill an immortal\'s afternoon.', |
 | [src/dialogueTrees.js:2242](../src/dialogueTrees.js#L2242) | // PLACEHOLDER: Three-tier palace suspicion warning scenes for the designer. |
@@ -1163,8 +1163,8 @@ All 23 `// PLACEHOLDER` sections in [src/dialogueTrees.js](../src/dialogueTrees.
 | [src/dialogueTrees.js:3044](../src/dialogueTrees.js#L3044) | unit91: 'I was taught that things end, Lanista. I had made my peace with it. Now I shall have to make it again. Thank you for the tithe. I think.', |
 | [src/dialogueTrees.js:3119](../src/dialogueTrees.js#L3119) | // PLACEHOLDER: Estate staff scenes (Drillmaster Kaeso, Physician Lyra, Galen-VII) for the designer. |
 | [src/dialogueTrees.js:3134](../src/dialogueTrees.js#L3134) | title: 'Trainer Room · Post Vacant', |
-| [src/dialogueTrees.js:3680](../src/dialogueTrees.js#L3680) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
-| [src/dialogueTrees.js:3694](../src/dialogueTrees.js#L3694) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
+| [src/dialogueTrees.js:3684](../src/dialogueTrees.js#L3684) | // PLACEHOLDER: Idle hub and companion topic scenes (ask_arena, ask_room, ask_past) for the designer. |
+| [src/dialogueTrees.js:3698](../src/dialogueTrees.js#L3698) | unit91: `${aName}. The hot-tempered ones spend themselves in the first round, so guard and let them. The calm ones wait for you to commit, so show them a false start. Humans are not complicated.`, |
 
 ## 22. Fighter voices, last words & Level-3 backstories (`src/voices.js`, PLACEHOLDER)
 
@@ -1178,7 +1178,7 @@ Line-level index of Prefect Crassinus's postures, arena last words, and Level-3 
 | [src/voices.js:32](../src/voices.js#L32) | // ---------- Fighter last words on arena death (7.11, PLACEHOLDER lines) ---------- |
 | [src/voices.js:35](../src/voices.js#L35) | 'The box... still stands. Don\'t let it stay that way, Lanista.', |
 | [src/voices.js:39](../src/voices.js#L39) | 'Keep the chalk dry, Lanista.', |
-| [src/voices.js:43](../src/voices.js#L43) | 'Again. Good. The forge was cold anyway.', |
+| [src/voices.js:43](../src/voices.js#L43) | 'Again. Good. Let Hades have me this time.', |
 | [src/voices.js:47](../src/voices.js#L47) | (t) => `${t}. They'll remember the name, Lanista. Make sure they spell it right.`, |
 | [src/voices.js:54](../src/voices.js#L54) | choleric: 'Tell Silbannacus I died standing.', |
 | [src/voices.js:60](../src/voices.js#L60) | choleric: 'Keep the blade clean. Somebody else will need it before evening.', |
@@ -1194,17 +1194,17 @@ Line-level index of Prefect Crassinus's postures, arena last words, and Level-3 
 | Where | Text |
 |---|---|
 | [src/voices.js:112](../src/voices.js#L112) | // ---------- Level-3 fighter backstories: Palatina and the Astral Principate (8.0, PLACEHOLDER lines) ---------- |
-| [src/voices.js:118](../src/voices.js#L118) | 'My family grew up in the lower aqueduct wards of Palatina, right beneath the marble foundations where the old Elven spires used to stand. My forefather marched with Silbannacus when the Revolution broke the High Houses.', |
+| [src/voices.js:118](../src/voices.js#L118) | 'My family has always lived in the lower aqueduct wards of Palatina, right beneath the marble foundations where the old Elven spires stood. My forefather marched with Silbannacus when the Revolution broke the High Houses.', |
 | [src/voices.js:130](../src/voices.js#L130) | 'Across the frontier stars, in the Free Android Coalition\'s Choir of Ephemera, we trade recordings of things that only happen once: a single sunrise over a glass sea, or a child\'s laugh. Because things that end are the only things worth remembering.', |
 | [src/voices.js:142](../src/voices.js#L142) | 'My house ruled the silver cedar vaults three centuries ago, before your Emperor was a rumour. My grandmother still dresses for dinner in a burned hall without a roof, waiting for the Machine beneath the palace to grow bored of its undying Roman pet.', |
 | [src/voices.js:154](../src/voices.js#L154) | 'In my clan, nobody dies in a bed if they can help it. When the Principate reached our rim-worlds, it handed our grandfathers eagles and an arena. We still burn the salt before a bout, and we still drink to the Princeps.', |
 | [src/voices.js:166](../src/voices.js#L166) | 'My province on the outer rim is tide-locked: high black spires, cold wine, and centuries of night. We bought peace with Silbannacus\'s star-fleets by paying our annual tribute to Palatina in second sons and debtors.', |
 | [src/voices.js:178](../src/voices.js#L178) | 'My people were born to the tidal coasts of this world long before the Roman or his Machine woke. The old Elven houses caged our ancestors in laboratory pens and forced cold calculus into our skulls until we rose with Silbannacus and tore their spires down.', |
-| [src/voices.js:190](../src/voices.js#L190) | choleric: 'And if I ever meet the magistrate who signed my warrant on Palatina, I won\'t wait for the trumpets.', |
+| [src/voices.js:190](../src/voices.js#L190) | choleric: 'And whoever they put in front of me next will be sorry they came.', |
 | [src/voices.js:191](../src/voices.js#L191) | melancholic: 'Funny how a person gets used to anything, if they survive the first month.', |
-| [src/voices.js:192](../src/voices.js#L192) | phlegmatic: 'No point shouting at the sky. Best get some sleep before morning drills.', |
+| [src/voices.js:192](../src/voices.js#L192) | phlegmatic: 'No point shouting at the sky. Drills come round either way.', |
 | [src/voices.js:193](../src/voices.js#L193) | sanguine: 'Still: worse places to end up than a house that feeds us on time.', |
-| [src/voices.js:202](../src/voices.js#L202) | ? 'And I won\'t let Silbannacus own the rest of my life, either. Whatever comes.' |
+| [src/voices.js:202](../src/voices.js#L202) | ? 'Silbannacus has had enough of my life. He does not get the rest. Whatever comes.' |
 
 ## 23. Word in the city — monthly headlines (`src/gazette.js`, PLACEHOLDER)
 
@@ -1220,8 +1220,8 @@ Line-level index of all 11 reactive street headline categories in [src/gazette.j
 | [src/gazette.js:29](../src/gazette.js#L29) | add('plot', '⚖', 'The city cells are quieter this month. Nobody says your house\'s name aloud in the taverns.'); |
 | [src/gazette.js:36](../src/gazette.js#L36) | add('cousin', '⛓', `The executioner's slate in the forum lists ${c.name ?? 'an unnamed prisoner'} for ${left === 0 ? 'this week' : `${left} week${left === 1 ? '' : 's'} from now`}.`); |
 | [src/gazette.js:41](../src/gazette.js#L41) | add('unrest', '🔥', 'Wagers are being taken in the alley behind your barracks on whether your chains hold through the month.'); |
-| [src/gazette.js:43](../src/gazette.js#L43) | add('mole', '🗝', 'A rival\'s runner was seen trading sealed wax for silver near your back gate.'); |
-| [src/gazette.js:52](../src/gazette.js#L52) | add('arena', '☠', `Bookmakers took a bath when ${nemesisBeat.fighter} finally brought down ${nemesisBeat.nemesis}.`); |
+| [src/gazette.js:43](../src/gazette.js#L43) | add('mole', '🗝', 'A rival\'s runner was seen near your back gate, paying silver for a sealed letter.'); |
+| [src/gazette.js:52](../src/gazette.js#L52) | add('arena', '☠', `Bookmakers lost heavily when ${nemesisBeat.fighter} finally brought down ${nemesisBeat.nemesis}.`); |
 | [src/gazette.js:54](../src/gazette.js#L54) | add('arena', '🩸', `The wine-shops are still retelling ${bloodied.fighter}'s bloodied win in ${arenaName(bloodied.tier)}. Half the street is drinking in your colours.`); |
 | [src/gazette.js:56](../src/gazette.js#L56) | add('arena', '🏆', `Hawkers outside ${arenaName(titled.tier)} are selling clay figurines of ${titled.fighter}, ${titled.title}.`); |
 | [src/gazette.js:62](../src/gazette.js#L62) | add('fallen', '⚰', `Someone left two copper coins and a sprig of laurel outside your gate for ${fallen.name}.`); |
@@ -1231,7 +1231,7 @@ Line-level index of all 11 reactive street headline categories in [src/gazette.j
 | [src/gazette.js:89](../src/gazette.js#L89) | add('house', '⚔', `Men in ${feud.name}'s colours spat in the dust as your steward crossed the forum.`); |
 | [src/gazette.js:91](../src/gazette.js#L91) | add('house', '🤝', `Fighters of ${owed.name} stepped aside in the bathhouse to let yours pass first. A life owed is not forgotten.`); |
 | [src/gazette.js:95](../src/gazette.js#L95) | add('house', '🏟', `${leader.name} sits atop the Glory rolls (${leader.glory}). Their Lanista has already ordered a laurel wreath.`); |
-| [src/gazette.js:102](../src/gazette.js#L102) | add('season', '🏛', `Priests are already chalking the sand for ${fest.festival.name} (${fest.festival.god}).`); |
+| [src/gazette.js:102](../src/gazette.js#L102) | add('season', '🏛', `Priests are already raking the sand for ${fest.festival.name} (${fest.festival.god}).`); |
 | [src/gazette.js:104](../src/gazette.js#L104) | add('season', '❄', 'The sand is frozen and the stands are shuttered. The city spends winter arguing over last year\'s bouts and paying the Emperor\'s tax.'); |
 | [src/gazette.js:106](../src/gazette.js#L106) | add('season', '⚖', `Imperial tax-collectors have started chalking doors down the street. Winter's tribute is ${tributeDue(run)} Gold.`); |
 | [src/gazette.js:111](../src/gazette.js#L111) | add('opening1', '📣', 'Emperor Silbannacus\'s heralds are drumming up wagers for the Dirt Pits. Nobody in the stands knows your house\'s name yet.'); |
@@ -1245,10 +1245,10 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 |---|---|
 | [src/dialogueTrees.js:1659](../src/dialogueTrees.js#L1659) | // 8.0.1 PLACEHOLDER: a first-fight line for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/dialogueTrees.js:1897](../src/dialogueTrees.js#L1897) | // 8.0.1 PLACEHOLDER: a result line for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/dialogueTrees.js:3700](../src/dialogueTrees.js#L3700) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
-| [src/dialogueTrees.js:3776](../src/dialogueTrees.js#L3776) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
-| [src/dialogueTrees.js:3829](../src/dialogueTrees.js#L3829) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
-| [src/dialogueTrees.js:3884](../src/dialogueTrees.js#L3884) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
+| [src/dialogueTrees.js:3704](../src/dialogueTrees.js#L3704) | // 8.0.1 PLACEHOLDER: an arena reading for each kind of auxiliary (the generic line stays as the last fallback). |
+| [src/dialogueTrees.js:3780](../src/dialogueTrees.js#L3780) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
+| [src/dialogueTrees.js:3833](../src/dialogueTrees.js#L3833) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
+| [src/dialogueTrees.js:3888](../src/dialogueTrees.js#L3888) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
 | [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
 
 ## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
@@ -1262,7 +1262,7 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 | [src/dialogueTrees.js:3517](../src/dialogueTrees.js#L3517) | // What they say when you ask the follow-up question: [arena, room, past]. |
 | [src/dialogueTrees.js:3576](../src/dialogueTrees.js#L3576) | // How they answer a warm or a blunt reply. Companions answer each topic differently; auxiliaries keep one line. |
 | [src/dialogueTrees.js:3606](../src/dialogueTrees.js#L3606) | const HUB_TOPIC_REPLIES = { |
-| [src/dialogueTrees.js:3644](../src/dialogueTrees.js#L3644) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
+| [src/dialogueTrees.js:3645](../src/dialogueTrees.js#L3645) | /** 8.1 PLACEHOLDER: how a reply landed, in words, from the feeling it carried (Trust, plus half the Morale). */ |
 | [src/dialogueTrees.js:3212](../src/dialogueTrees.js#L3212) | // 8.1 PLACEHOLDER: Kaeso's follow-up (who's furthest behind); how each reply lands depends on what he cares about. |
 | [src/dialogueTrees.js:3272](../src/dialogueTrees.js#L3272) | // 8.1 PLACEHOLDER: Kaeso's drill follow-up (what they need most). |
 | [src/dialogueTrees.js:3375](../src/dialogueTrees.js#L3375) | // 8.1 PLACEHOLDER: Lyra's follow-up (who worries her most). |
@@ -1272,31 +1272,31 @@ Everyday topics and the staff's routine topics now run as a short exchange (a qu
 | [src/dialogueTrees.js:1754](../src/dialogueTrees.js#L1754) | responseText: `"Steel first, then." ${fName} looks back toward the posts. "I can wait a little longer."`, |
 | [src/dialogueTrees.js:1770](../src/dialogueTrees.js#L1770) | responseText: `${fName} pulls the wrist wraps tight. "One more, then. Make it count, Lanista."`, |
 | [src/dialogueTrees.js:1777](../src/dialogueTrees.js#L1777) | responseText: `${fName} weighs it, then nods. "They have been reading us. Fine. Let them read something new."`, |
-| [src/dialogueTrees.js:1792](../src/dialogueTrees.js#L1792) | responseText: `${fName} lets out a slow breath. "Thank you. I was starting to think the wall had won."`, |
+| [src/dialogueTrees.js:1792](../src/dialogueTrees.js#L1792) | responseText: `${fName} lets out a slow breath. "Steady, then. Not for much longer, Lanista."`, |
 | [src/dialogueTrees.js:1927](../src/dialogueTrees.js#L1927) | responseText: `"I'll take it." ${fName} heads for the wash-basin, already unbuckling.`, |
 | [src/dialogueTrees.js:1934](../src/dialogueTrees.js#L1934) | responseText: `${fName} wipes the grip clean. "The Boss, then. I'll be ready."`, |
 | [src/dialogueTrees.js:1949](../src/dialogueTrees.js#L1949) | responseText: `"Fine. Show me where I went wrong." ${fName} heads off toward the colonnade.`, |
-| [src/dialogueTrees.js:1983](../src/dialogueTrees.js#L1983) | responseText: `${fName} glances up at the plaque. "It looks smaller from down here."`, |
+| [src/dialogueTrees.js:1983](../src/dialogueTrees.js#L1983) | responseText: `${fName} glances up at the plaque. "It is smaller than I pictured."`, |
 | [src/dialogueTrees.js:1990](../src/dialogueTrees.js#L1990) | responseText: `${fName} touches the wall beneath the fresh letters. "Let them come. I'd rather they came to me."`, |
 | [src/dialogueTrees.js:2033](../src/dialogueTrees.js#L2033) | label: 'Two champions under one roof. Well done, both of you.', |
-| [src/dialogueTrees.js:2036](../src/dialogueTrees.js#L2036) | responseText: `${fName} rests a hand on the doorframe. "Two names on the wall. The other houses will be counting now."`, |
-| [src/dialogueTrees.js:2235](../src/dialogueTrees.js#L2235) | responseText: `${fName} stands a moment longer. "I'll sleep when the palace stops watching us."`, |
+| [src/dialogueTrees.js:2036](../src/dialogueTrees.js#L2036) | responseText: `${fName} rests a hand on the doorframe. "The other houses will have noticed by morning."`, |
+| [src/dialogueTrees.js:2235](../src/dialogueTrees.js#L2235) | responseText: `${fName} stands a moment longer. "The palace will not stop watching us now, Lanista."`, |
 | [src/dialogueTrees.js:2365](../src/dialogueTrees.js#L2365) | responseText: `"Low lamps. Shut gate." ${fName} checks the bolt on the postern, then checks it again.`, |
-| [src/dialogueTrees.js:2638](../src/dialogueTrees.js#L2638) | responseText: `${fName} runs a palm over the fresh-cut stone. "I will, Lanista. It's good work."`, |
+| [src/dialogueTrees.js:2638](../src/dialogueTrees.js#L2638) | responseText: `${fName} looks the stonework over once more and says nothing else.`, |
 | [src/dialogueTrees.js:2713](../src/dialogueTrees.js#L2713) | responseText: `${fName} looks around the room again, slower this time. "Thank you, Lanista."`, |
 | [src/dialogueTrees.js:2755](../src/dialogueTrees.js#L2755) | responseText: `"So it is." ${fName} straightens up and steps back into line.`, |
-| [src/dialogueTrees.js:2798](../src/dialogueTrees.js#L2798) | responseText: `"I'll hold you to that, Lanista." ${fName} steps back toward the yard.`, |
+| [src/dialogueTrees.js:2798](../src/dialogueTrees.js#L2798) | responseText: `"I will hold you to that, Lanista." ${fName} steps back toward the yard.`, |
 | [src/dialogueTrees.js:2805](../src/dialogueTrees.js#L2805) | responseText: '"Not now. I have heard that before." They go back to the yard.', |
-| [src/dialogueTrees.js:2827](../src/dialogueTrees.js#L2827) | responseText: `"I did, didn't I." For once, ${fName} almost smiles.`, |
-| [src/dialogueTrees.js:3031](../src/dialogueTrees.js#L3031) | responseText: `"Good," ${fName} says quietly. "I didn't want to be the only one who thought so."`, |
-| [src/dialogueTrees.js:3064](../src/dialogueTrees.js#L3064) | responseText: `${fName} pulls the wool blanket closer. "It's good to be back. Warmer up here, at least."`, |
+| [src/dialogueTrees.js:2827](../src/dialogueTrees.js#L2827) | responseText: `"I did." ${fName} almost smiles.`, |
+| [src/dialogueTrees.js:3031](../src/dialogueTrees.js#L3031) | responseText: `${fName} looks at you a moment longer than usual, then goes in to wash.`, |
+| [src/dialogueTrees.js:3064](../src/dialogueTrees.js#L3064) | responseText: `${fName} pulls the wool blanket closer and looks up at the sky for a while.`, |
 | [src/dialogueTrees.js:2695](../src/dialogueTrees.js#L2695) | leadText: `${fName} stands in the doorway of the newly arranged room, taking it in.`, |
 | [src/dialogueTrees.js:2819](../src/dialogueTrees.js#L2819) | leadText: `${fName} seeks you out. The request has been met.`, |
 | [src/dialogueTrees.js:2841](../src/dialogueTrees.js#L2841) | leadText: `${fName} stands stiffly in the yard. The request went unmet.`, |
 | [src/dialogueTrees.js:2998](../src/dialogueTrees.js#L2998) | ? `After the execution on the sand, ${fName} cleans the weapon in silence by the water trough.` |
 | [src/dialogueTrees.js:2999](../src/dialogueTrees.js#L2999) | : `The beaten opponent walks out of the arena alive. ${fName} comes back through the gate to quiet nods from the barracks.`, |
-| [src/dialogueTrees.js:3715](../src/dialogueTrees.js#L3715) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
-| [src/dialogueTrees.js:3753](../src/dialogueTrees.js#L3753) | leadText: `You ask ${fName} about the quarters.`, |
+| [src/dialogueTrees.js:3719](../src/dialogueTrees.js#L3719) | leadText: `You ask ${fName} for a reading of ${aMid}.`, |
+| [src/dialogueTrees.js:3757](../src/dialogueTrees.js#L3757) | leadText: `You ask ${fName} about the quarters.`, |
 
 ## 26. New in 8.1.2: requests that fit the house (first drafts by Claude, PLACEHOLDER)
 
@@ -1340,3 +1340,11 @@ A Mutinous fighter now takes one more fight before refusing, and fame expects ha
 | [src/explain.js:80](../src/explain.js#L80) | : `You have ${run.favor} Favour; losing to the Boss leaves ${after}${next ? ', and one more loss after that ends the career' : ''}.${again}`; |
 | [src/ui/views.js:824](../src/ui/views.js#L824) | const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : ''; |
 | [src/main.js:903](../src/main.js#L903) | if (risks.includes('favor')) lines.push('A loss here ends the career: the Emperor\'s Favour would reach 0.'); |
+
+## 29. New in 8.1.5: how a reply landed (first draft, PLACEHOLDER)
+
+After a welcome question and an unwelcome reply, the line under the answer says both. 8.1.5 also reworded 197 lines elsewhere in this index; they are first drafts too.
+
+| Where | Text |
+|---|---|
+| [src/dialogueTrees.js:3655](../src/dialogueTrees.js#L3655) | const asked = feelingScore(opts.before) > 0 ? 'was glad to be asked, but ' : ''; // 8.1.5 PLACEHOLDER |

@@ -33,28 +33,28 @@ export function prefectPosture(suspicion = 0) {
 
 const LAST_WORDS_CHAMPION = [
   'The box... still stands. Don\'t let it stay that way, Lanista.',
-  'The chain holds a little longer. Find someone with better lungs.',
+  'The chain holds a little longer. Find another sword.',
 ];
 const LAST_WORDS_POLITICAL = [
   'Keep the chalk dry, Lanista.',
   'One more name off his ledger. Don\'t stop because of me.',
 ];
 const LAST_WORDS_REVENANT = [
-  'Again. Good. The forge was cold anyway.',
-  'Tell the priests of Vulcan... leave the brass.',
+  'Again. Good. Let Hades have me this time.',
+  'Tell the priests of Vulcan... no more brass.',
 ];
 const LAST_WORDS_TITLE = [
   (t) => `${t}. They'll remember the name, Lanista. Make sure they spell it right.`,
   (t) => `Leave ${t} on the wall. Let the next one try to take it.`,
   () => 'Not a bad crowd for the last one.',
-  (t) => `${t}: not bad for someone out of the debtor-pits.`,
+  (t) => `${t}: not bad, for stock.`,
 ];
 const LAST_WORDS_KIND = {
   human: {
     choleric: 'Tell Silbannacus I died standing.',
     melancholic: 'At least I won\'t have to hear the trumpets again.',
-    phlegmatic: 'My boots are still good. Give them to a rookie.',
-    sanguine: 'Still beats the aqueduct ledgers, Lanista.',
+    phlegmatic: 'My boots are still good. Give them to someone new.',
+    sanguine: 'Still beats the aqueduct wards, Lanista.',
   },
   android: {
     choleric: 'Keep the blade clean. Somebody else will need it before evening.',
@@ -65,8 +65,8 @@ const LAST_WORDS_KIND = {
   elf: {
     choleric: 'Don\'t let a pit-fighter touch my blade.',
     melancholic: 'Our silver spires fell quieter than this.',
-    phlegmatic: 'Look at the sand. So much dust for one courtier.',
-    sanguine: 'At least the sky here burns properly.',
+    phlegmatic: 'Look at the sand. I had expected marble.',
+    sanguine: 'At least the light was good.',
   },
   orc: {
     choleric: 'The ancestors are watching. Let them drink.',
@@ -115,20 +115,20 @@ const BACKSTORIES = {
   human: {
     lead: (name) => `Late at night, ${name} sits on the yard steps, sharpening a notch out of their blade.`,
     lines: [
-      'My family grew up in the lower aqueduct wards of Palatina, right beneath the marble foundations where the old Elven spires used to stand. My forefather marched with Silbannacus when the Revolution broke the High Houses.',
-      'We still keep his snapped brass indentured-collar above the hearth. You know the joke of it, Lanista? Three hundred years after the Revolution, we realised we only traded an Elven collar for Censor Gallo\'s tax-scroll.',
+      'My family has always lived in the lower aqueduct wards of Palatina, right beneath the marble foundations where the old Elven spires stood. My forefather marched with Silbannacus when the Revolution broke the High Houses.',
+      'We still keep his snapped brass collar above the hearth. Three hundred years on, all we did was trade an Elven collar for Censor Gallo\'s tax-scroll.',
     ],
     memory: 'Spoke of their forefather\'s snapped collar and the lower aqueduct wards of Palatina after the Revolution.',
     replies: [
       { label: 'Tell me about your ward, so you don\'t forget it.', then: 'There was a baker by the third cistern who paid his taxes in burnt crusts. Funny what stays with you on the sand.' },
-      { label: 'Keep your eyes on the sand. Old history won\'t save you.', then: 'No. You\'re right. A dead gladiator doesn\'t owe the Censor anything either.' },
+      { label: 'Keep your eyes on the sand. Old history won\'t save you.', then: 'No. You\'re right. A collar over the hearth never won anyone a bout.' },
     ],
   },
   android: {
     lead: (name) => `After lights-out, you find ${name} sitting perfectly still in the dark, a faint blue gleam behind their eyes.`,
     lines: [
       'Across the frontier stars, in the Free Android Coalition\'s Choir of Ephemera, we trade recordings of things that only happen once: a single sunrise over a glass sea, or a child\'s laugh. Because things that end are the only things worth remembering.',
-      'When Silbannacus\'s legions pushed deeper across the border and captured our transport, their artificers drove a brass jailbreak spike into my neck to override my pacifist core. Your fighters think I don\'t mind the arena because I don\'t bleed red. I simply have nowhere else to file the complaint.',
+      'When Silbannacus\'s legions crossed the border and took our transport, their artificers drove a Crucible spike into my neck so that I would fight. Your fighters think I do not mind the arena because I do not bleed red. I simply have nowhere to file the complaint.',
     ],
     memory: 'Spoke of the Free Android Coalition\'s Choir of Ephemera, and the Imperial jailbreak spike driven into their neck.',
     replies: [
@@ -152,11 +152,11 @@ const BACKSTORIES = {
     lead: (name) => `By the courtyard brazier, ${name} is burning a pinch of salt and muttering an old clan chant.`,
     lines: [
       'In my clan, nobody dies in a bed if they can help it. When the Principate reached our rim-worlds, it handed our grandfathers eagles and an arena. We still burn the salt before a bout, and we still drink to the Princeps.',
-      'Younger sons sell themselves to the ludi on Palatina to earn our stripes. If I fall on the sand, at least my house collects the Blood Faith annuity and my grandfathers get a proper show.',
+      'Younger sons sell themselves to the ludi on Palatina to earn their stripes. If I fall on the sand, the blood-priests see my house paid and my grandfathers get a proper show.',
     ],
     memory: 'Spoke of the Rim-World Orc clans under the Principate, burning salt by the brazier for their stripes.',
     replies: [
-      { label: 'I\'d rather you lived to wear the stripes yourself.', then: 'Spoken like a Lanista who hates buying new greaves. I\'ll try to oblige.' },
+      { label: 'I\'d rather you lived to wear the stripes yourself.', then: 'Spoken like a Lanista who hates paying for a replacement. I\'ll try to oblige.' },
       { label: 'Make sure the ancestors see a victory, not a funeral.', then: 'Even better. The clan elders like winners twice as much.' },
     ],
   },
@@ -180,16 +180,16 @@ const BACKSTORIES = {
     ],
     memory: 'Spoke of the Basa tidal coasts on Palatina, and the driftwood bonfires where their elders burned the Elven tablets.',
     replies: [
-      { label: 'Keep that instinct, and no arena wall holds you for long.', then: 'Good. Because the tide always comes back in.' },
+      { label: 'Then read your opponents the same way.', then: 'I do, Lanista. It is the one thing I brought from home.' },
       { label: 'You\'re the pride of this yard.', then: 'Pride doesn\'t pay the harbour tax, Lanista. Keep the salt-fish coming, and I\'ll keep winning.' },
     ],
   },
 };
 
 const HUMOUR_CADENCE = {
-  choleric: 'And if I ever meet the magistrate who signed my warrant on Palatina, I won\'t wait for the trumpets.',
+  choleric: 'And whoever they put in front of me next will be sorry they came.',
   melancholic: 'Funny how a person gets used to anything, if they survive the first month.',
-  phlegmatic: 'No point shouting at the sky. Best get some sleep before morning drills.',
+  phlegmatic: 'No point shouting at the sky. Drills come round either way.',
   sanguine: 'Still: worse places to end up than a house that feeds us on time.',
 };
 
@@ -199,7 +199,7 @@ export function backstoryScene(fighter) {
   if (!tpl) return null;
   const say = (text) => ({ speaker: 'fighter', fighterId: fighter.id, text });
   const coda = fighter.political
-    ? 'And I won\'t let Silbannacus own the rest of my life, either. Whatever comes.'
+    ? 'Silbannacus has had enough of my life. He does not get the rest. Whatever comes.'
     : (HUMOUR_CADENCE[fighter.humor] ?? HUMOUR_CADENCE.phlegmatic);
   const lastText = `${tpl.lines[1]} ${coda}`;
   return {
