@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dialogue tree editor</title>
+<meta name="claude:search" content="An editor for the branching conversations in the gladiator game Blood and Circus. Pick a character, open a conversation, and read it as a tree of what they say, your replies and what each reply leads to. Click any line to rewrite it, change what a reply does, propose new replies, search every line, and review all changes. Dark, bronze and red, with small character portraits. Also: dialogue tree viewer, script editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0b0a;--panel:#1a1513;--panel2:#241d19;--line:#3b3028;--ink:#eee4d3;--muted:#b3a494;--gold:#d9b45a;--blood:#c0362c;--good:#8ccb86;--bad:#f38b7f;--display:Cinzel,'Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer}
+button:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+header{background:#5a1c17;padding:16px max(16px,2.5vw)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;max-width:1400px;margin:auto}
+h1{font-size:clamp(26px,3.4vw,36px);margin-right:auto}
+#q{min-height:44px;width:min(320px,100%);padding:8px 14px;border-radius:8px;border:1px solid #8d4a40;background:#2b0e0b}
+#q::placeholder{color:#d3aaa2}
+#chg{background:var(--gold);color:#201603;border-color:var(--gold);font-weight:600}
+#status{flex-basis:100%;font-size:14px;color:#f1d5cd}
+.people{display:flex;gap:4px;overflow-x:auto;padding:12px max(16px,2.5vw);background:var(--panel);border-bottom:1px solid var(--line)}
+.people button{flex:none;display:grid;justify-items:center;gap:6px;width:92px;padding:8px 4px;background:none;border-color:transparent;font-size:14px;color:var(--muted)}
+.people button[aria-pressed=true]{background:var(--panel2);border-color:var(--gold);color:var(--ink)}
+.face{display:block;border-radius:10px;overflow:hidden;background:#2f2a1d;flex:none}
+.face svg{display:block;width:100%;height:100%}
+.people .face{width:52px;height:52px}
+.mono{display:grid;place-items:center;font:700 20px var(--display);color:var(--gold)}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start}
+nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:20px 12px 40px max(16px,2.5vw)}
+nav h3{font-size:15px;color:var(--gold);margin:20px 0 4px 10px}
+nav h3:first-child{margin-top:0}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:7px 10px;text-align:left;background:none;border-color:transparent;font-size:15px;line-height:1.3}
+nav button[aria-current=true]{background:var(--panel2);border-color:var(--line);box-shadow:inset 0 0 0 1px var(--gold)}
+.dot{flex:none;align-self:center;font-size:13px;font-weight:600;color:#201603;background:var(--gold);border-radius:9px;padding:0 7px}
+#pick{display:none;width:100%;min-height:46px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);margin-bottom:16px}
+#view{padding:24px max(16px,2.5vw) 100px 24px}
+h2{font-size:clamp(23px,2.6vw,30px)}
+.when{color:var(--muted);margin:6px 0 20px}
+.part{margin:32px 0 14px;font-size:19px;color:var(--gold)}
+.say{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;margin:0 0 14px;max-width:820px}
+.say>.face{width:40px;height:40px;grid-row:span 3}
+.say .mono{font-size:16px}
+.who{font-size:14px;font-weight:600;color:var(--gold)}
+.nar .who{color:var(--muted)}
+.t{margin:0 0 6px}
+.if{display:inline-block;font-size:13px;color:var(--muted);background:var(--panel2);border-radius:6px;padding:1px 8px;margin:4px 0 3px}
+textarea{display:block;width:100%;resize:none;overflow:hidden;padding:9px 12px;border:1px solid transparent;border-radius:8px;background:var(--panel);line-height:1.5;min-height:44px}
+textarea:hover{border-color:var(--line)}
+textarea:focus{border-color:var(--gold);background:#120e0c}
+.nar textarea{font-style:italic;color:#d8cbb9}
+.ed>textarea,.ed>input{border-color:var(--gold)}
+.sub{margin:4px 0 0 14px;padding-left:12px;border-left:1px dashed var(--line)}
+.sub b{font-size:13px;color:var(--muted);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted);padding:3px 0 0 12px}
+.meta:empty{display:none}
+.meta .warn{color:var(--bad)}
+.link{min-height:0;padding:0;border:0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-size:inherit;text-align:left}
+.tree{list-style:none;margin:6px 0 0 19px;padding:0}
+.tree>li{position:relative;padding:0 0 22px 30px;border-left:2px solid var(--line)}
+.tree>li:last-child{border-left-color:transparent}
+.tree>li::before{content:"";position:absolute;left:-2px;top:0;width:26px;height:24px;border:solid var(--line);border-width:0 0 2px 2px;border-radius:0 0 0 12px}
+.tree .tree{margin-left:19px}
+.you{max-width:760px;background:#2a1210;border:1px solid #5a2620;border-radius:12px;padding:10px 12px 12px;margin-bottom:12px}
+.you>.t textarea{background:#1c0c0a;font-weight:500}
+.you .who{color:#f0a79d}
+.fx{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+.chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;border-radius:8px;background:var(--panel);padding:3px 4px 3px 9px;color:var(--muted)}
+.chip.flag{padding:6px 9px}
+.chip input{width:58px;min-height:32px;text-align:center;font-weight:600;border-radius:6px;border:1px solid var(--line);background:#120e0c;padding:2px 4px;font-size:16px}
+.up input{color:var(--good)}.down input{color:var(--bad)}
+.new{border:1px dashed var(--gold);border-radius:12px;padding:12px;max-width:760px;display:grid;gap:8px}
+.new label,.note label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.new textarea,.note textarea{color:var(--ink);font-size:16px;border-color:var(--line)}
+.note{max-width:820px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.chgs{display:grid;gap:12px;max-width:900px}
+.chgs article{background:var(--panel);border-radius:10px;padding:14px 16px}
+.chgs p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.old{color:var(--muted);text-decoration:line-through;text-decoration-color:#8a5048}
+mark{background:#6b5420;color:inherit;border-radius:3px}
+.hit{display:block;width:100%;text-align:left;font-weight:400;margin-bottom:8px}
+.hit small{display:block;color:var(--gold);font-size:14px}
+.flash{animation:f 1.6s}@keyframes f{0%,60%{box-shadow:0 0 0 3px var(--gold)}}
+@media(max-width:900px){main{display:block}nav{display:none}#pick{display:block}#view{padding:16px 16px 100px}}
+@media(max-width:560px){.tree{margin-left:4px}.tree .tree{margin-left:0}.tree>li{padding-left:16px}.tree>li::before{width:13px}.say{grid-template-columns:32px minmax(0,1fr);gap:4px 8px}.say>.face{width:32px;height:32px}#q{width:100%}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--gold)}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<h1>Dialogue trees</h1>
+<input id="q" type="search" placeholder="Search every line" aria-label="Search every line" autocomplete="off">
+<button id="chg" type="button">Changes</button>
+<div id="status" role="status">Loading the conversations</div>
+</div></header>
+<div class="people" id="people" role="group" aria-label="Characters"></div>
+<main>
+<nav id="nav" aria-label="Conversations"></nav>
+<section id="view"><select id="pick" aria-label="Conversation"></select><div id="body"></div></section>
+</main>
+<script>
+{
+const $=(i)=>document.getElementById(i);
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;for(const k of kids.flat())if(k!=null&&k!==false)e.append(k);return e};
+const btn=(cls,txt,fn)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
+const PEOPLE=[['unit91','Unit-91','Unit-91'],['basa','Tarek'],['orc','Varok'],['android','Solace-4'],['elf','Vaelen'],['recruit','Recruits'],['trainer','Kaeso'],['doctor','Lyra'],['steward','Galen-VII'],['palace','Palace'],['rebel','Prisoner'],['other','Shared']];
+const NAME={unit91:'Unit-91',basa:'Tarek',orc:'Varok',android:'Solace-4',elf:'Vaelen',recruit:'The recruit',trainer:'Kaeso',doctor:'Lyra',steward:'Galen-VII',rightHand:'Legate Vane',emperor:'Emperor Silbannacus',taxCollector:'Censor Gallo',rebel:'The prisoner',narrator:'Narration'};
+const FX={morale:'Morale',trust:'Trust',stress:'Stress',xp:'XP',renown:'Renown',suspicion:'Suspicion',plotTrust:'Rebel trust',staffRosterMorale:"Everyone's Morale",staffMedbayStress:'Medbay Stress',staffMedbayMorale:'Medbay Morale',dismissTrainerWeeks:'Weeks he is gone'};
+const FLAG={loreFlag:(v)=>'The game remembers: '+v.replace(/_/g,' '),endPlot:()=>'Ends the rebellion',informerResolved:(v)=>'Settles the spy: '+v,acceptWant:()=>'Accepts the request',refuseWant:()=>'Turns the request down',summonsOrderHint:(v)=>'Your order: '+v};
+const TONE={warm:'A warm answer',blunt:'A blunt answer',curious:'A question'};
+let scenes=[],lines=new Map(),faces={},byId=new Map(),uses=new Map(),cur=null,mode='scene';
+let db=null,ready=false,local=false;
+const store={edits:new Map(),replies:new Map(),notes:new Map()}; // what is saved
+const draft=new Map(); // 'coll/id' -> value waiting to be written
+const KEY='bc-dialogue-editor';
+const get=(c,id)=>{const k=c+'/'+id;return draft.has(k)?draft.get(k):store[c].get(id)};
+const all=(c)=>{const m=new Map(store[c]);for(const[k,v]of draft)if(k.startsWith(c+'/')){const id=k.slice(c.length+1);v===null?m.delete(id):m.set(id,v)}return m};
+const now=(id)=>get('edits',id)?.v??lines.get(id).v;
+const edited=(id)=>{const e=get('edits',id);return !!e&&e.v!==lines.get(id)?.v};
+
+// ---- saving: one write at a time for each item
+const timers={},busy={};let failed='';
+function put(c,id,v,wait=700){const k=c+'/'+id;draft.set(k,v);clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),wait);status();counts()}
+async function flush(k){if(busy[k]||!draft.has(k)||!ready)return;const v=draft.get(k),[c,id]=k.split('/');busy[k]=1;try{
+  if(local){v===null?store[c].delete(id):store[c].set(id,v);try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(Object.entries(store).map(([n,m])=>[n,[...m]]))))}catch{throw new Error('this browser is not keeping data')}}
+  else{const d=db.doc(k);v===null?await d.delete():await d.set(v);v===null?store[c].delete(id):store[c].set(id,v)}
+  if(draft.get(k)===v)draft.delete(k);failed='';
+}catch(e){failed=String(e?.message||e);clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),8000)}
+busy[k]=0;if(draft.has(k)&&!failed)flush(k);status();counts()}
+function status(t){const s=$('status');if(t)return void(s.textContent=t);if(!lines.size)return;
+  const n=all('edits').size+all('replies').size+all('notes').size;
+  s.textContent=!ready?'Opening your saved edits. You can read now and edit in a moment.':failed?'Not saved yet, trying again: '+failed:draft.size?'Saving':local?'Edits are kept in this browser only. Use Copy all in Changes to send them.':n?'All changes saved. Tell Claude "apply my dialogue edits" to put them in the game.':'Click any line to rewrite it. Changes save by themselves.'}
+
+// ---- text fields
+const fit=(a)=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
+const fitAll=()=>document.querySelectorAll('#body textarea').forEach(fit);
+new ResizeObserver(()=>fitAll()).observe($('view'));
+function field(id,label){
+  const l=lines.get(id),w=el('div','fld'),a=el('textarea'),m=el('div','meta');a.rows=1;a.placeholder='Nothing is added';a.dataset.id=id;a.setAttribute('aria-label',label);a.value=now(id);a.readOnly=!ready;
+  const meta=()=>{w.classList.toggle('ed',edited(id));m.replaceChildren();
+    const lost=(l.tk||[]).filter((t)=>!a.value.includes('{'+t+'}')),odd=[...a.value.matchAll(/\{([^{}]*)\}/g)].map((x)=>x[1]).filter((t)=>!(l.tk||[]).includes(t));
+    if(odd.length)m.append(el('span','warn','The game can\'t fill in {'+odd[0]+'} here'));
+    if(lost.length)m.append(el('span','warn','Missing {'+lost.join('}, {')+'}, which the game fills in'));
+    const o=others(id);if(o)m.append(el('span','',o));
+    if(edited(id))m.append(btn('link','Restore the original',()=>{put('edits',id,null,0);a.value=l.v;sync(id,a);meta();fit(a)}))};
+  a.oninput=()=>{fit(a);put('edits',id,a.value===l.v?null:{v:a.value,base:l.v,at:new Date().toISOString()});sync(id,a);meta()};
+  a.onblur=()=>flush('edits/'+id);a._meta=meta;meta();w.append(a,m);return w}
+const cap=(t)=>t[0].toUpperCase()+t.slice(1);
+function others(id){const u=[...uses.get(id)||[]].map((x)=>byId.get(x)).filter((x)=>x!==cur);if(!u.length)return '';
+  const who=[...new Set(u.map((x)=>x.who))].filter((w)=>w!==cur.who).map((w)=>PEOPLE.find((p)=>p[0]===w)[1]);
+  if(who.length)return 'Also used for '+(who.length>3?who.length+' other characters':who.join(', '));
+  return 'Also used in '+(u.length>2?u.length+' other conversations':u.map((x)=>x.name).join(' and '))}
+function sync(id,from){document.querySelectorAll('[data-id="'+id+'"]').forEach((x)=>{if(x!==from){x.value=now(id);x._meta?.();if(x.tagName==='TEXTAREA')fit(x)}})}
+function text(vs,label,skip=[]){return vs.map((v)=>{const c=v.c.filter((x)=>!skip.includes(x)),d=el('div','t');if(c.length)d.append(el('span','if',cap(c.join(', '))));d.append(field(v.t,label));
+  for(const[k,p]of Object.entries(v.p||{})){const s=el('div','sub',el('b','','{'+k+'} becomes'));s.append(...text(p,label));d.append(s)}return d})}
+function face(k,name){const f=el('span','face'+(faces[k]?'':' mono'));f.setAttribute('aria-hidden','true');if(faces[k]){f.innerHTML=faces[k];const s=f.firstChild;s.removeAttribute('role');s.removeAttribute('aria-label')}else f.textContent=name[0];return f}
+function say(sp,vs,who,skip){const k=sp||who;if(k==='narrator')return el('div','say nar',el('span'),el('div','',el('div','who','Narration'),text(vs,'Narration',skip)));
+  const n=NAME[k]||k;return el('div','say',face(k,n),el('div','',el('div','who',n),text(vs,n+' says',skip)))}
+function chips(fx){const o=el('div','fx');for(const f of fx){const pre=(f.who?NAME[f.who]+': ':'')+(FX[f.k]||f.k),post=f.c.length?' ('+f.c.join(', ')+')':'';
+  if(!f.t){o.append(el('span','chip flag',(FLAG[f.k]?FLAG[f.k](f.f):pre+' '+f.f)+post));continue}
+  const l=lines.get(f.t),i=el('input'),c=el('label','chip fld',pre+post,i);i.type='number';i.step=1;i.dataset.id=f.t;i.readOnly=!ready;
+  const meta=()=>{const v=now(f.t),good=/tress|uspicion/.test(f.k)?v<0:v>0;c.classList.toggle('up',v!==0&&good);c.classList.toggle('down',v!==0&&!good);c.classList.toggle('ed',edited(f.t));c.title=edited(f.t)?'It was '+l.v:''};
+  i.value=now(f.t);i._meta=meta;i.oninput=()=>{const v=i.value===''||!Number.isFinite(+i.value)?null:+i.value;if(v===null)return;put('edits',f.t,v===l.v?null:{v,base:l.v,at:new Date().toISOString()});sync(f.t,i);meta()};i.onblur=()=>{i.value=now(f.t)};meta();o.append(c)}
+  return o}
+
+// ---- the tree
+function branch(list,s,where,skip=[]){const u=el('ul','tree');
+  for(const c of list){const li=el('li'),y=el('div','you');y.append(el('div','who','You reply'));const cc=(c.c||[]).filter((x)=>!skip.includes(x));
+    y.append(...text(c.label,'Your reply',skip));if(c.lock)y.append(el('div','sub',el('b','','Locked until the player has read this. The button says'),text(c.lock,'Locked reply')));
+    if(c.tone?.[0])y.append(el('div','fx',el('span','chip flag',TONE[c.tone[0]]+(c.tone[1]==='like'?', which they like':c.tone[1]==='dislike'?", which they don't like":''))));
+    if(c.fx.length)y.append(chips(c.fx));li.append(y);
+    if(c.resp?.length)li.append(say(c.rs,c.resp,s.who,cc));if(c.then)c.then.forEach((b)=>li.append(say(b.s,b.text,s.who)));
+    if(c.fu){li.append(say(c.fu.s,c.fu.text,s.who));li.append(branch(c.fu.choices,s,where+' > '+c.key))}
+    if(c.link){const t=byId.get(s.who+'-'+c.link);if(t)li.append(el('div','row',btn('link','Goes on to: '+t.name,()=>go(t.id))))}
+    u.append(li)}
+  for(const[id,r]of all('replies'))if(r.scene===s.id&&r.where===where)u.append(proposal(id,r));
+  const li=el('li');li.append(btn('','Add a reply',()=>{const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),r={scene:s.id,where,label:'',resp:'',note:'',at:new Date().toISOString()};put('replies',id,r);const p=proposal(id,r);li.before(p);p.querySelector('textarea').focus()}));if(!ready)li.firstChild.disabled=true;u.append(li);return u}
+function proposal(id,r){const li=el('li'),b=el('div','new');b.append(el('div','who','New reply, not in the game yet'));
+  for(const[k,n]of[['label','You say'],['resp','They answer'],['note','How they take it, or when it appears']]){const a=el('textarea');a.rows=1;a.id=id+k;a.value=r[k]||'';a.readOnly=!ready;a.oninput=()=>{fit(a);r={...r,[k]:a.value};put('replies',id,r)};a.onblur=()=>flush('replies/'+id);b.append(el('label','',n,a))}
+  b.append(el('div','row',btn('','Remove this reply',()=>{put('replies',id,null,0);li.remove()})));li.append(b);return li}
+function render(){const s=cur,b=$('body');b.replaceChildren();b.append(el('h2','',s.other?s.name+' (with '+NAME[s.other]+')':s.name),el('p','when',s.when||''));
+  s.parts.forEach((p,i)=>{if(p.name)b.append(el('h3','part',p.name));
+    if(p.title.length)b.append(el('div','say',el('span'),el('div','',el('div','who','Title shown in the game'),text(p.title,'Title'))));
+    for(const x of p.beats)b.append(...[x.s==='label'?el('div','say',el('span'),el('div','',x.where&&el('div','who',NAME[x.where]||x.where),text(x.text,x.where||'Wording'))):x.s2&&x.text.length>1?[say(x.s,x.text.slice(0,1),s.who),say(x.s2,x.text.slice(1),s.who)]:say(x.s,x.text,s.who)].flat());
+    if(p.choices.length)b.append(branch(p.choices,s,String(i)))});
+  const n=el('textarea');n.id='note';n.rows=2;n.readOnly=!ready;n.value=get('notes',s.id)?.v||'';n.oninput=()=>{fit(n);put('notes',s.id,n.value.trim()?{v:n.value,at:new Date().toISOString()}:null)};n.onblur=()=>flush('notes/'+s.id);
+  b.append(el('div','note',el('label','','Notes for Claude about this conversation, such as a reply to cut or a new branch',n)));fitAll()}
+
+// ---- lists
+const sceneCount=(s)=>{let n=0;for(const id of s.ids)if(edited(id))n++;for(const r of all('replies').values())if(r.scene===s.id)n++;return n+(get('notes',s.id)?1:0)};
+function people(){$('people').replaceChildren(...PEOPLE.map(([k,n])=>{const fk={palace:'emperor'}[k]||k,b=btn('','',()=>go(scenes.find((s)=>s.who===k).id));b.append(face(fk,n),n);b.dataset.k=k;return b}))}
+function nav(){const ns=$('nav'),pk=$('pick');ns.replaceChildren();pk.replaceChildren();let g=null,og;
+  for(const s of scenes.filter((x)=>x.who===cur.who)){if(s.group!==g){g=s.group;ns.append(el('h3','',g));og=el('optgroup');og.label=g;pk.append(og)}
+    const nm=s.other?s.name+' ('+NAME[s.other]+')':s.name,b=btn('','',()=>go(s.id));b.append(el('span','',nm));b.dataset.s=s.id;ns.append(b);const o=el('option','',nm);o.value=s.id;og.append(o)}
+  pk.value=cur.id}
+function counts(){if(!cur)return;const n=all('edits').size+all('replies').size+all('notes').size;$('chg').textContent=n?'Changes ('+n+')':'Changes';
+  document.querySelectorAll('#nav button').forEach((b)=>{const c=sceneCount(byId.get(b.dataset.s));b.querySelector('.dot')?.remove();if(c)b.append(el('span','dot',String(c)));b.setAttribute('aria-current',String(b.dataset.s===cur.id&&mode==='scene'))});
+  document.querySelectorAll('#people button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.k===cur.who)))}
+$('pick').onchange=()=>go($('pick').value);
+function go(id,line){const s=byId.get(id);if(!s)return;const same=cur&&cur.who===s.who&&$('nav').childElementCount;cur=s;mode='scene';if(!same)nav();$('pick').value=id;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);render();counts();
+  if(line){const t=document.querySelector('#body [data-id="'+line+'"]');if(t){t.scrollIntoView({block:'center'});t.classList.add('flash');t.focus({preventScroll:true})}}else if(scrollY>$('people').offsetTop)scrollTo(0,$('people').offsetTop)}
+const title=(s)=>(PEOPLE.find((p)=>p[0]===s.who)[1])+', '+s.name;
+const first=(id)=>scenes.find((s)=>s.ids.has(id));
+
+// ---- changes
+function changes(){mode='chg';const b=$('body');b.replaceChildren(el('h2','','Your changes'));const list=el('div','chgs'),plain=[];
+  for(const[id,e]of all('edits')){const l=lines.get(id),s=first(id);if(!l){list.append(el('article','',el('p','','This line is no longer in the game: '+e.v)));plain.push('Gone from the game\nWas: '+e.base+'\nNow: '+e.v);continue}
+    const a=el('article','',s&&btn('link',title(s),()=>go(s.id,id)),el('p','old',String(e.base)),el('p','',String(e.v)));a.append(btn('','Restore the original',()=>{put('edits',id,null,0);changes()}));list.append(a);plain.push((s?title(s):'')+' ['+id+']\nWas: '+e.base+'\nNow: '+e.v)}
+  for(const[id,r]of all('replies')){const s=byId.get(r.scene);if(!s)continue;list.append(el('article','',btn('link',title(s)+': new reply',()=>go(s.id)),el('p','','You: '+r.label),el('p','','Them: '+r.resp),r.note&&el('p','old',''),r.note&&el('p','','Note: '+r.note)));plain.push(title(s)+' ['+s.id+', '+r.where+'], new reply\nYou: '+r.label+'\nThem: '+r.resp+'\nNote: '+r.note)}
+  for(const[id,n]of all('notes')){const s=byId.get(id);if(!s)continue;list.append(el('article','',btn('link',title(s)+': note',()=>go(s.id)),el('p','',n.v)));plain.push(title(s)+' ['+id+'], note\n'+n.v)}
+  list.querySelectorAll('p.old').forEach((p)=>{if(!p.textContent)p.remove()});
+  if(!plain.length)b.append(el('p','when','Nothing changed yet. Open a conversation and click a line to rewrite it.'));
+  else{const c=btn('','Copy all',async()=>{try{await navigator.clipboard.writeText(plain.join('\n\n'));c.textContent='Copied'}catch{const t=el('textarea');t.value=plain.join('\n\n');c.replaceWith(t);fit(t);t.select()}});b.append(el('p','when','Saved here, not yet in the game. Tell Claude "apply my dialogue edits" when you are ready.'),el('div','row',c,btn('','Back to the conversation',()=>go(cur.id))))}
+  b.append(list);counts()}
+$('chg').onclick=()=>{$('q').value='';changes()};
+
+// ---- search
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(search,160)};
+function search(){const q=$('q').value.trim().toLowerCase();if(q.length<2){if(mode==='q')go(cur.id);return}mode='q';const b=$('body'),hits=[];
+  for(const l of lines.values()){if(l.num)continue;const v=now(l.id);if(v.toLowerCase().includes(q)){const s=first(l.id);if(s)hits.push([l,v,s])}}
+  b.replaceChildren(el('h2','',hits.length?hits.length+(hits.length===1?' line':' lines')+' with "'+$('q').value.trim()+'"':'No line has "'+$('q').value.trim()+'"'),el('p','when',hits.length>150?'Showing the first 150.':''));
+  for(const[l,v,s]of hits.slice(0,150)){const i=v.toLowerCase().indexOf(q),h=btn('hit','',()=>{$('q').value='';go(s.id,l.id)});h.append(el('small','',title(s)),v.slice(0,i),el('mark','',v.slice(i,i+q.length)),v.slice(i+q.length));b.append(h)}counts()}
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(byId.has(id)&&id!==cur?.id)go(id)});
+addEventListener('pagehide',()=>{for(const k of draft.keys())flush(k)});
+
+// ---- start
+const HOT='bc-drafts';
+async function start(kept){
+  try{const[a,b,c]=await Promise.all(['scenes.json','lines.json','faces.json'].map(async(f)=>{const r=await fetch(f);if(!r.ok)throw new Error(f+' '+r.status);return r.json()}));scenes=a;lines=new Map(b.map((l)=>[l.id,l]));faces=Object.fromEntries(c)}
+  catch(e){return status('The conversations did not load ('+e.message+'). Reload the page to try again.')}
+  for(const s of scenes){s.ids=new Set();(function w(o){if(Array.isArray(o))o.forEach(w);else if(o&&typeof o==='object'){if(typeof o.t==='string'&&lines.has(o.t))s.ids.add(o.t);for(const k in o)if(k!=='ids')w(o[k])}})(s);byId.set(s.id,s);for(const id of s.ids)(uses.get(id)||uses.set(id,new Set()).get(id)).add(s.id)}
+  for(const[k,v]of kept?.d||[])draft.set(k,v);
+  people();go(byId.has(location.hash.slice(1))?location.hash.slice(1):byId.has(kept?.s)?kept.s:'orc-first-win');status();
+  const open=()=>{if(ready)return;ready=true;document.querySelectorAll('#body textarea,#body input').forEach((x)=>x.readOnly=false);document.querySelectorAll('.tree button').forEach((x)=>x.disabled=false);for(const k of draft.keys())flush(k);refresh();status()};
+  const refresh=()=>{counts();const f=document.activeElement;if(mode==='chg')return changes();if(mode!=='scene')return;document.querySelectorAll('#body [data-id]').forEach((x)=>{if(x!==f&&!draft.has('edits/'+x.dataset.id)){x.value=now(x.dataset.id);x._meta?.();if(x.tagName==='TEXTAREA')fit(x)}});
+    if(!$('body').contains(f)){const y=scrollY;render();scrollTo(0,y)}};
+  db=window.claude?.use?await window.claude.use('db').catch(()=>null):null;
+  if(!db){local=true;try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const c in store)store[c]=new Map(o[c]||[])}catch{}return open()}
+  const got=new Set();setTimeout(()=>{if(!ready)status('Your saved edits are slow to open. Reload the page if this stays.')},10000);
+  for(const c in store)db.collection(c).onSnapshot((snap)=>{store[c]=new Map(snap.docs.map((d)=>[d.id,d.data()]));if(!snap.metadata?.fromCache||ready)got.add(c);if(got.size===3)ready?refresh():open();status()},(e)=>{status('Your saved edits did not open: '+(e?.message||e)+'. Reload the page to try again.')})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({d:[...draft],s:cur?.id}));
+hot?.ready?hot.ready((d)=>start(d||{})):start(hot?.data||{});
+}
+</script>
+</body>
+</html>
