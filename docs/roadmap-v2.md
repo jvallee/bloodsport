@@ -466,3 +466,12 @@ The bots never talk, so the conversation change is covered by `tests/v815-reacti
 - 13 need a condition in the code, a check against the card or scene that leads to them, or the designer's judgement.
 - 1 was dropped in review and 1 is no longer in the file.
 The review's 213 polish notes are not applied.
+
+### Unreleased: a career without the Core Companions
+
+A choice on the New career screen (`setup.noCompanions`); no number changed. `npm run check` (300 careers, cloud
+session): **24/24**, with the headline rates the same as 8.1.3's (first career 31%, full Legacy 43%, Long Road 25%, evil road +20).
+The gates play with companions. Without them, on the gates' own seeds (300 careful Seasons): careful wins **23% ±5**
+(68 of 300) against 31% ±5 with them. That is harder, but inside the 15–35% range the first-career gate allows.
+Reckless wins 3.5% (7 of 200) against 5%. Nothing replaces the two free fighters; a small Gold gift would be the lever
+if the designer wants the two to match.
