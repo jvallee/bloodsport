@@ -2,6 +2,10 @@
 
 What changed from version to version, newest first. Each frozen version can still be played at its own address. Rules and exact numbers are in `docs/fight-rules.md`; the reasons behind playtest changes are in `docs/playtest-N-changes.md`.
 
+## Unreleased
+
+- **Play without the Core Companions.** The New career screen has a new choice, on unless you untick it. With it off, the five Core Companions never appear in the Market, the steward doesn't remind you about free picks, and you build your house from ordinary recruits only. Nothing else changes, and the Emperor's Challenge always has them, so everyone plays the same career.
+
 ## 8.1.5 (2026-12-07): a wording pass, and the line after a reply fits what was said
 
 Built on 8.1.4. Saves load as they are (the save format stays **8**). No rules, numbers or dice change: 378 bot careers on 8.1.4's seeds play out the same on 8.1.5, with every dice stream, draw count and number equal week by week; the saves differ only in their text.

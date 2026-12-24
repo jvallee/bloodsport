@@ -60,6 +60,7 @@ export function createRun(seed = randomSeed(), setup = {}) {
       unlocks: [...(setup.unlocks ?? [])],
       legends: [...(setup.legends ?? [])],
       colour: setup.colour ?? null,
+      ...(setup.noCompanions ? { noCompanions: true } : {}),
       ...(Array.isArray(setup.companions) && setup.companions.length ? { companions: structuredClone(setup.companions) } : {}),
     },
     gold: ECONOMY.startGold + (setup.short ? SHORT.startGold : 0),

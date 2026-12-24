@@ -364,7 +364,7 @@ function render() {
   else body = ludusTab(run, oddsFor, mobilePane);
   checkScene();
   const guide = guideStep();
-  const modal = loadFailed ? loadFailedModal(loadFailed) : careersOpen ? careersModal(careers, careerId) : draftWarn ? draftModal(draftWarn) : freeFightWarn ? freeFightModal(freeFightWarn) : overtrainWarn ? overtrainModal(overtrainWarn) : setupChoice ? setupModal(legacy, setupChoice) : talkUi ? talkModal(run, talkUi) : scene ? dialogueModal(scene.id, sceneBeats(), scene.beat) : eventResult ? resultModal(eventResult.title, eventResult.lines) : showHelp ? helpModal(helpTab) : tutorialCard(tutorialStep());
+  const modal = loadFailed ? loadFailedModal(loadFailed) : careersOpen ? careersModal(careers, careerId) : draftWarn ? draftModal(draftWarn) : freeFightWarn ? freeFightModal(freeFightWarn) : overtrainWarn ? overtrainModal(overtrainWarn) : setupChoice ? setupModal(legacy, setupChoice) : talkUi ? talkModal(run, talkUi) : scene ? dialogueModal(scene.id, sceneBeats(), scene.beat) : eventResult ? resultModal(eventResult.title, eventResult.lines) : showHelp ? helpModal(helpTab, { companions: !run.setup?.noCompanions }) : tutorialCard(tutorialStep());
   // Notifications: this week's results (newest first), one page at a time. (The steward's tips open as a dialogue.)
   const notices = [...resultNotes.map((r, i) => resultNotice(r, i)), ...stewardNotes.map(stewardNote), ...achieved.map(achievementNotice), ...[...summaries].reverse().map(summaryBanner)].filter(Boolean);
   noticePage = Math.min(noticePage, Math.max(0, notices.length - 1));
@@ -607,7 +607,8 @@ const actions = {
     const heat = Number(document.querySelector('input[name=heat]:checked')?.value ?? 0);
     const colour = document.querySelector('input[name=colour]:checked')?.value ?? null;
     const short = document.querySelector('input[name=length]:checked')?.value === 'short';
-    newRun(null, careerSetup(legacy, { patron, heat, short, colour }), { opening: false });
+    const companions = document.querySelector('input[name=companions]')?.checked ?? true;
+    newRun(null, careerSetup(legacy, { patron, heat, short, colour, companions }), { opening: false });
   },
   'daily-challenge': () => {
     if (!roomForCareer()) return;

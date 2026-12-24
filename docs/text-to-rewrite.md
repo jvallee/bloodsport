@@ -1,6 +1,6 @@
 # Text to rewrite in your voice
 
-Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-12-07, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
+Every piece of story text in the game, with the file and line where it lives (click to open). Generated from the code on 2026-12-24, so line numbers match the current `main`. After code changes, `npm run text-index` moves every link to its text's new line and lists any text it can't find.
 
 **How to edit**
 - **Keep anything in `${...}` or `{f}`-style braces exactly as it is.** Those are filled in by the game:
@@ -267,9 +267,9 @@ End-screen titles and closing lines:
 | Where | Text |
 |---|---|
 | [src/run/tournaments.js:1080](../src/run/tournaments.js#L1080) | 'You won the Grand Tournament. The Emperor names you Master of the Games.' |
-| [src/run/helpers.js:424](../src/run/helpers.js#L424) | `The Emperor's Favour is gone. You are executed in ${formatDate(run.week)}.` |
+| [src/run/helpers.js:426](../src/run/helpers.js#L426) | `The Emperor's Favour is gone. You are executed in ${formatDate(run.week)}.` |
 | [src/run/unrest.js:160](../src/run/unrest.js#L160) | 'Killed in a gladiator revolt.' |
-| [src/run/helpers.js:431](../src/run/helpers.js#L431) | 'No fighters left and not enough Gold to buy one. Your house falls.' |
+| [src/run/helpers.js:433](../src/run/helpers.js#L433) | 'No fighters left and not enough Gold to buy one. Your house falls.' |
 | Where | Text |
 |---|---|
 
@@ -464,7 +464,7 @@ These are templates: keep the `${...}` parts. A line with several variants picks
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:1274](../src/ui/views.js#L1274) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
+| [src/ui/views.js:1276](../src/ui/views.js#L1276) | The crowd waits${esc(m.opp)}'s fate${esc(f?.name ?? 'Your fighter')} beat ${esc(m.opp)}. ${blood ? '👎 The crowd roars for blood!' : '👍 The crowd chants for mercy.'} |
 | Where | Text |
 |---|---|
 | [src/ui/fightView.js:41](../src/ui/fightView.js#L41) | const SUSPENSE = 1; // the pause ("Steel meets steel…") before the round's winner is announced |
@@ -484,26 +484,26 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 
 | Where | Text |
 |---|---|
-| [src/run/weekly.js:114](../src/run/weekly.js#L114) | `You take charge of a bottom-tier Ludus in ${arenaName(1)}.` |
-| [src/run/roster.js:403](../src/run/roster.js#L403) | `${fighter.name} joins the Ludus.` |
-| [src/run/roster.js:423](../src/run/roster.js#L423) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
-| [src/run/helpers.js:369](../src/run/helpers.js#L369) | `${f.name} leaves the Medbay fully healed.`, 'good' |
-| [src/run/weekly.js:250](../src/run/weekly.js#L250) | `${f.name} is overtrained (Stress ${f.stress}). Rest them before a fight.`, 'warn' |
-| [src/run/weekly.js:253](../src/run/weekly.js#L253) | `${f.name} is mutinous and refuses to fight.`, 'bad' |
+| [src/run/weekly.js:115](../src/run/weekly.js#L115) | `You take charge of a bottom-tier Ludus in ${arenaName(1)}.` |
+| [src/run/roster.js:405](../src/run/roster.js#L405) | `${fighter.name} joins the Ludus.` |
+| [src/run/roster.js:425](../src/run/roster.js#L425) | `${f.name} is released from the Ludus. Their gear and decor return to the storeroom.` |
+| [src/run/helpers.js:371](../src/run/helpers.js#L371) | `${f.name} leaves the Medbay fully healed.`, 'good' |
+| [src/run/weekly.js:251](../src/run/weekly.js#L251) | `${f.name} is overtrained (Stress ${f.stress}). Rest them before a fight.`, 'warn' |
+| [src/run/weekly.js:254](../src/run/weekly.js#L254) | `${f.name} is mutinous and refuses to fight.`, 'bad' |
 | [src/run/unrest.js:90](../src/run/unrest.js#L90) | `The barracks seethe: unrest ${run.unrest}/${UNREST.threshold}. Calm your Mutinous fighters, or the chains will break.`, 'bad' (7.3) |
-| [src/run/weekly.js:285](../src/run/weekly.js#L285) | 'The stranger in the Medbay slipped away before dawn.', 'event'); } |
-| [src/run/weekly.js:286](../src/run/weekly.js#L286) | `The Emperor's tribute of ${tributeDue(run)} Gold is due at the start of winter.`, 'warn' |
-| [src/run/weekly.js:297](../src/run/weekly.js#L297) | `Tournament week in ${unlockedTiers(run).length > 1 ? `${unlockedTiers(run).length} arenas` : arenaName(run.topTier)}.`, 'event' |
-| [src/run/weekly.js:366](../src/run/weekly.js#L366) | `You pay the Emperor's tribute early: ${due} Gold.`, 'event' |
-| [src/run/weekly.js:375](../src/run/weekly.js#L375) | `The year-end purse: your house finished #${rank + 1} of ${run.houses.length + 1} in Glory${purse ? ` and is paid ${purse} Gold` : ', and is paid nothing'}.`, purse ? 'good' : 'warn' |
-| [src/run/weekly.js:383](../src/run/weekly.js#L383) | 'The Emperor\'s collectors find your tribute already paid.', 'event' |
-| [src/run/weekly.js:387](../src/run/weekly.js#L387) | `You pay the Emperor's tribute: ${due} Gold.`, 'event' |
-| [src/run/weekly.js:390](../src/run/weekly.js#L390) | `You can't pay the ${due} Gold tribute. The Emperor takes what you have, and remembers.`, 'bad' |
-| [src/run/helpers.js:414](../src/run/helpers.js#L414) | `Imperial Favour ${delta > 0 ? '+' : ''}${delta} (${why}): now ${run.favor}.`, delta > 0 ? 'good' : 'bad' |
-| [src/run/helpers.js:325](../src/run/helpers.js#L325) | `${f.name} reaches level ${f.level}! Choose a perk.`, 'event' |
-| [src/run/roster.js:1251](../src/run/roster.js#L1251) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
-| [src/run/roster.js:1364](../src/run/roster.js#L1364) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
-| [src/run/roster.js:1390](../src/run/roster.js#L1390) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
+| [src/run/weekly.js:286](../src/run/weekly.js#L286) | 'The stranger in the Medbay slipped away before dawn.', 'event'); } |
+| [src/run/weekly.js:287](../src/run/weekly.js#L287) | `The Emperor's tribute of ${tributeDue(run)} Gold is due at the start of winter.`, 'warn' |
+| [src/run/weekly.js:298](../src/run/weekly.js#L298) | `Tournament week in ${unlockedTiers(run).length > 1 ? `${unlockedTiers(run).length} arenas` : arenaName(run.topTier)}.`, 'event' |
+| [src/run/weekly.js:367](../src/run/weekly.js#L367) | `You pay the Emperor's tribute early: ${due} Gold.`, 'event' |
+| [src/run/weekly.js:376](../src/run/weekly.js#L376) | `The year-end purse: your house finished #${rank + 1} of ${run.houses.length + 1} in Glory${purse ? ` and is paid ${purse} Gold` : ', and is paid nothing'}.`, purse ? 'good' : 'warn' |
+| [src/run/weekly.js:384](../src/run/weekly.js#L384) | 'The Emperor\'s collectors find your tribute already paid.', 'event' |
+| [src/run/weekly.js:388](../src/run/weekly.js#L388) | `You pay the Emperor's tribute: ${due} Gold.`, 'event' |
+| [src/run/weekly.js:391](../src/run/weekly.js#L391) | `You can't pay the ${due} Gold tribute. The Emperor takes what you have, and remembers.`, 'bad' |
+| [src/run/helpers.js:416](../src/run/helpers.js#L416) | `Imperial Favour ${delta > 0 ? '+' : ''}${delta} (${why}): now ${run.favor}.`, delta > 0 ? 'good' : 'bad' |
+| [src/run/helpers.js:327](../src/run/helpers.js#L327) | `${f.name} reaches level ${f.level}! Choose a perk.`, 'event' |
+| [src/run/roster.js:1253](../src/run/roster.js#L1253) | `Sold a ${GEAR[key].name} for ${sellPrice(key)} Gold.` |
+| [src/run/roster.js:1366](../src/run/roster.js#L1366) | `${f.name} wakes with a ${AUGMENTS[key].name}. The crowd mutters about machines.`, 'event' |
+| [src/run/roster.js:1392](../src/run/roster.js#L1392) | `${f.name} retires to the Hall of Champions. +${RETIRE.prestige} Prestige, and the roster takes heart.`, 'good' |
 | [src/run/tournaments.js:400](../src/run/tournaments.js#L400) | `You skip ${bout.name}: +${ECONOMY.skipGold} Gold, and the roster rests.` |
 | [src/run/tournaments.js:938](../src/run/tournaments.js#L938) | `${fighter.name} has ${fighter.kills} kills and earns the mark ${summary.mark}: ${marks.at(-1).desc}`, 'event' |
 | [src/run/tournaments.js:528](../src/run/tournaments.js#L528) | `The crowd boos ${fighter.name}, a champion of this arena picking on its newcomers.`, 'warn' |
@@ -511,7 +511,7 @@ Lines the house steward writes each week. The plot's lines are in section 4.
 | [src/run/tournaments.js:752](../src/run/tournaments.js#L752) | `${fighter.name} claims a ${GEAR[summary.loot].name} from the defeated ${opp.name}.`, 'good' |
 | [src/run/tournaments.js:666](../src/run/tournaments.js#L666) | `${fighter.name} is scarred: ${SCARS[id].name} against ${vs} fighters.`, 'warn' |
 | [src/run/tournaments.js:679](../src/run/tournaments.js#L679) | `${fighter.name} died in ${bout.name}. The house mourns; their gear returns to the storeroom.`, 'bad' |
-| [src/run/helpers.js:361](../src/run/helpers.js#L361) | `House Prestige level ${run.prestigeLevel}! New buildings and room plots unlocked.`, 'event' |
+| [src/run/helpers.js:363](../src/run/helpers.js#L363) | `House Prestige level ${run.prestigeLevel}! New buildings and room plots unlocked.`, 'event' |
 | [src/run/tournaments.js:836](../src/run/tournaments.js#L836) | `${fighter.name} wins the ${round} of ${bout.name}. On to the ${next}.`, 'good' |
 | [src/run/tournaments.js:882](../src/run/tournaments.js#L882) | `Overnight, every chalk mark on your doors is washed away.`, 'warn' |
 | [src/run/tournaments.js:932](../src/run/tournaments.js#L932) | `Thumbs down: ${fighter.name} finishes ${opp}.`, 'warn' |
@@ -718,10 +718,10 @@ Every line below is a first draft. The rows show the code around the words; chan
 | [src/data.js:279](../src/data.js#L279) | revenant: { name: 'Revenant', basePower: 5, traits: ['deathless', 'graveChill', 'cinderHeart'], exotic: true }, |
 | [src/data.js:504](../src/data.js#L504) | vulcan: { unique: true, name: 'Unnatural Temple of Vulcan', dept: 'medical', icon: 'forge', cost: [10, 16], req: [2, 3], per: [4, 12], effect: (n) => `Raises a fighter killed in the arena as a Revenant, up to ${n} weeks after their death`, extra: (lv) => (lv >= 2 ? 'Revenants come back with all their strength' : 'Revenants come back with 1 less Power') }, |
 | [src/codex.js:40](../src/codex.js#L40) | 'kind:revenant': 'A gladiator denied the quiet of Hades and carried to the Unnatural Temple of Vulcan. The smith-god\'s priests rebuild them in brass and stitched flesh. They remember every fight, and feel nothing at all.', |
-| [src/run/roster.js:1001](../src/run/roster.js#L1001) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
-| [src/run/roster.js:1002](../src/run/roster.js#L1002) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
-| [src/ui/views.js:1067](../src/ui/views.js#L1067) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
-| [src/ui/views.js:1068](../src/ui/views.js#L1068) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
+| [src/run/roster.js:1003](../src/run/roster.js#L1003) | `Raised from the dead in the Unnatural Temple of Vulcan, ${run.week - body.diedWeek} week${run.week - body.diedWeek === 1 ? '' : 's'} after falling. ${TRAITS[f.kindTrait].name}.` |
+| [src/run/roster.js:1004](../src/run/roster.js#L1004) | `The priests of Vulcan work through the night. ${f.name} walks out of the forge: a Revenant, brass where the wounds were${lost ? `, and a little weaker (${lost} Power)` : ''}.`, 'event' |
+| [src/ui/views.js:1069](../src/ui/views.js#L1069) | : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p> |
+| [src/ui/views.js:1070](../src/ui/views.js#L1070) | ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${effectAt('vulcan', vulcanLv) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary small')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`; |
 
 **The rebel's confession** (5.3.0, src/dialogue.js `rebelScene`: the first political prisoner tells you about the rising; what they've heard depends on your record)
 
@@ -882,7 +882,7 @@ Every line below is a first draft. The rows show the code around the words; chan
 
 | Where | Text |
 |---|---|
-| [src/ui/views.js:893](../src/ui/views.js#L893) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
+| [src/ui/views.js:895](../src/ui/views.js#L895) | If nobody from your house fights here this week, the tournament goes ahead without you and the arena moves on. |
 
 ## 14. New in version 6 (first drafts, PLACEHOLDER)
 
@@ -957,10 +957,10 @@ Version 6's new words. Rules text (numbers) must stay accurate; names and flavou
 | [src/data.js:368](../src/data.js#L368) | Spiky Bed: No comfort at all; shapes a Melancholic temper. A win taken with even one wound makes them Battle-Hardened (usually it takes two). |
 | [src/data.js:369](../src/data.js#L369) | Skull Rack: A little comfort; shapes a Choleric temper. A severe wound scars them Enraged, never Afeared. |
 | [src/data.js:373](../src/data.js#L373) | Wine Amphora: Plenty of comfort; shapes a Sanguine temper. The crowd warms to them: each fight starts with +5 Hype. |
-| [src/run/roster.js:636](../src/run/roster.js#L636) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
-| [src/run/roster.js:637](../src/run/roster.js#L637) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
-| [src/run/roster.js:647](../src/run/roster.js#L647) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
-| [src/run/roster.js:649](../src/run/roster.js#L649) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
+| [src/run/roster.js:638](../src/run/roster.js#L638) | Story: `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} changed their temper: now ${name}.` |
+| [src/run/roster.js:639](../src/run/roster.js#L639) | `${HUMOUR_DRIFT.weeks} weeks with the ${DECOR[dom.item].name} have changed ${f.name}. The others notice it first: ${f.name} is ${name} now.`, 'event' |
+| [src/run/roster.js:649](../src/run/roster.js#L649) | `${f.name} spends the rest day raking the Rock Garden, and comes back quieter${bonusXp ? ' (Enclave Stillness: +2 XP and Round-1 focus)' : ''}.`, 'good' |
+| [src/run/roster.js:651](../src/run/roster.js#L651) | `${f.name} sits with their fear of ${sc.vs} fighters` … `Meditated on their fear of ${sc.vs} fighters, and let it go.` |
 | [src/run/tournaments.js:654](../src/run/tournaments.js#L654) | Story: 'Won wounded, then slept the night on spikes, and woke Battle-Hardened.' |
 | [src/ui/views.js](../src/ui/views.js) `temperNote`, `temperLine` | "Already Choleric: keeps them so." / "Would make them … after 4 weeks as the room's main Temperament piece (2/4 so far)." / "Temper: …. Turning …: 2/4 weeks." / "Temperament tied: no piece leads, so their temper holds." |
 | [src/ui/components.js](../src/ui/components.js) `fighterCard` | The drift chip "→ 🌙 2/4" and its tooltip "Their room is changing their temper: …". |
@@ -1249,7 +1249,7 @@ Lines added in 8.0.1, each block marked `// 8.0.1 PLACEHOLDER` in the code. The 
 | [src/dialogueTrees.js:3780](../src/dialogueTrees.js#L3780) | // 8.0.1 PLACEHOLDER: auxiliaries answer for their kind. These lines assert nothing beyond the kind backstories in |
 | [src/dialogueTrees.js:3833](../src/dialogueTrees.js#L3833) | // 8.0.1 PLACEHOLDER: two more greetings per companion, chosen from state this scene already reads (no RNG). Low |
 | [src/dialogueTrees.js:3888](../src/dialogueTrees.js#L3888) | // 8.0.1 PLACEHOLDER: a greeting for each kind of auxiliary (the generic lines stay as the last fallback). |
-| [src/ui/views.js:409](../src/ui/views.js#L409) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
+| [src/ui/views.js:411](../src/ui/views.js#L411) | // 8.0.1 PLACEHOLDER wording: the steward's warning before Week 0 closes with a free Core Companion draft unused. |
 
 ## 25. New in 8.1: conversations (first drafts by Claude, PLACEHOLDER)
 
@@ -1328,18 +1328,18 @@ A Mutinous fighter now takes one more fight before refusing, and fame expects ha
 
 | Where | Text |
 |---|---|
-| [src/run/roster.js:534](../src/run/roster.js#L534) | // 8.1.3: a Mutinous fighter will take one fight to win their way back (PLACEHOLDER text). |
-| [src/run/weekly.js:252](../src/run/weekly.js#L252) | .name} is mutinous. They will take one more fight to earn back their pride, then refuse.`, 'bad'); // PLACEHOLDER (8.1.3) |
+| [src/run/roster.js:536](../src/run/roster.js#L536) | // 8.1.3: a Mutinous fighter will take one fight to win their way back (PLACEHOLDER text). |
+| [src/run/weekly.js:253](../src/run/weekly.js#L253) | .name} is mutinous. They will take one more fight to earn back their pride, then refuse.`, 'bad'); // PLACEHOLDER (8.1.3) |
 | [src/hints.js:51](../src/hints.js#L51) | // 8.1.3 PLACEHOLDER: a Mutinous fighter takes one more fight before refusing. |
 | [src/tutorial.js:304](../src/tutorial.js#L304) | // 8.1.3 PLACEHOLDER: one more fight before refusing. |
 | [src/codex.js:89](../src/codex.js#L89) | // 8.1.3 PLACEHOLDER: one more fight before refusing; fame expects less in winter. |
 | [src/ui/components.js:197](../src/ui/components.js#L197) | unteered == null ? 'Mutinous: one more fight, then refuses' : 'Mutinous: refuses to fight'] : f.morale < MORALE.restless ? ['restless', "Discontented: won't tra |
-| [src/ui/views.js:1136](../src/ui/views.js#L1136) | <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b> |
-| [src/ui/views.js:709](../src/ui/views.js#L709) | pects}${winter ? ' (halved in winter, with no tournaments to answer it)' : ''}.</li></ul>`; // 8.1.3 PLACEHOLDER: winter |
+| [src/ui/views.js:1138](../src/ui/views.js#L1138) | <li><b>Keep the barracks calm.</b> A <b>Mutinous</b> fighter (Morale under 20) takes one more fight, then refuses, and stirs <b>unrest</b> |
+| [src/ui/views.js:711](../src/ui/views.js#L711) | pects}${winter ? ' (halved in winter, with no tournaments to answer it)' : ''}.</li></ul>`; // 8.1.3 PLACEHOLDER: winter |
 | [src/explain.js:79](../src/explain.js#L79) | ? `A loss here ends the career: you have ${run.favor} Favour and losing to the Boss costs ${loss}.${again}` |
 | [src/explain.js:80](../src/explain.js#L80) | : `You have ${run.favor} Favour; losing to the Boss leaves ${after}${next ? ', and one more loss after that ends the career' : ''}.${again}`; |
-| [src/ui/views.js:824](../src/ui/views.js#L824) | const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : ''; |
-| [src/main.js:903](../src/main.js#L903) | if (risks.includes('favor')) lines.push('A loss here ends the career: the Emperor\'s Favour would reach 0.'); |
+| [src/ui/views.js:826](../src/ui/views.js#L826) | const note = risks.includes('death') ? ' · ☠ risky' : risks.length ? ' · ⚖ career at stake' : ''; |
+| [src/main.js:904](../src/main.js#L904) | if (risks.includes('favor')) lines.push('A loss here ends the career: the Emperor\'s Favour would reach 0.'); |
 
 ## 29. New in 8.1.5: how a reply landed (first draft, PLACEHOLDER)
 
@@ -1348,3 +1348,13 @@ After a welcome question and an unwelcome reply, the line under the answer says 
 | Where | Text |
 |---|---|
 | [src/dialogueTrees.js:3655](../src/dialogueTrees.js#L3655) | const asked = feelingScore(opts.before) > 0 ? 'was glad to be asked, but ' : ''; // 8.1.5 PLACEHOLDER |
+
+## 30. New: playing without the Core Companions (first drafts, PLACEHOLDER)
+
+The choice on the New career screen, and what replaces the free-draft lines when it is off.
+
+| Where | Text |
+|---|---|
+| [src/ui/views.js:259](../src/ui/views.js#L259) | <b>Play with the Core Companions</b> <small>Five named fighters with their own stories and requests: two join free, the rest for Gold. Untick to build your house from ordinary recruits only.</small> |
+| [src/tutorial.js:59](../src/tutorial.js#L59) | 'Recruit one in the Market.' |
+| [src/run/roster.js:312](../src/run/roster.js#L312) | This career is played without Core Companions. |

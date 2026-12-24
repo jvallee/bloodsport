@@ -6,7 +6,7 @@ export {
   createFighter, decorComfortOf, decorCalm, decorCount, dislikedDecorItems, dislikedDecorPenaltyOf, keepsakeComfortOf,
   trainStress, netTrainStress, effectiveSpeed, effectivePower, powerParts, championTitle, isChampionOf, crownChampion,
   bossLossFavor, hasDecree, hasUnlock, heatDecrees, hasPolicy, unlockedTiers, isGrand,
-  circuitInfo, arenaName, isShort, trainGain, marketPrice, liaisonOffer, recruitPrice,
+  circuitInfo, arenaName, isShort, companionsOn, trainGain, marketPrice, liaisonOffer, recruitPrice,
   cheapestRecruitPrice, cleanName, winsOf, foughtThisWeek, xpFor,
   activeModalOrPendingBlocker, isInActiveBracket, bracketLockReason, lockedIntoBracket, nextStage, addPrestige,
   clearHealedMedbay, removeFighter, queueMilestone, pruneFighterDialogue,

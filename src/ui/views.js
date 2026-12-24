@@ -12,7 +12,7 @@ import {
   buyGearBlocker, equipBlocker, unequipBlocker, unequipAllBlocker, sellGearBlocker, sellPrice, decorCount, eventNames, eventChoiceBlocker, standings, houseOf, augmentBlocker, augmentPrice, retireBlocker, upcomingBouts, hasBracket, bracketOf, bracketRound, withdrawBlocker, opponentFor, tributeDue, tributePaid, payTributeBlocker, moraleTarget, GRAND_TIER, bossLossFavor, effectivePower, effectiveSpeed, fightPowers, recruitPrice, decorComfortOf, demandMet, activePolicies, hostPrice, hostBlocker, enactBlocker, prayPrice, prayBlocker, exhibitionBlocker, summonsBlocker, refuseSummonsBlocker, ritePrice, riteBlocker, stewardPlanBlocker, fortuneBlocker, rerollBlocker, rerollPrice,
   buyItemBlocker, raisable, reanimatePrice, reanimateBlocker, spareFavor, spareFavorWhy, owedLeft, winsOf, purseGold, stewardTask, stewardRewardText, risingProgress,
   trainGain, renameBlocker, dominantTemperament, espState, canNarrow, investigateBlocker, opTarget, opChance, covertOpBlocker,
-  recruitedCompanionIds, getCompanionPool, companionPrice, companionBlocker,
+  companionsOn, recruitedCompanionIds, getCompanionPool, companionPrice, companionBlocker,
   retunePrice, retuneBlocker, respecPrice, respecPerkBlocker, bracketLegOptions, demandSender, demandFromEmperor,
   hadesPrice, reviveHadesPrice, hadesKeepWeeks, hadesRaisable, reviveHadesBlocker, restoreRevenantPrice, restoreRevenantBlocker, vulcanKeepWeeks,
   debtPenaltyFor, favorWritGold, favorLoanPrincipal, borrowFavorBlocker, payFavorDebtBlocker,
@@ -255,6 +255,8 @@ export function setupModal(legacy, choice) {
     <label class="opt"><input type="radio" name="length" value="full" ${choice.short === false ? 'checked' : ''}> <b>The Long Road</b> <small>Each arena: Tournament 1 → Tournament 2 → Boss. A few hours.</small></label>
     <div class="daily"><b>⚜ The Emperor's Challenge</b>${streak ? ` <span class="chip streak">🔥 ${streak}-day streak</span>` : ''} <small>Today's short career: the same seed for everyone today, with no patron, Heat or Legacy unlocks.${legacy.daily?.[today()] ? ` Your best today: <b>${esc(legacy.daily[today()])}</b>.` : ''}</small>
       <button class="btn small" data-action="daily-challenge">Take today's challenge</button></div>
+    <div class="label">Core Companions</div>
+    <label class="opt"><input type="checkbox" name="companions" ${choice.companions === false ? '' : 'checked'}> <b>Play with the Core Companions</b> <small>Five named fighters with their own stories and requests: two join free, the rest for Gold. Untick to build your house from ordinary recruits only.</small></label>
     <div class="label">Patron</div>${patronList}
     <div class="label">Heat</div>${heat}
     ${colourList}
@@ -1064,7 +1066,7 @@ export function marketTab(run) {
   const vulcanBonus = vulcanLv >= 2 ? (COMPANIONS.vulcanLv2BonusWeeks ?? COMPANIONS.vulcanBonusWeeks) : COMPANIONS.vulcanBonusWeeks;
   const vulcan = !vulcanLv
     ? `<p class="sub">Build the Unnatural Temple of Vulcan${run.prestigeLevel >= 2 ? ' in the Estate' : ' (House level 2)'} to raise fighters killed in the arena as Revenants.</p>`
-    : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death (up to ${effectAt('vulcan', vulcanLv) + vulcanBonus} weeks for Core Companions), for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p>
+    : `<p class="sub">The priests can raise a fighter killed in the arena up to ${effectAt('vulcan', vulcanLv)} weeks after their death${companionsOn(run) ? ` (up to ${effectAt('vulcan', vulcanLv) + vulcanBonus} weeks for Core Companions)` : ''}, for ${reanimatePrice(run)} Gold. A Revenant keeps their class, level, perks and titles${vulcanLv >= 2 ? '' : ', but comes back with 1 less Power'}. They feel nothing: their Morale settles at ${REANIMATE.morale}, never Inspired and never Discontented.</p>
       ${bodies.length ? `<div class="cards two">${bodies.map((f) => fighterCard(f, { stress: false, tag: `Fell ${run.week - f.diedWeek} week${run.week - f.diedWeek === 1 ? '' : 's'} ago · keeps ${vulcanKeepWeeks(run, f) - (run.week - f.diedWeek)} more`, actions: `<div class="actions">${button(`Raise as a Revenant · ${reanimatePrice(run)} Gold`, 'reanimate', { id: f.id }, reanimateBlocker(run, f.id), 'btn primary btn-block')}</div>` })).join('')}</div>` : '<p class="sub">No bodies to raise. The Temple waits.</p>'}`;
   const offers = run.liaisonOffers ?? [];
   const liaison = offers.length
@@ -1111,7 +1113,7 @@ export function marketTab(run) {
 // ---------- Help ----------
 
 // How to play: the short list ('play'), or the intro's pages on winning, losing, and Power and Speed ('rules', 7.8).
-export function helpModal(tab = 'play') {
+export function helpModal(tab = 'play', { companions = true } = {}) {
   const tabs = [['play', 'How to play'], ['rules', 'The rules in brief']].map(([k, label]) => `<button class="seg${tab === k ? ' on' : ''}" role="tab" aria-selected="${tab === k}" data-action="help-tab" data-tab="${k}">${label}</button>`).join('');
   if (tab === 'rules') {
     return `<div class="modal" role="dialog" aria-modal="true" aria-label="How to play"><div class="modal-body">
@@ -1125,7 +1127,7 @@ export function helpModal(tab = 'play') {
     <div class="segs help-tabs" role="tablist">${tabs}</div>
     <h2>How to play</h2>
     <ol>
-      <li><b>Recruit</b> gladiators in the Market (and draft up to two Core Companions for free).</li>
+      <li><b>Recruit</b> gladiators in the Market${companions ? ' (and draft up to two Core Companions for free)' : ''}.</li>
       <li><b>Give each a weekly job</b>: train Power or Speed, rest, or heal in the Medbay. Training builds Stress; at 50+ Stress a fighter is overtrained.</li>
       <li><b>End the week.</b> The last week of each month is a tournament. Every arena you've reached holds a bout; send one fighter to each, after checking the odds.</li>
       <li><b>Fight</b> best-of-3 rounds. Between rounds you can capitulate to save a badly hurt fighter.</li>

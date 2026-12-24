@@ -1,5 +1,5 @@
 // Text interface to a Blood and Circus career: drives the pure modules in src/ with no DOM, one command per line.
-// Usage: node scripts/play-text.js [--seed N] [--long] [--legacy] [--heat N] [--patron ID] [--daily YYYY-MM-DD] [--last N] < commands.txt
+// Usage: node scripts/play-text.js [--seed N] [--long] [--legacy] [--heat N] [--patron ID] [--no-companions] [--daily YYYY-MM-DD] [--last N] < commands.txt
 //   A season by default (Tournament → Boss in each arena); --long: the Long Road. --daily DAY: that day's Emperor's Challenge.
 //   --legacy: every Legacy unlock (the relics, legends, the Oracle, the fourth Fortune card); --heat N: Heat 1–5; --patron ID.
 //   --seed N  career seed (default 1). Careers replay exactly, so a player can append commands and re-run.
@@ -1165,7 +1165,7 @@ async function main() {
     { seed: 1, id: 'h1', name: 'Gaius the Elder', kind: 'human', cls: 'retiarius', humor: 'phlegmatic', titles: ['Champion of the Bronze Arena'], kills: 3, renown: 9, wins: 14 },
     { seed: 2, id: 'h2', name: 'Velia Ironhand', kind: 'orc', cls: 'cestus', humor: 'choleric', titles: ['Champion of the Dirt Pits', 'Champion of the Silver Coliseum'], kills: 6, renown: 12, wins: 19 },
   ];
-  const setup = { short: !argv.includes('--long'), heat: opt('--heat', 0), patron: str('--patron'), ...(argv.includes('--legacy') ? { unlocks: ALL_UNLOCKS, legends: hall } : {}) };
+  const setup = { short: !argv.includes('--long'), heat: opt('--heat', 0), patron: str('--patron'), ...(argv.includes('--no-companions') ? { noCompanions: true } : {}), ...(argv.includes('--legacy') ? { unlocks: ALL_UNLOCKS, legends: hall } : {}) };
   const session = day ? createSession(dailySeed(day), { setup: dailySetup(day) }) : createSession(opt('--seed', 1), { setup });
   const last = opt('--last', Infinity);
   const lines = [];

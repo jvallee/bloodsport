@@ -21,7 +21,7 @@ import {
   isTraining, jobCount, monthOf, talk, assertOk, decorComfortOf, dislikedDecorItems, trainStress, netTrainStress, effectivePower,
   arenaName, trainGain, hasPolicy, tierMarketPower, liaisonOffer, recruitPrice, cleanName, winsOf,
   foughtThisWeek, perkOffer, gainXp, idleBlocker, isInActiveBracket, addPrestige, clearHealedMedbay,
-  removeFighter, changeFavor, queueMilestone, CORE_COMPANIONS, LORE_KEEPSAKES, createDialogueState, ensureDialogueState, evaluateKeepsake,
+  companionsOn, removeFighter, changeFavor, queueMilestone, CORE_COMPANIONS, LORE_KEEPSAKES, createDialogueState, ensureDialogueState, evaluateKeepsake,
 } from './helpers.js';
 import { markPolitical, joinPlot } from './plotEngine.js';
 import { currentBout, bondmate, formBond } from './houses.js';
@@ -254,6 +254,7 @@ export function createCompanion(run, coreId, overrides = {}) {
 }
 
 export function getCompanionPool(run) {
+  if (!companionsOn(run)) return [];
   const taken = new Set(recruitedCompanionIds(run));
   return Object.keys(CORE_COMPANIONS ?? {})
     .filter((coreId) => !taken.has(coreId))
@@ -308,6 +309,7 @@ export function companionBlocker(run, coreId, { draft = false } = {}) {
   const idle = idleBlocker(run);
   if (idle) return idle;
   if (!Object.hasOwn(CORE_COMPANIONS ?? {}, coreId)) return 'No such companion.';
+  if (!companionsOn(run)) return 'This career is played without Core Companions.';
   const taken = recruitedCompanionIds(run);
   if (taken.includes(coreId)) return `${CORE_COMPANIONS[coreId].name} has already joined your house.`;
   if (draft && (run.week ?? 0) > 0) {

@@ -268,6 +268,8 @@ export function crownChampion(f, tier) {
 
 export const isShort = (run) => Boolean(run?.setup?.short);
 export const trainGain = (run, stat) => Math.round(TRAIN_GAIN[stat] * (isShort(run) ? SHORT.train : 1));
+// 8.2: a career can be played without the five Core Companions (a choice on the New career screen; on unless switched off).
+export const companionsOn = (run) => !run?.setup?.noCompanions;
 export const hasDecree = (run, id) => Boolean(run?.setup?.decrees?.includes(id));
 export const hasUnlock = (run, id) => Boolean(run?.setup?.unlocks?.includes(id));
 export const heatDecrees = (heat) => HEAT.decrees.slice(0, Math.max(0, heat ?? 0));

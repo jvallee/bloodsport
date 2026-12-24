@@ -1363,3 +1363,10 @@ A playtest found a spiral: a Mutinous fighter refuses to fight, so can't win the
 - The page and the text client both take these from the engine's result (`talkFeeling` in `src/ui/views.js`; the `talk` command in `scripts/play-text.js`). The numbers shown beside the line are the applied effects, for the whole exchange.
 - The lower-arena note (`arenaStakes` in `src/explain.js`) prints what a returning Champion costs as a plain number (`-FAVOR.championReturn`, so "costs 3 Favour"). The rule is unchanged.
 - 197 lines of text were reworded in the same version. No number, odds or dice call changed (`docs/roadmap-v2.md`, "v8.1.5").
+
+## Unreleased: a career without the Core Companions (a choice, no number changes)
+
+- `setup.noCompanions` = **true** plays a career without the five Core Companions (`companionsOn(run)` in `src/run/helpers.js`). It is only saved when the player switches them off, so other careers' saves and replays are unchanged, and the save format stays 8.
+- With it on: `getCompanionPool` is empty, drafting and recruiting a companion are refused, and there is no free-pick reminder at the end of Week 0. The free picks are not replaced with Gold or anything else.
+- The Emperor's Challenge (`dailySetup`) always has the companions. "Replay seed" keeps the career's own choice.
+- Default: on, every time the New career screen opens.

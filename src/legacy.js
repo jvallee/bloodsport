@@ -107,10 +107,11 @@ export const legendKeyOf = (l) => `legend:${l.seed}:${l.id}`;
 export const returningFor = (legacy) => (legacy.hall ?? []).filter((l) => !(legacy.returned ?? []).includes(legendKeyOf(l))).slice(0, LEGACY.legendsKept);
 
 // The setup for a new career from the Legacy and the New career dialog's choices.
-export function careerSetup(legacy, { patron = null, heat = 0, short = true, colour = null } = {}) {
+export function careerSetup(legacy, { patron = null, heat = 0, short = true, colour = null, companions = true } = {}) {
   return {
     patron, heat: Math.min(heat, legacy.maxHeat ?? 0), classes: unlockedClasses(legacy), short,
     unlocks: legacyUnlocks(legacy), legends: returningFor(legacy), colour: houseColours(legacy).includes(colour) ? colour : null,
+    ...(companions ? {} : { noCompanions: true }),
   };
 }
 
