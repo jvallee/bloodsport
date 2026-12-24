@@ -473,5 +473,7 @@ A choice on the New career screen (`setup.noCompanions`); no number changed. `np
 session): **24/24**, with the headline rates the same as 8.1.3's (first career 31%, full Legacy 43%, Long Road 25%, evil road +20).
 The gates play with companions. Without them, on the gates' own seeds (300 careful Seasons): careful wins **23% ±5**
 (68 of 300) against 31% ±5 with them. That is harder, but inside the 15–35% range the first-career gate allows.
-Reckless wins 3.5% (7 of 200) against 5%. Nothing replaces the two free fighters; a small Gold gift would be the lever
-if the designer wants the two to match.
+Reckless wins 3.5% (7 of 200) against 5%. Nothing replaces the two free fighters; the designer asked for a
+Gold gift to be tested. Extra starting Gold on the same 300 seeds (a Season starts with 32): +0 **23%** (68 wins), +6
+**20%** (61), +12 **24%** (73), +20 **25%** (76), each ±5. Gold is not the lever: even +20 is within the noise of none.
+For comparison, 7.14.0 (before companions) gave 28% ±5 on its own rules.
